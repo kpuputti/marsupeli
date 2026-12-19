@@ -26,6 +26,16 @@ const ROUTES = {
     m.walkTo(60, 166, opts);
     m.walkTo(20, 252, opts);
   },
+  sohvanalla: () => {
+    const m = window.__marsu, w = m.app.world;
+    const opts = { power: "w.pets[0].state === 'in' && w.pets[0].depth > 12 && w.pig.powerCd <= 0" };
+    while (w.ms.found.length < 2) {
+      const left = w.items.filter((i) => i.bunny && !i.taken).sort((a, b) => Math.hypot(a.x - w.pig.x, a.y - w.pig.y) - Math.hypot(b.x - w.pig.x, b.y - w.pig.y));
+      if (!left.length) break;
+      m.walkTo(left[0].x, left[0].y, opts);
+    }
+    m.walkTo(12, 168, opts);
+  },
 };
 
 async function playMission(page, id, { hearts = 3, hat, room } = {}) {
@@ -78,4 +88,10 @@ test('mission 3 bot playthrough: 3 hearts and the pirate hat', async ({ page }) 
   await open(page);
   await page.evaluate(() => __marsu.setSave({ hearts: { heinavarkaus: 3, kurkkuryosto: 3 }, hats: ['fedora', 'pipo', 'kokki'], rooms: ['olohuone', 'keittio', 'lastenhuone'] }));
   await playMission(page, 'kultainenporkkana', { hearts: 3, hat: 'merirosvo', room: 'sohvanalus' });
+});
+
+test('mission 4 bot playthrough: 3 hearts and the cap', async ({ page }) => {
+  await open(page);
+  await page.evaluate(() => __marsu.setSave({ hearts: { heinavarkaus: 3, kurkkuryosto: 3, kultainenporkkana: 2 } }));
+  await playMission(page, 'sohvanalla', { hearts: 3, hat: 'lippis', room: 'eteinen' });
 });

@@ -53,3 +53,7 @@ last.
 - Mission 3: VINGU! startles Pilli (she jumps back), but each squeak adds
   34 % MELU. A full MELU makes Pilli extra excited (faster) for a while and
   costs the "quiet" bonus. Bonuses: not caught by Pilli, MELU never full.
+- Mission 4: what hides under each dust bunny is shuffled per game (seeded).
+  The room is dark with light around Toto; dust bunnies glint faintly.
+  Taika's nose pokes in from the open front edge; VINGU! sends it away 6 s.
+  After finding both things you leave through the side you came in.

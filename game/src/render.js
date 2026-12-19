@@ -263,7 +263,30 @@ const PET_DRAW = {
     if (!p.noShadow) this.shadow(g, p.x, p.y, s.width - 4);
     g.drawImage(s, Math.round(p.x - s.width / 2), Math.round(p.y - s.height + 1 - bob));
   },
-  taika(g, p, world) { PET_EXTRA.taika?.call(this, g, p, world); },
+  taika(g, p) {
+    const s = petSprite('taika', p.face < 0);
+    const bob = p.moving ? Math.floor(this.time * 8) % 2 : 0;
+    this.shadow(g, p.x, p.y, s.width - 8);
+    g.drawImage(s, Math.round(p.x - s.width / 2), Math.round(p.y - s.height + 1 - bob));
+    if (p.state === 'lick') {
+      const tx = Math.round(p.x + p.face * (s.width / 2 - 2)), ty = Math.round(p.y - s.height * 0.4);
+      g.fillStyle = '#ff8fb1';
+      g.fillRect(p.face > 0 ? tx : tx - 6, ty, 6, 3);
+    }
+  },
+  nose(g, p) {
+    // a giant friendly snout poking in from the bottom edge
+    const tip = Math.round(p.edge - p.depth), x = Math.round(p.x);
+    if (p.depth < 1) return;
+    g.fillStyle = '#e3cf9f'; g.fillRect(x - 13, tip + 6, 26, p.edge - tip + 10);
+    g.fillStyle = '#f7f0e2'; g.fillRect(x - 12, tip + 5, 24, p.edge - tip + 10);
+    g.fillStyle = '#efe3c8'; g.fillRect(x - 12, tip + 14, 24, 3);
+    g.fillStyle = '#f7f0e2'; g.fillRect(x - 10, tip + 2, 20, 6); g.fillRect(x - 7, tip, 14, 3);
+    g.fillStyle = '#2b2b33'; g.fillRect(x - 4, tip - 1, 8, 5); g.fillRect(x - 3, tip - 2, 6, 1);
+    g.fillStyle = '#8d8a99'; g.fillRect(x - 2, tip - 1, 2, 1);
+    g.fillStyle = '#c9b48a'; g.fillRect(x - 8, tip + 9, 1, 1); g.fillRect(x + 6, tip + 10, 1, 1); g.fillRect(x - 5, tip + 11, 1, 1);
+    if (Math.floor(this.time * 8) % 2) { g.fillStyle = '#ffffff'; g.fillRect(x - 7, tip - 4, 1, 1); g.fillRect(x + 6, tip - 5, 1, 1); }
+  },
   pilli(g, p) {
     const s = petSprite('pilli', p.face < 0);
     const bob = p.moving ? Math.floor(this.time * 12) % 2 : 0;
