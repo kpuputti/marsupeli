@@ -16,7 +16,7 @@ Read this first when starting or resuming. Keep it short and current.
 | M3 Mission 1 Heinävarkaus | done | Tikva patrol/notice/herd/sniff, hiding, papana, tutorial hints. Bonuses: not herded, under 1:15. |
 | M4 Mission 2 Kurkkuryöstö | done | Kitchen, 3 veggies to the nest, Pulla blocks the crate (POMOTA), snacks fill MAHA. |
 | M5 Mission 3 Kultainen porkkana | done | Kids room, Pilli chase/pounce/yarn swats, VINGU startles, MELU meter. |
-| M6 Missions 4–7 | todo | |
+| M6 Missions 4–7 | done | 4 under the sofa (dark, dust bunnies, Taika's nose), 5 hall doorbell (hide in 10 s, papana trails, sneaking), 6 bedroom (lead Pilli to 3 yarn balls, she naps), 7 garden (carry 5 dandelions, don't eat, Taika licks). Long bots in `game/src/world/bots`. |
 | M7 Mission 8 finale | todo | |
 | M8 Hats and rooms | todo | |
 | M9 Sound and music | todo | |
@@ -25,7 +25,7 @@ Read this first when starting or resuming. Keep it short and current.
 
 ## Now working on
 
-M6: missions 4–7.
+M7: mission 8 finale (talo room, VAIHDA, timer, helper Tikva).
 
 ## Blocked
 

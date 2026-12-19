@@ -46,6 +46,7 @@ const ROUTES = {
     }
   },
   leikkitunti: () => window.__marsu.bot('leikkitunti'),
+  voikukkajahti: () => window.__marsu.bot('voikukkajahti'),
 };
 
 async function playMission(page, id, { hearts = 3, hat, room, pig } = {}) {
@@ -116,4 +117,10 @@ test('mission 6 bot playthrough: Pilli plays and naps, the wreath hat unlocks', 
   await open(page);
   await page.evaluate(() => __marsu.setSave({ hearts: { heinavarkaus: 3, kurkkuryosto: 3, kultainenporkkana: 2, sohvanalla: 1, ovikello: 2 }, lastPig: 'chico' }));
   await playMission(page, 'leikkitunti', { hearts: 3, hat: 'seppele', room: 'piha', pig: 'chico' });
+});
+
+test('mission 7 bot playthrough: 5 dandelions home, the crown and the whole house unlock', async ({ page }) => {
+  await open(page);
+  await page.evaluate(() => __marsu.setSave({ hearts: { heinavarkaus: 3, kurkkuryosto: 3, kultainenporkkana: 2, sohvanalla: 1, ovikello: 2, leikkitunti: 1 } }));
+  await playMission(page, 'voikukkajahti', { hearts: 3, hat: 'kruunu', room: 'talo' });
 });

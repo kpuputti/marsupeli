@@ -4,5 +4,6 @@ import lastenhuone from './lastenhuone.js';
 import sohvanalus from './sohvanalus.js';
 import eteinen from './eteinen.js';
 import makuuhuone from './makuuhuone.js';
+import piha from './piha.js';
 
-export const ROOMS = { olohuone, keittio, lastenhuone, sohvanalus, eteinen, makuuhuone };
+export const ROOMS = { olohuone, keittio, lastenhuone, sohvanalus, eteinen, makuuhuone, piha };
