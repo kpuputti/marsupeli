@@ -14,7 +14,7 @@ Read this first when starting or resuming. Keep it short and current.
 | M1 Engine and movement | done | Living room, joystick + keys, y-sorted props, corner sliding, path finding for bots. |
 | M2 Game flow, saving and the reward | done | Select, mission list, intro, reward lap scene, pause, settings, save v1. Wardrobe/map stubs until M8. |
 | M3 Mission 1 Heinävarkaus | done | Tikva patrol/notice/herd/sniff, hiding, papana, tutorial hints. Bonuses: not herded, under 1:15. |
-| M4 Mission 2 Kurkkuryöstö | todo | |
+| M4 Mission 2 Kurkkuryöstö | done | Kitchen, 3 veggies to the nest, Pulla blocks the crate (POMOTA), snacks fill MAHA. |
 | M5 Mission 3 Kultainen porkkana | todo | |
 | M6 Missions 4–7 | todo | |
 | M7 Mission 8 finale | todo | |
@@ -25,7 +25,7 @@ Read this first when starting or resuming. Keep it short and current.
 
 ## Now working on
 
-M4: mission 2 Kurkkuryöstö (kitchen).
+M5: mission 3 Kultainen porkkana (kids room, Pilli).
 
 ## Blocked
 

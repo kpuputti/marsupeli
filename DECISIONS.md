@@ -47,3 +47,6 @@ last.
   the hay, the hay drops where he was caught (no free win by being herded).
 - PIILOUDU works anywhere: in a box or shadow you stay hidden until you
   move; on open floor you "become a rug" for 3 s.
+- Mission 2: three vegetables, one trip each. Pulla strolls back to her
+  warm spot by the crate after every delivery, so each trip needs a POMOTA.
+  Snacks on the floor are eaten when you walk over them (+30 % MAHA each).

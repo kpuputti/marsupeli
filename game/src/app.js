@@ -8,7 +8,7 @@ import { MISSIONS, missionById, freeRoam } from './missions/index.js';
 import * as save from './save.js';
 import { Screens } from './ui/screens.js';
 import { audio } from './audio/audio.js';
-import { walkTo } from './world/bot.js';
+import { walkTo, avoidSnacks } from './world/bot.js';
 
 export class App {
   constructor() {
@@ -64,9 +64,10 @@ export class App {
         while (this.acc >= DT && n < 6) { this.step(); this.acc -= DT; n++; }
         if (n === 6) this.acc = 0;
       }
+      this.hud.update(w);
+      if ((this.frameNo = (this.frameNo || 0) + 1) % 20 === 0) this.updateInsets();
       this.renderer.follow(w);
       this.renderer.draw(w, dt);
-      this.hud.update(w);
     } else if (this.screens.animate) {
       this.screens.animate(dt);
     }
@@ -198,10 +199,10 @@ export function installDebug(app) {
     setSeed(n) { app.seed = n; },
     setSave(s) { app.save = { ...save.load(), ...s }; app.persist(); },
     // Walk the active pig to (x, y) along a path, stepping the game. Returns true when there.
-    walkTo(x, y, maxSteps = 1800) {
+    walkTo(x, y, maxSteps = 1800, avoid = null) {
       app.manual = true;
       const w = app.world;
-      const r = walkTo(w, x, y, (inp) => { app.input.sim = { x: inp.x, y: inp.y }; app.step(); }, maxSteps);
+      const r = walkTo(w, x, y, (inp) => { app.input.sim = { x: inp.x, y: inp.y }; app.step(); }, maxSteps, 2.5, avoid === 'snacks' ? avoidSnacks : avoid);
       app.input.sim = { x: 0, y: 0 };
       if (app.world) { app.renderer.follow(app.world, true); app.renderer.draw(app.world, 0); }
       return r;

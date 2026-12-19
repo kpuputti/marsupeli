@@ -11,7 +11,7 @@ export default {
   name: 'Olohuone',
   top: 60,
   bottom: BOTTOM,
-  bounds: { x: 3, y: 104, w: 114, h: BOTTOM - 4 - 104 },
+  bounds: { x: 6, y: 104, w: 108, h: BOTTOM - 4 - 104 },
   music: 'olohuone',
   solids: [
     { x: 8, y: 112, w: 22, h: 9 }, // hay bale

@@ -2,13 +2,13 @@
 // active guinea pig through the normal input path, one fixed step at a time.
 
 // step(input) must advance the game one fixed step with that input.
-export function walkTo(world, x, y, step, maxSteps = 1800, near = 2.5) {
+export function walkTo(world, x, y, step, maxSteps = 1800, near = 2.5, avoid = null) {
   let path = null, steps = 0, repath = 0, lastX = world.pig.x, lastY = world.pig.y, still = 0;
   while (steps < maxSteps && world.status === 'play') {
     const pig = world.pig;
     if (Math.hypot(pig.x - x, pig.y - y) < near) { step({ x: 0, y: 0 }); return true; }
     if (!path || repath <= 0 || !path.length) {
-      path = world.path(pig, [x, y]);
+      path = world.path(pig, [x, y], undefined, typeof avoid === 'function' ? avoid(world) : avoid);
       if (!path || !path.length) path = [[x, y]];
       repath = 30;
     }
@@ -37,3 +37,6 @@ export function wait(world, n, step) {
 export function headless(world) {
   return (input) => world.update(input);
 }
+
+// Boxes around uneaten snacks, so a careful bot walks around them.
+export const avoidSnacks = (w) => w.items.filter((i) => i.snack && !i.taken).map((i) => ({ x: i.x - 9, y: i.y - 4, w: 18, h: 9 }));

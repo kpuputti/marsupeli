@@ -75,7 +75,7 @@ export class World {
   inZone(e, name) { const z = typeof name === 'string' ? this.room.zones[name] : name; return !!z && inside(e.x, e.y - 1, z); }
   hideAt(e) { return this.room.hides.find((h) => inside(e.x, e.y - 1, h)) || null; }
   visible(pig) { return !pig.hidden && !pig.home; }
-  path(from, to, box = PIG_BOX) { return findPath(from.x, from.y, to[0], to[1], box[0], box[1], this.solids(), this.room.bounds); }
+  path(from, to, box = PIG_BOX, extra = null) { return findPath(from.x, from.y, to[0], to[1], box[0], box[1], extra ? this.solids().concat(extra) : this.solids(), this.room.bounds); }
   free(x, y, box = PIG_BOX) { return isFree(x, y, box[0], box[1], this.solids(), this.room.bounds); }
 
   // Move an entity with a feet box, sliding along walls.

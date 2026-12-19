@@ -11,6 +11,9 @@ export const feetBox = (x, y, w, h) => ({ x: x - w / 2, y: y - h, w, h });
 // sliding along solids. Returns the new {x, y, hitX, hitY}.
 export function moveAndSlide(x, y, dx, dy, bw, bh, solids, bounds) {
   let hitX = false, hitY = false;
+  // something that already overlaps you (a cat lying down on you) never traps you
+  const start = feetBox(x, y, bw, bh);
+  if (solids.some((s) => overlaps(start, s))) solids = solids.filter((s) => !overlaps(start, s));
   const step = (nx, ny) => {
     const b = feetBox(nx, ny, bw, bh);
     if (bounds && (b.x < bounds.x || b.y < bounds.y || b.x + b.w > bounds.x + bounds.w || b.y + b.h > bounds.y + bounds.h)) return false;

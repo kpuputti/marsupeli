@@ -35,5 +35,5 @@ export const pulla = {
     }
   },
 
-  box: (p) => ({ x: p.x - 13, y: p.y - 7, w: 26, h: 7 }),
+  box: (p) => { const [bw, bh] = p.box || [26, 7]; return { x: p.x - bw / 2, y: p.y - bh, w: bw, h: bh }; },
 };

@@ -18,17 +18,16 @@ export class Hud {
     const multi = world.pigs.length > 1;
     this.root.innerHTML = `
       <div class="hud hud-pixel">
-        <div class="topbar">
+        <div class="hud-top"><div class="topbar">
           <div class="portrait"></div>
           <div class="mission">
             <div class="m-kicker"><span class="kick">${m?.kicker ?? 'VAPAA KULJESKELU'}</span><span class="clock"></span></div>
             <div class="m-title">${m?.title ?? world.room.name}</div>
             <div class="m-obj"></div>
-            <div class="m-prog"></div>
           </div>
           <button class="pause" aria-label="Tauko">II</button>
         </div>
-        <div class="meters"></div>
+        <div class="hud-row"><div class="meters"></div><div class="m-prog"></div></div></div>
         <div class="hint" hidden></div>
         <div class="joyzone"><div class="joy"><div class="knob"></div></div></div>
         <button class="act"></button>
@@ -52,7 +51,7 @@ export class Hud {
 
   // Heights covered at the top and bottom, in CSS px (for the camera).
   insets() {
-    const top = this.root.querySelector('.meters');
+    const top = this.root.querySelector('.hud-row');
     const r = top?.getBoundingClientRect();
     return { top: r ? r.bottom + 4 : 90, bottom: 120 };
   }

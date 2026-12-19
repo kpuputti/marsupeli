@@ -9,6 +9,17 @@ const ROUTES = {
     m.input({ papana: true }); m.step(1);
     m.walkTo(18, 128); m.walkTo(92, 128); m.walkTo(97, 236);
   },
+  kurkkuryosto: () => {
+    const m = window.__marsu;
+    for (let i = 0; i < 3; i++) {
+      m.walkTo(19, 172, 1800, 'snacks');
+      m.input({ y: -1 }); m.step(1);
+      m.input({ power: true }); m.step(240);
+      m.walkTo(18, 139, 1800, 'snacks');
+      m.walkTo(99, 231, 1800, 'snacks');
+      if (i < 2) m.wait(200);
+    }
+  },
 };
 
 async function playMission(page, id, { hearts = 3, hat, room } = {}) {
@@ -45,8 +56,14 @@ test('mission 1 can be started from the intro with a real tap, and the goal is n
   await page.evaluate(() => { __marsu.walkTo(40, 150); });
   const pos = await page.evaluate(() => {
     const a = __marsu.app, R = a.renderer, cr = a.canvas.getBoundingClientRect();
-    return { y: cr.top + (120 - R.cam.y) * R.scale, top: document.querySelector('.meters').getBoundingClientRect().bottom, bottom: document.querySelector('.act').getBoundingClientRect().top };
+    return { y: cr.top + (120 - R.cam.y) * R.scale, top: document.querySelector('.hud-row').getBoundingClientRect().bottom, bottom: document.querySelector('.act').getBoundingClientRect().top };
   });
   expect(pos.y).toBeGreaterThan(pos.top - 20);
   expect(pos.y).toBeLessThan(pos.bottom);
+});
+
+test('mission 2 bot playthrough: 3 hearts, kokki and the kids room unlock', async ({ page }) => {
+  await open(page);
+  await page.evaluate(() => __marsu.setSave({ hearts: { heinavarkaus: 3 }, hats: ['fedora', 'pipo'], rooms: ['olohuone', 'keittio'] }));
+  await playMission(page, 'kurkkuryosto', { hearts: 3, hat: 'kokki', room: 'lastenhuone' });
 });
