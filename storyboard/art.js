@@ -258,7 +258,7 @@ function renderLowpoly(fig, pal, { seed = 3, flip = false } = {}) {
 
 // ---------- FIGURES ----------
 // Side view: 210 x 140, nose to the right. Markings traced from the reference photo.
-function pigSide(name, { kawaii = false } = {}) {
+function pigSide(name, { kawaii = false, hat = name === 'toto' ? 'fedora' : null } = {}) {
   const sil = [E(0, 92, 80, 84, 52), E(0, 152, 74, 48, 46)];
   if (name === 'chico') sil.push(E(0, 58, 33, 17, 11, -12), E(0, 96, 28, 15, 10, 6), E(0, 30, 50, 13, 10, -35), E(0, 124, 30, 12, 9, 12)); // rough rosette coat
   const under = [E('f', 58, 128, 12, 6.5), E('f', 150, 122, 12, 6.5)];
@@ -270,13 +270,7 @@ function pigSide(name, { kawaii = false } = {}) {
     L('out', 'M191 94 q4 5 9 2', 2.2),
     E('blush', 176, 86, 9, 5.5, 0, { vectorOnly: true }),
   ];
-  if (name === 'toto') {
-    // adventurer's fedora: brim, crown with a pinched top, dark band
-    feats.splice(1, 0,
-      P('hat', [[124, 26], [127, -2], [134, -10], [166, -11], [173, -4], [176, 23]]),
-      P('band', [[125, 13], [174, 10], [176, 20], [125, 24]]),
-      E('hat2', 150, 25, 52, 9, -8));
-  }
+  if (hat && HATS[hat]) feats.splice(1, 0, ...HATS[hat].prims());
   let base, patches;
   if (name === 'toto') {
     base = 'w';
@@ -296,7 +290,7 @@ function pigSide(name, { kawaii = false } = {}) {
     ];
   }
   const fig = { w: 210, h: 140, sil, base, patches, under, feats };
-  return name === 'toto' ? shiftFig(fig, 16) : fig;
+  return hat && HATS[hat] ? shiftFig(fig, 16) : fig;
 }
 // Move a figure down by dy (to make room above it, e.g. for a hat).
 function shiftFig(fig, dy) {
@@ -390,6 +384,26 @@ const PAL = {
   vector: { ...BASEPAL, g: '#e59a52', g2: '#c0753a', w: '#fffaf2', k: '#3a3640', k2: '#2a2730', p: '#f5aeb0', db: '#8a5530', tan: '#e3b57c' },
   paper: { ...BASEPAL, g: '#c97c3f', w: '#f3ece0', k: '#2f2c33', p: '#e3a29c', o: '#e8873a', cr: '#efe6d4' },
   lowpoly: { ...BASEPAL, g: '#d4823f', w: '#eeeae4', k: '#33313a' },
+};
+
+// Hats, drawn on pigSide's head (before the 16px shift). Colours are plain hex.
+const dome = (c, x0, x1, top, bot, n = 10) => P(c, [[x0, bot], ...Array.from({ length: n + 1 }, (_, i) => { const a = Math.PI * (1 - i / n); return [(x0 + x1) / 2 + Math.cos(a) * (x1 - x0) / 2, bot - Math.sin(a) * (bot - top)]; }), [x1, bot]]);
+const fedora = (c1, c2, band) => () => [
+  P(c1, [[124, 26], [127, -2], [134, -10], [166, -11], [173, -4], [176, 23]]),
+  P(band, [[125, 13], [174, 10], [176, 20], [125, 24]]),
+  E(c2, 150, 25, 52, 9, -8)];
+const down = (dy, f) => () => f().map((p) => p.t === 'e' ? { ...p, y: p.y + dy } : { ...p, pts: p.pts.map(([x, y]) => [x, y + dy]) });
+const HATS = {
+  fedora: { fi: 'Seikkailijan hattu', prims: fedora('#7a4f28', '#5a3818', '#1f140c') },
+  pipo: { fi: 'Pipo', prims: down(4, () => [dome('#4f78b8', 124, 176, -2, 22), P('#ffffff', [[124, 14], [176, 14], [177, 27], [123, 27]]), E('#e9e1f7', 150, -6, 8, 7)]) },
+  kokki: { fi: 'Kokin hattu', prims: down(4, () => [E('#ffffff', 150, -2, 24, 13), E('#ffffff', 134, 4, 12, 10), E('#ffffff', 166, 4, 12, 10), P('#ffffff', [[132, 6], [168, 6], [167, 22], [133, 22]]), P('#d8d3c8', [[132, 18], [168, 18], [168, 27], [132, 27]])]) },
+  merirosvo: { fi: 'Merirosvohattu', prims: down(4, () => [P('#4b4063', [[116, 25], [126, 2], [150, -8], [174, 2], [184, 25], [150, 17]]), P('#f2c230', [[116, 25], [150, 17], [184, 25], [184, 28], [150, 21], [116, 28]]), E('#ffffff', 150, 6, 5, 4.5)]) },
+  lippis: { fi: 'Lippis', prims: down(4, () => [dome('#d9584a', 126, 174, -2, 25), P('#9e3328', [[168, 19], [202, 21], [200, 28], [168, 27]]), E('#ffffff', 150, -2, 3, 3)]) },
+  synttari: { fi: 'Synttärihattu', prims: down(4, () => [P('#d96bb0', [[130, 26], [150, -14], [170, 26]]), E('#ffe14d', 146, 12, 4, 4), E('#7fe0ff', 156, 2, 3, 3), E('#ffe14d', 158, 20, 3, 3), E('#ffe14d', 150, -14, 6, 6)]) },
+  seppele: { fi: 'Kukkaseppele', prims: down(4, () => [E('#4f9a3c', 150, 24, 28, 5, -6), E('#6cbf4a', 138, 20, 6, 4, -30), E('#6cbf4a', 164, 18, 6, 4, 30), ...[[128, 20, '#ff8fb1'], [151, 13, '#ffffff'], [173, 18, '#ff8fb1']].flatMap(([x, y, c]) => [E(c, x, y, 10, 9), E('#f2c230', x, y, 3.5, 3.5)])]) },
+  kruunu: { fi: 'Kruunu', prims: down(4, () => [P('#f2c230', [[128, 26], [126, -4], [138, 8], [150, -12], [162, 8], [174, -4], [172, 26]]), P('#c99a16', [[128, 19], [172, 19], [172, 26], [128, 26]]), E('#d9584a', 150, 10, 4, 4), E('#4f78b8', 136, 14, 3, 3), E('#4f78b8', 164, 14, 3, 3)]) },
+  tonttu: { fi: 'Tonttulakki', prims: down(4, () => [P('#d9372b', [[128, 22], [134, 2], [122, -8], [104, -4], [112, -14], [140, -12], [158, -2], [174, 22]]), P('#ffffff', [[124, 16], [176, 16], [177, 28], [123, 28]]), E('#ffffff', 104, -4, 7, 7)]) },
+  kulta: { fi: 'Kultainen hattu', prims: fedora('#f2c230', '#c99a16', '#7a4f28') },
 };
 
 const PIGS = ['toto', 'chico', 'taco'];

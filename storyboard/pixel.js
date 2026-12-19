@@ -67,7 +67,7 @@ const pixScene = (P, ov = '', crop = 0) => `<img class="pix" src="${P.toURL(crop
 const sp = (fig, cols, flip = false) => pixelCells(fig, PAL.pixel, cols, { flip });
 const pel = (P, x, y) => { P.rect(x, y, 3, 2, '#4a2e1c'); P.set(x, y, '#7a5236'); P.set(x + 2, y + 1, '#2a180c'); };
 const spark = (P, x, y, c = '#ffe14d') => { P.rect(x, y - 2, 1, 5, c); P.rect(x - 2, y, 5, 1, c); };
-const pixPortrait = (name) => svgOf(headOf(renderPixel(pigSide(name), PAL.pixel, 30), [17, 0, 16, 18]));
+const pixPortrait = (name, hat) => svgOf(headOf(renderPixel(pigSide(name, hat === undefined ? {} : { hat }), PAL.pixel, 30), [17, 0, 16, 18]));
 
 function isoBox(P, iso, x, y, z, w, d, h, col) {
   const T = [iso(x, y, z + h), iso(x + w, y, z + h), iso(x + w, y + d, z + h), iso(x, y + d, z + h)];

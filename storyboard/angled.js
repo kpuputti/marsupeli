@@ -2,15 +2,99 @@
 // mission list, reward screen and more gameplay scenes.
 
 const MISSIONS = [
-  { t: 'Heinävarkaus', en: 'Hay heist', pig: 'taco', pets: 'Tikva, Pulla', fi: 'Hae heinät ikkunan alta.', desc: 'Sneak to the hay bale under the window. Tikva guards it, but stops to sniff any papana you drop.' },
-  { t: 'Kurkkuryöstö', en: 'Cucumber heist', pig: 'chico', pets: 'Pulla', fi: 'Kerää vihannekset keittiön laatikosta.', desc: 'Get the vegetables from the crate. Pulla naps in the way and won’t budge, so POMOTA her aside. Don’t snack too much on the way!' },
-  { t: 'Kultainen porkkana', en: 'The golden carrot', pig: 'toto', pets: 'Pilli', fi: 'Hae kultainen porkkana lastenhuoneesta.', desc: 'Toto’s treasure hunt in the kids’ room. Grab the golden carrot from the book pile, then run, because Pilli sends a yarn ball rolling after you.' },
-  { t: 'Sohvan alla', en: 'Under the sofa', pig: 'toto', pets: 'Taika', fi: 'Etsi kolikko ja sukka pölypallojen seasta.', desc: 'Find lost things among the dust bunnies. Taika pokes her nose in, but one VINGU! and she backs off.' },
-  { t: 'Ovikello soi!', en: 'Doorbell!', pig: 'taco', pets: 'Tikva', fi: 'Vieraita tulossa! Piiloudu ennen kuin ovi aukeaa.', desc: 'Guests are coming! Find a hiding spot within 10 seconds. Careful: your papanat show where you went.' },
-  { t: 'Pillin leikkitunti', en: 'Pilli’s playtime', pig: 'any', pets: 'Pilli, Pulla', fi: 'Johdata Pilli lankakerän luo.', desc: 'Playful Pilli chases anything that moves. Lead her to the yarn ball so she leaves you alone. Pulla sleeps through it all.' },
-  { t: 'Voikukkajahti', en: 'Dandelion hunt', pig: 'chico', pets: 'Taika', fi: 'Kerää 5 voikukkaa, mutta älä ahmi.', desc: 'Collect five dandelions around the living room. Every one you eat fills the stomach meter, so carry them home instead.' },
-  { t: 'Kotiin ennen lapsia', en: 'Home before the kids', pig: 'all', pets: 'Kaikki', fi: 'Kaikki kolme häkkiin ennen kuin lapset tulevat!', desc: 'Finale: switch between all three guinea pigs and get everyone back to the cage before the kids get home from school. Tikva helps by herding. Reward: lap time for all three.' },
+  { t: 'Heinävarkaus', en: 'Hay heist', pig: 'taco', pets: 'Tikva, Pulla', room: 'Olohuone', hat: 'pipo', opens: 'Keittiö', fi: 'Hae heinät ikkunan alta.', desc: 'Sneak to the hay bale under the window. Tikva guards it, but stops to sniff any papana you drop.' },
+  { t: 'Kurkkuryöstö', en: 'Cucumber heist', pig: 'chico', pets: 'Pulla', room: 'Keittiö', hat: 'kokki', opens: 'Lastenhuone', fi: 'Kerää vihannekset keittiön laatikosta.', desc: 'Get the vegetables from the crate. Pulla naps in the way and won’t budge, so POMOTA her aside. Don’t snack too much on the way!' },
+  { t: 'Kultainen porkkana', en: 'The golden carrot', pig: 'toto', pets: 'Pilli', room: 'Lastenhuone', hat: 'merirosvo', opens: 'Sohvan alus', fi: 'Hae kultainen porkkana lastenhuoneesta.', desc: 'Toto’s treasure hunt in the kids’ room. Grab the golden carrot from the book pile, then run, because Pilli sends a yarn ball rolling after you.' },
+  { t: 'Sohvan alla', en: 'Under the sofa', pig: 'toto', pets: 'Taika', room: 'Sohvan alus', hat: 'lippis', opens: 'Eteinen', fi: 'Etsi kolikko ja sukka pölypallojen seasta.', desc: 'Find lost things among the dust bunnies. Taika pokes her nose in, but one VINGU! and she backs off.' },
+  { t: 'Ovikello soi!', en: 'Doorbell!', pig: 'taco', pets: 'Tikva', room: 'Eteinen', hat: 'synttari', opens: 'Makuuhuone', fi: 'Vieraita tulossa! Piiloudu ennen kuin ovi aukeaa.', desc: 'Guests are coming! Find a hiding spot within 10 seconds. Careful: your papanat show where you went.' },
+  { t: 'Pillin leikkitunti', en: 'Pilli’s playtime', pig: 'any', pets: 'Pilli, Pulla', room: 'Makuuhuone', hat: 'seppele', opens: 'Piha', fi: 'Johdata Pilli lankakerän luo.', desc: 'Playful Pilli chases anything that moves. Lead her to the yarn ball so she leaves you alone. Pulla sleeps on the bed through it all.' },
+  { t: 'Voikukkajahti', en: 'Dandelion hunt', pig: 'chico', pets: 'Taika', room: 'Piha', hat: 'kruunu', opens: 'Koko talo', fi: 'Kerää 5 voikukkaa pihalta, mutta älä ahmi.', desc: 'Collect five dandelions in the garden while Taika suns herself. Every one you eat fills the stomach meter, so carry them home instead.' },
+  { t: 'Kotiin ennen lapsia', en: 'Home before the kids', pig: 'all', pets: 'Kaikki', room: 'Koko talo', hat: 'tonttu', opens: 'Sauna', fi: 'Kaikki kolme häkkiin ennen kuin lapset tulevat!', desc: 'Finale: switch between all three guinea pigs and get everyone back to the cage before the kids get home from school. Tikva helps by herding. Reward: lap time for all three.' },
 ];
+// hat-only pixel icon
+function hatIcon(key, size) {
+  const fig = shiftFig({ w: 210, h: 140, sil: [], base: 'w', patches: [], under: [], feats: HATS[key].prims() }, 16);
+  const cells = pixelCells(fig, PAL.pixel, 30);
+  let x0 = 99, y0 = 99, x1 = 0, y1 = 0, r = '';
+  cells.forEach((row, j) => row.forEach((c, i) => { if (c) { x0 = Math.min(x0, i); x1 = Math.max(x1, i); y0 = Math.min(y0, j); y1 = Math.max(y1, j); r += `<rect x="${i}" y="${j}" width="1.02" height="1.02" fill="${c}"/>`; } }));
+  // fit the viewBox to the hat, padded to a 9:5 box
+  let w = x1 - x0 + 2, h = y1 - y0 + 2;
+  if (w / h < 1.8) w = h * 1.8; else h = w / 1.8;
+  const cx = (x0 + x1 + 1) / 2, cy = (y0 + y1 + 1) / 2;
+  return `<svg class="hat-ic" viewBox="${cx - w / 2} ${cy - h / 2} ${w} ${h}" ${size ? `style="width:${size}px;height:${(size * 10) / 18}px"` : ''} shape-rendering="crispEdges">${r}</svg>`;
+}
+
+// ---------- hat wardrobe ----------
+function wardrobeScreen() {
+  const order = ['fedora', ...MISSIONS.map((m) => m.hat), 'kulta'];
+  const open = ['fedora', 'pipo', 'kokki'];
+  const slots = order.map((k, i) => {
+    const on = k === 'kokki', got = open.includes(k);
+    const hint = k === 'fedora' ? '' : k === 'kulta' ? '24♥' : `T${i}`;
+    return `<div class="hs${on ? ' on' : ''}${got ? '' : ' locked'}">${got ? hatIcon(k) : `<b>?</b><small>${hint}</small>`}</div>`;
+  }).join('');
+  const tabs = PIGS.map((n) => `<div class="tab${n === 'chico' ? ' on' : ''}">${CAST[n].name}</div>`).join('');
+  return `<div class="select sel-pixel wardrobe">
+    <div class="sel-logo">HATTUKAAPPI</div>
+    <div class="sel-title">Kuka pukeutuu?</div>
+    <div class="tabs">${tabs}</div>
+    <div class="preview">${svgOf(renderPixel(pigSide('chico', { hat: 'kokki' }), PAL.pixel, 40))}<span class="spk s1">+</span><span class="spk s2">+</span></div>
+    <div class="hatname"><b>Kokin hattu</b><small>Kurkkuryöstö · tehtävä 2</small></div>
+    <div class="hatgrid">${slots}</div>
+    <div class="hatnote">Kaikki 24 ${pixHeart('#ff5d8f', 12)} = Kultainen hattu</div>
+    <div class="sel-btn">Valmis ▸</div>
+  </div>`;
+}
+
+// ---------- house map ----------
+function houseMapScreen() {
+  const P = new Pix(120, 247, '#1b1630');
+  let ov = '';
+  for (let y = 0; y < 247; y += 6) for (let x = (y / 6) % 2 ? 3 : 0; x < 120; x += 6) P.set(x, y, '#2a2350');
+  const W = '#0b0a14';
+  const room = (x, y, w, h, open, floor, seam) => {
+    P.rect(x, y, w, h, W);
+    if (open) { P.rect(x + 2, y + 2, w - 4, h - 4, floor); for (let j = y + 6; j < y + h - 2; j += 5) P.rect(x + 2, j, w - 4, 1, seam); }
+    else { P.rect(x + 2, y + 2, w - 4, h - 4, '#2a2350'); for (let j = y + 2; j < y + h - 2; j += 2) for (let i = x + 2 + (j % 4 ? 1 : 0); i < x + w - 2; i += 2) P.set(i, j, '#241e45'); }
+  };
+  const lock = (cx, cy) => { P.rect(cx - 3, cy - 5, 6, 3, '#8a74b3'); P.rect(cx - 2, cy - 4, 4, 2, '#2a2350'); P.rect(cx - 4, cy - 2, 8, 6, '#8a74b3'); P.set(cx, cy, '#2a2350'); P.set(cx, cy + 1, '#2a2350'); };
+  const door = (x, y, w, h) => P.rect(x, y, w, h, '#c99a63');
+  // rooms
+  room(4, 46, 54, 46, false); lock(31, 66); ov += ptxt(31, 84, 'Makuuhuone', { size: 10, fill: '#8a74b3', anchor: 'middle' });
+  room(56, 46, 60, 46, true, '#7d9fd6', '#6c8cc2');
+  room(4, 90, 68, 58, true, '#d4a66d', '#c99a63');
+  room(70, 90, 46, 58, true, '#efe3c8', '#d9c79f');
+  room(4, 146, 50, 30, false); lock(29, 158); ov += ptxt(29, 172, 'Eteinen', { size: 10, fill: '#8a74b3', anchor: 'middle' });
+  room(52, 146, 64, 30, false); lock(84, 158); ov += ptxt(84, 172, 'Sauna', { size: 10, fill: '#8a74b3', anchor: 'middle' });
+  // garden
+  P.rect(4, 176, 112, 30, '#2f6b3a'); for (let y = 178; y < 204; y += 4) for (let x = 6 + (y % 8 ? 2 : 0); x < 114; x += 4) P.set(x, y, '#244f2c');
+  P.rect(4, 176, 112, 2, W); lock(60, 190); ov += ptxt(60, 203, 'Piha', { size: 10, fill: '#8fd16f', anchor: 'middle' });
+  // doors between open rooms
+  door(30, 90, 10, 2); door(84, 90, 10, 2); door(70, 112, 2, 12); door(56, 60, 2, 12);
+  // furniture hints in the open rooms
+  P.rect(60, 50, 16, 20, '#d9584a'); P.rect(60, 50, 16, 4, '#f1ece2'); P.rect(98, 78, 14, 10, '#e9b949');
+  P.rect(10, 96, 30, 9, '#3d6b4f'); P.rect(10, 96, 30, 3, '#4f8a63'); P.ellipse(30, 126, 15, 7, '#4f78b8'); P.rect(48, 96, 10, 8, '#e9c46a');
+  P.rect(72, 92, 42, 7, '#4f9a7a'); P.rect(102, 92, 12, 18, '#d6d0e6');
+  // the secret: under the sofa, dotted
+  for (let x = 10; x < 40; x += 3) P.set(x, 106, '#ffe14d');
+  ov += ptxt(25, 112, '?', { size: 12, fill: '#ffe14d', anchor: 'middle' });
+  // labels + mission markers
+  ov += ptxt(86, 62, 'Lastenhuone', { size: 10, fill: '#ffffff', anchor: 'middle' });
+  ov += ptxt(38, 142, 'Olohuone', { size: 10, fill: '#ffffff', anchor: 'middle' });
+  ov += ptxt(93, 142, 'Keittiö', { size: 10, fill: '#ffffff', anchor: 'middle' });
+  pHeart(P, 52, 132); pHeart(P, 98, 120); pHeart(P, 106, 120, '#3a3358');
+  // current mission: Toto in the kids' room
+  P.feet(sp(pigSide('toto'), 14), 86, 86);
+  ov += ptxt(96, 74, '!', { size: 16, fill: '#ffe14d' });
+  // cage
+  P.rect(58, 128, 10, 8, '#8a8499'); for (let x = 59; x < 68; x += 2) P.rect(x, 128, 1, 8, '#d6d0e6'); P.rect(58, 134, 10, 2, '#f4d58d');
+  ov += ptxt(63, 126, 'häkki', { size: 9, fill: '#c9bfff', anchor: 'middle' });
+  return pixScene(P, ov) + `<div class="hud hud-pixel">
+    <div class="mission"><div class="m-kicker">TALO</div><div class="m-title">3 / 8 aluetta auki</div><div class="m-obj">Jokainen tehtävä avaa uuden huoneen.</div></div>
+    <div class="map-btn sel-btn">Tehtävä 3 ▸</div>
+  </div>`;
+}
+
 
 // tiny pixel heart (7x6) as inline svg
 function pixHeart(fill = '#ff5d8f', size = 14) {
@@ -24,6 +108,14 @@ const hearts = (n, size) => [0, 1, 2].map((i) => pixHeart(i < n ? '#ff5d8f' : '#
 function pHeart(P, x, y, c = '#ff5d8f') {
   ['.XX.XX.', 'XXXXXXX', 'XXXXXXX', '.XXXXX.', '..XXX..', '...X...'].forEach((row, j) => [...row].forEach((ch, i) => { if (ch === 'X') P.set(x + i, y + j, c); }));
   P.set(x + 1, y + 1, '#ffffff');
+}
+
+function pixSofa() {
+  const g = ['.GGGGGGGGG.', 'GgggggggggG', 'GgggggggggG', 'GGLLLLLLLGG', 'GGLLLLLLLGG', 'GGGGGGGGGGG', '.d.......d.'];
+  const c = { G: '#3d6b4f', g: '#4f8a63', L: '#5fa077', d: '#5b3519' };
+  let r = '';
+  g.forEach((row, y) => [...row].forEach((ch, x) => { if (c[ch]) r += `<rect x="${x}" y="${y}" width="1.02" height="1.02" fill="${c[ch]}"/>`; }));
+  return `<svg viewBox="-1 -1 13 9" width="40" height="28" shape-rendering="crispEdges">${r}<rect x="4" y="6" width="3" height="1" fill="#ffe14d"/></svg>`;
 }
 
 // ---------- mission list screen ----------
@@ -219,6 +311,7 @@ function rewardScreen(name = 'toto', title = 'Kultainen porkkana', obj = 'Toto l
       <div class="rw-hearts">${hearts(3, 34)}</div>
       <div class="rw-title">Pääsit syliin!</div>
       <div class="rw-list"><span>♥ Sylissä</span><span>♥ Rapsutuksia</span><span>♥ Herkkupala</span></div>
+      <div class="rw-unlocks"><div class="ul">${hatIcon('merirosvo', 40)}<span><small>UUSI HATTU</small>Merirosvohattu</span></div><div class="ul">${pixSofa()}<span><small>UUSI ALUE</small>Sohvan alus</span></div></div>
       <div class="sel-btn">Seuraava tehtävä ▸</div>
     </div>
   </div>`;
