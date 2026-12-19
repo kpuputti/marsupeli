@@ -4,7 +4,27 @@ Read this first when starting or resuming. Keep it short and current.
 
 ## Morning summary
 
-(Written when every milestone is done.)
+All milestones (M0–M11) are done. The game is complete and playable from
+start to finish: 8 missions, hearts, 10 hats with a wardrobe, a house map
+with free roaming in 9 areas, sound effects, music, saving and offline play.
+Unit tests (60) and WebKit iPhone SE end-to-end tests (20, including all 8
+missions in order from a fresh save) pass. Draft PR #2 is up to date.
+
+**To put it online:** follow "Put it online" in `README.md` (make the repo
+public, move `deploy/pages.yml` to `.github/workflows/`, set Pages to GitHub
+Actions, merge to `main`).
+
+**Cut or reduced:** per-room music became 4 loops shared between rooms. Nothing
+else from the cut list was cut.
+
+**Please playtest on a real iPhone SE:**
+- Sound: does it start on the first tap, and play with the silent switch on?
+- Mission 5 (Ovikello): is "sneak with a half-pushed joystick" clear enough?
+- Mission 6 (Pillin leikkitunti): is luring Pilli to the yarn balls fun or
+  fiddly? The bot wins in ~30 s; kids will take longer.
+- Mission 8 (finale): is 2:00 a good time limit? The bonus is under 1:15.
+- Difficulty overall: can a 12-year-old get 3♥ without being perfect?
+- Add to home screen, then play offline (airplane mode).
 
 ## Status
 
@@ -21,11 +41,11 @@ Read this first when starting or resuming. Keep it short and current.
 | M8 Hats and rooms | done | Wardrobe, house map with 9 areas, free roaming with all three pigs, new sauna room, golden hat at 24♥. |
 | M9 Sound and music | done | 15 storyboard sounds + 8 extras, 4 music loops shared by rooms, mute saved, iOS unlock + audioSession. Unit tests map events to sounds. |
 | M10 Polish and fun pass | done | Flying hearts, app icon, manifest, offline service worker (E2E tested), perf at 4× throttle OK. |
-| M11 Final check and hand-off | todo | |
+| M11 Final check and hand-off | done | Full 8-mission E2E from a fresh save through the menus, README, PR description. |
 
 ## Now working on
 
-M11: full 8-mission E2E run, README, PR description, morning summary.
+Nothing: all milestones done. Waiting for playtesting feedback.
 
 ## Blocked
 

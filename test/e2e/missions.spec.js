@@ -132,3 +132,30 @@ test('mission 8 finale bot playthrough: all three home, the tonttu hat and the s
   await playMission(page, 'kotiin', { hearts: 2, hat: 'tonttu', room: 'sauna' });
   await expect(page.locator('.swap')).toHaveCount(0);
 });
+
+test('all 8 missions in order from a fresh save, through the menus', async ({ page }) => {
+  test.setTimeout(120000);
+  const errors = trackErrors(page);
+  await open(page);
+  await page.getByText('Aloita seikkailu').click();
+  await page.locator('.mrow.now').click();
+  const ids = await page.evaluate(() => __marsu.missions());
+  for (const [i, id] of ids.entries()) {
+    await page.getByText('Aloita ▸').click();
+    await expect(page.locator('.hud')).toBeVisible();
+    expect(await page.evaluate(() => __marsu.app.world.mission.id)).toBe(id);
+    await page.evaluate(() => __marsu.setSeed(1));
+    await page.evaluate(`(${ROUTES[id].toString()})()`);
+    await expect(page.locator('.reward-box')).toBeVisible();
+    const st = await page.evaluate(() => __marsu.state());
+    expect(st.reward.hearts, id).toBeGreaterThanOrEqual(id === 'kotiin' ? 2 : 3);
+    if (i < ids.length - 1) await page.locator('[data-next]').click();
+  }
+  const save = await page.evaluate(() => __marsu.state().save);
+  expect(Object.keys(save.hearts).length).toBe(8);
+  expect(save.rooms.length).toBe(9);
+  expect(save.hats.length).toBe(9);
+  await page.getByText('Talo ▸').click();
+  await expect(page.locator('.map-room.open')).toHaveCount(9);
+  expect(errors).toEqual([]);
+});
