@@ -1,0 +1,290 @@
+// The game world: all game logic runs here in fixed steps. Drawing only reads it.
+import { makeRng } from '../engine/rng.js';
+import { moveAndSlide, inside, dist, findPath, isFree } from '../engine/collide.js';
+import { PETS } from './pets/index.js';
+import { usePower } from './powers.js';
+
+export const DT = 1 / 60;
+export const PIG_BOX = [10, 4];
+export const PIG_INFO = {
+  toto: { name: 'Toto', full: 'Tortilla', speed: 44, power: 'vingu', powerFi: 'VINGU!' },
+  chico: { name: 'Chico', full: 'Chico', speed: 38, power: 'pomota', powerFi: 'POMOTA' },
+  taco: { name: 'Taco', full: 'Taco', speed: 36, power: 'piiloudu', powerFi: 'PIILOUDU' },
+};
+
+export function makePig(name, x, y, hat = null) {
+  return {
+    kind: 'pig', name, x, y, hat, face: name === 'taco' ? -1 : 1, dir: [0, -1],
+    moving: false, walkT: 0, speed: PIG_INFO[name].speed,
+    hidden: null, hideT: 0, hideFrom: null,
+    wet: 0, stomach: 0, ache: 0, carry: null, stun: 0, kx: 0, ky: 0,
+    herd: null, powerCd: 0, papanat: name === 'taco' ? Infinity : name === 'toto' ? 3 : 4,
+    trail: 0, trailEvery: 0, achePapana: 0, home: false, bob: 0,
+  };
+}
+
+export class World {
+  constructor({ room, mission = null, pigs, seed = 1, hats = {} }) {
+    this.room = room;
+    this.mission = mission;
+    this.rng = makeRng(seed);
+    this.fxRng = makeRng(seed * 7 + 3);
+    this.t = 0;
+    this.status = 'play';
+    this.pigs = pigs.map((p) => makePig(p.name, p.x, p.y, p.hat ?? hats[p.name] ?? null));
+    this.active = 0;
+    this.pets = [];
+    this.items = [];
+    this.papanat = [];
+    this.events = [];
+    this.fx = { texts: [], parts: [], rings: [], beams: [], shake: 0 };
+    this.extraSolids = [];
+    this.alarm = 0; // generic meter shown in the HUD by missions (HÄLY, MELU)
+    this.noise = 0;
+    this.stats = { caught: 0, licked: 0, ache: 0, eaten: 0, papanat: 0 };
+    this.ms = {}; // mission state
+    this.hint = null;
+    this._id = 0;
+    mission?.setup?.(this);
+  }
+
+  get pig() { return this.pigs[this.active]; }
+  id() { return ++this._id; }
+
+  // ---------- events and effects ----------
+  emit(type, data = {}) { this.events.push({ type, ...data }); }
+  sfx(id) { this.emit('sfx', { id }); }
+  say(x, y, text, color = '#ffffff', size = 12, life = 1.2) {
+    this.fx.texts.push({ x, y, text, color, size, t: 0, life });
+  }
+  puff(x, y, color = '#e9e1f7', n = 6, speed = 18) {
+    for (let i = 0; i < n; i++) {
+      const a = this.fxRng() * Math.PI * 2, s = speed * (0.4 + this.fxRng() * 0.6);
+      this.fx.parts.push({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s * 0.6 - 6, c: color, t: 0, life: 0.5 + this.fxRng() * 0.3, g: 10 });
+    }
+  }
+  sparkle(x, y, color = '#ffe14d', n = 5) {
+    for (let i = 0; i < n; i++) this.fx.parts.push({ x: x + (this.fxRng() - 0.5) * 12, y: y - this.fxRng() * 10, vx: 0, vy: -10 - this.fxRng() * 10, c: color, t: 0, life: 0.6 + this.fxRng() * 0.4, g: 0, star: true });
+  }
+  ring(x, y, color = '#ffe14d', max = 30) { this.fx.rings.push({ x, y, color, t: 0, life: 0.5, max }); }
+  shake(s = 0.25) { this.fx.shake = Math.max(this.fx.shake, s); }
+
+  // ---------- queries ----------
+  solids() { return this.extraSolids.length ? this.room.solids.concat(this.extraSolids) : this.room.solids; }
+  zone(name) { return this.room.zones[name]; }
+  inZone(e, name) { const z = typeof name === 'string' ? this.room.zones[name] : name; return !!z && inside(e.x, e.y - 1, z); }
+  hideAt(e) { return this.room.hides.find((h) => inside(e.x, e.y - 1, h)) || null; }
+  visible(pig) { return !pig.hidden && !pig.home; }
+  path(from, to, box = PIG_BOX) { return findPath(from.x, from.y, to[0], to[1], box[0], box[1], this.solids(), this.room.bounds); }
+  free(x, y, box = PIG_BOX) { return isFree(x, y, box[0], box[1], this.solids(), this.room.bounds); }
+
+  // Move an entity with a feet box, sliding along walls.
+  move(e, dx, dy, box = PIG_BOX) {
+    const r = moveAndSlide(e.x, e.y, dx, dy, box[0], box[1], this.solids(), this.room.bounds);
+    e.x = r.x; e.y = r.y;
+    return r;
+  }
+
+  addPet(kind, x, y, opts = {}) {
+    const p = { kind, id: this.id(), x, y, face: 1, state: 'idle', t: 0, ...PETS[kind].init?.(opts), ...opts };
+    this.pets.push(p);
+    return p;
+  }
+  petsOf(kind) { return this.pets.filter((p) => p.kind === kind); }
+  addItem(kind, x, y, opts = {}) {
+    const it = { kind, id: this.id(), x, y, taken: false, ...opts };
+    this.items.push(it);
+    return it;
+  }
+
+  dropPapana(pig, auto = false) {
+    if (!auto) {
+      if (pig.papanat <= 0) { this.say(pig.x, pig.y - 20, 'ei enää!', '#c9bfff', 10, 0.8); return null; }
+      pig.papanat -= 1;
+    }
+    const p = { id: this.id(), x: pig.x - pig.face * 7, y: pig.y, t: 0, sniffed: false, by: pig.name };
+    this.papanat.push(p);
+    this.stats.papanat++;
+    this.sfx('papana');
+    if (!auto || this.fxRng() < 0.5) this.say(p.x, p.y - 6, this.fxRng() < 0.5 ? 'PLOP!' : 'plop', '#e2bd8e', 11, 0.9);
+    this.emit('papana', { papana: p });
+    return p;
+  }
+
+  hidePig(pig, kind, spot = null) {
+    pig.hidden = kind;
+    pig.hideT = 0;
+    if (kind === 'box' && spot) { pig.hideFrom = [pig.x, pig.y]; pig.x = spot.at[0]; pig.y = spot.at[1]; }
+    this.sfx('piiloudu');
+    this.puff(pig.x, pig.y - 4, '#3a3358', 8, 14);
+  }
+  unhide(pig) {
+    if (!pig.hidden) return;
+    if (pig.hidden === 'box' && pig.hideFrom) { pig.x = pig.hideFrom[0]; pig.y = pig.hideFrom[1]; }
+    pig.hidden = null; pig.hideFrom = null;
+  }
+
+  // Push the pig toward a point along a path (Tikva's herding).
+  herdPig(pig, to, time = 3) {
+    this.unhide(pig);
+    const path = this.path(pig, to) || [to];
+    pig.herd = { path, i: 0, t: time };
+  }
+  bump(pig, dx, dy, stun = 0.4) {
+    pig.kx = dx; pig.ky = dy; pig.stun = Math.max(pig.stun, stun);
+  }
+  makeWet(pig, secs = 3) {
+    pig.wet = secs;
+    this.stats.licked++;
+    this.sfx('slurp');
+    this.say(pig.x, pig.y - 22, 'SLURP!', '#ff8fb1', 14, 1.2);
+    for (let i = 0; i < 6; i++) this.fx.parts.push({ x: pig.x + (this.fxRng() - 0.5) * 16, y: pig.y - 10 - this.fxRng() * 6, vx: (this.fxRng() - 0.5) * 20, vy: -20, c: '#7fe0ff', t: 0, life: 0.6, g: 60 });
+  }
+  eat(pig, amount, label = 'nam!') {
+    pig.stomach = Math.min(1, pig.stomach + amount);
+    this.stats.eaten++;
+    this.sfx('nam');
+    this.say(pig.x + 6, pig.y - 18, label, '#7fcf5f', 11, 0.9);
+    if (pig.stomach >= 1 && !pig.ache) {
+      pig.ache = 1;
+      this.stats.ache++;
+      this.sfx('maha');
+      this.say(pig.x, pig.y - 26, 'murr murr', '#ff9d3c', 12, 1.6);
+    }
+  }
+
+  win() {
+    if (this.status !== 'play') return;
+    this.status = 'won';
+    const bonuses = (this.mission?.bonuses || []).map((b) => ({ ...b, got: !!b.check(this) }));
+    this.result = { hearts: 1 + bonuses.filter((b) => b.got).length, bonuses, time: this.t };
+    this.sfx('valmis');
+    this.emit('won', { result: this.result });
+  }
+  lose(reason) {
+    if (this.status !== 'play') return;
+    this.status = 'lost';
+    this.result = { reason, time: this.t };
+    this.emit('lost', { reason });
+  }
+
+  // ---------- the step ----------
+  update(input = {}) {
+    const dt = DT;
+    this.events.length = 0;
+    this.updateFx(dt);
+    if (this.status !== 'play') return;
+    this.t += dt;
+    this.extraSolids = this.pets.filter((p) => p.solid && p.state === 'sleep').map((p) => PETS[p.kind].box(p)).concat(this.ms.solids || []);
+    if (input.swap && this.pigs.length > 1) this.swap();
+    for (let i = 0; i < this.pigs.length; i++) this.updatePig(this.pigs[i], i === this.active ? input : {}, dt);
+    for (const p of this.papanat) p.t += dt;
+    for (const pet of this.pets) PETS[pet.kind].update(pet, this, dt);
+    this.mission?.update?.(this, dt);
+  }
+
+  swap() {
+    const n = this.pigs.length;
+    for (let k = 1; k <= n; k++) {
+      const i = (this.active + k) % n;
+      if (!this.pigs[i].home || k === n) { this.active = i; break; }
+    }
+    this.sfx('wheek');
+    this.emit('swap');
+  }
+
+  updatePig(pig, input, dt) {
+    pig.powerCd = Math.max(0, pig.powerCd - dt);
+    pig.wet = Math.max(0, pig.wet - dt);
+    pig.bob += dt;
+    const ix = input.x || 0, iy = input.y || 0, mag = Math.min(1, Math.hypot(ix, iy));
+    pig.moving = false;
+
+    if (pig.ache) {
+      // stomach ache: slow, rumbling, papanat pop out by themselves; calms down over time
+      pig.stomach = Math.max(0, pig.stomach - dt * 0.09);
+      pig.achePapana += dt;
+      if (pig.achePapana > 1.6) { pig.achePapana = 0; this.dropPapana(pig, true); }
+      if (pig.stomach < 0.45) { pig.ache = 0; this.say(pig.x, pig.y - 22, 'helpotti!', '#7fcf5f', 11); }
+    } else {
+      pig.stomach = Math.max(0, pig.stomach - dt * 0.02);
+    }
+
+    if (pig.herd) {
+      const h = pig.herd;
+      h.t -= dt;
+      const tgt = h.path[h.i];
+      if (!tgt || h.t <= 0) { pig.herd = null; return; }
+      const dx = tgt[0] - pig.x, dy = tgt[1] - pig.y, d = Math.hypot(dx, dy);
+      if (d < 2) { h.i++; return; }
+      const sp = 58 * dt;
+      this.move(pig, (dx / d) * Math.min(sp, d), (dy / d) * Math.min(sp, d));
+      pig.face = dx > 0.2 ? 1 : dx < -0.2 ? -1 : pig.face;
+      pig.moving = true; pig.walkT += dt * 1.5;
+      return;
+    }
+    if (pig.stun > 0) {
+      pig.stun -= dt;
+      this.move(pig, pig.kx * dt, pig.ky * dt);
+      pig.kx *= 0.9; pig.ky *= 0.9;
+      return;
+    }
+
+    if (input.power && pig.powerCd <= 0 && !pig.home) usePower(this, pig);
+    if (input.papana && !pig.home) this.dropPapana(pig);
+
+    if (pig.hidden) {
+      pig.hideT += dt;
+      const timed = pig.hidden === 'open' && pig.hideT > 3;
+      if (mag > 0.35 || timed) { this.unhide(pig); if (timed) this.say(pig.x, pig.y - 20, 'hups!', '#c9bfff', 10); }
+      else return;
+    }
+
+    if (mag > 0.15) {
+      let speed = pig.speed * (pig.wet > 0 ? 0.5 : 1) * (pig.ache ? 0.55 : 1) * (pig.carry ? 0.9 : 1);
+      speed *= this.mission?.speedScale?.(this, pig) ?? 1;
+      const vx = (ix / Math.max(mag, 1e-6)) * mag * speed, vy = (iy / Math.max(mag, 1e-6)) * mag * speed;
+      const ox = pig.x, oy = pig.y;
+      this.move(pig, vx * dt, vy * dt);
+      const moved = Math.hypot(pig.x - ox, pig.y - oy);
+      if (Math.abs(ix) > 0.15) pig.face = ix > 0 ? 1 : -1;
+      pig.dir = [ix / mag, iy / mag];
+      if (moved > 0.05) {
+        pig.moving = true;
+        pig.walkT += dt * (speed / 40);
+        if (pig.trailEvery) {
+          pig.trail += moved;
+          if (pig.trail >= pig.trailEvery) { pig.trail = 0; this.dropPapana(pig, true); }
+        }
+      }
+    }
+  }
+
+  updateFx(dt) {
+    const f = this.fx;
+    f.shake = Math.max(0, f.shake - dt);
+    for (const t of f.texts) t.t += dt;
+    f.texts = f.texts.filter((t) => t.t < t.life);
+    for (const p of f.parts) { p.t += dt; p.x += p.vx * dt; p.y += p.vy * dt; p.vy += (p.g || 0) * dt; }
+    f.parts = f.parts.filter((p) => p.t < p.life);
+    for (const r of f.rings) r.t += dt;
+    f.rings = f.rings.filter((r) => r.t < r.life);
+    for (const b of f.beams) b.t += dt;
+    f.beams = f.beams.filter((b) => b.t < b.life);
+  }
+
+  // Plain data snapshot for tests and the debug hook.
+  snapshot() {
+    const pig = (p) => ({ name: p.name, x: +p.x.toFixed(1), y: +p.y.toFixed(1), hidden: p.hidden, wet: +p.wet.toFixed(2), stomach: +p.stomach.toFixed(2), ache: p.ache, carry: p.carry, home: p.home, herded: !!p.herd, hat: p.hat, papanat: p.papanat === Infinity ? 'inf' : p.papanat });
+    return {
+      t: +this.t.toFixed(2), status: this.status, result: this.result || null, active: this.active,
+      pigs: this.pigs.map(pig),
+      pets: this.pets.map((p) => ({ kind: p.kind, x: +p.x.toFixed(1), y: +p.y.toFixed(1), state: p.state })),
+      items: this.items.map((i) => ({ kind: i.kind, id: i.id, x: i.x, y: i.y, taken: i.taken })),
+      papanat: this.papanat.length, alarm: +this.alarm.toFixed(2), noise: +this.noise.toFixed(2),
+      stats: { ...this.stats }, ms: JSON.parse(JSON.stringify(this.ms)),
+    };
+  }
+}
+
+export { dist, inside };

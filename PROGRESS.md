@@ -11,7 +11,7 @@ Read this first when starting or resuming. Keep it short and current.
 | Milestone | Status | Notes |
 |---|---|---|
 | M0 Setup | done | Draft PR #2. Workflow in `deploy/` (token lacks workflow scope). |
-| M1 Engine and movement | todo | |
+| M1 Engine and movement | done | Living room, joystick + keys, y-sorted props, corner sliding, path finding for bots. |
 | M2 Game flow, saving and the reward | todo | |
 | M3 Mission 1 Heinävarkaus | todo | |
 | M4 Mission 2 Kurkkuryöstö | todo | |
@@ -25,7 +25,7 @@ Read this first when starting or resuming. Keep it short and current.
 
 ## Now working on
 
-M1: engine and movement.
+M2: game flow, saving and the reward.
 
 ## Blocked
 

@@ -1,8 +1,6 @@
 import './style.css';
+import { App, installDebug } from './app.js';
 
-const ui = document.getElementById('ui');
-ui.innerHTML = '<div class="boot">MARSUPELI</div>';
-
-if (new URLSearchParams(location.search).has('debug')) {
-  window.__marsu = { ready: true };
-}
+const app = new App();
+if (new URLSearchParams(location.search).has('debug')) installDebug(app);
+document.fonts?.load("16px 'Pixelify Sans'").finally(() => app.start());

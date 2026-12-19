@@ -28,3 +28,10 @@ last.
   needed interactive approval.
 - Pixelify Sans: only the latin 400 woff2 is bundled (covers ä/ö), copied
   from `@fontsource/pixelify-sans`.
+- Game world is 120 px wide at 3× (360 css px), centred; the canvas height
+  follows the screen. The HUD is DOM over the canvas (storyboard CSS), world
+  text bubbles are drawn on the full-resolution canvas in Pixelify Sans.
+- The camera keeps the active pig in the clear area between the HUD and the
+  controls, and may scroll past the room edges so nothing hides behind them.
+- Movement slips around corners that are a few pixels off, so kids don't get
+  stuck on furniture edges.

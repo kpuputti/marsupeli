@@ -1,0 +1,39 @@
+// Scripted "bot" helpers used by tests and the debug hook: they drive the
+// active guinea pig through the normal input path, one fixed step at a time.
+
+// step(input) must advance the game one fixed step with that input.
+export function walkTo(world, x, y, step, maxSteps = 1800, near = 2.5) {
+  let path = null, steps = 0, repath = 0, lastX = world.pig.x, lastY = world.pig.y, still = 0;
+  while (steps < maxSteps && world.status === 'play') {
+    const pig = world.pig;
+    if (Math.hypot(pig.x - x, pig.y - y) < near) { step({ x: 0, y: 0 }); return true; }
+    if (!path || repath <= 0 || !path.length) {
+      path = world.path(pig, [x, y]);
+      if (!path || !path.length) path = [[x, y]];
+      repath = 30;
+    }
+    let tgt = path[0];
+    while (path.length > 1 && Math.hypot(tgt[0] - pig.x, tgt[1] - pig.y) < 2) { path.shift(); tgt = path[0]; }
+    let dx = tgt[0] - pig.x, dy = tgt[1] - pig.y;
+    const d = Math.hypot(dx, dy) || 1;
+    const sp = Math.min(1, d / 3 + 0.25);
+    dx = (dx / d) * sp; dy = (dy / d) * sp;
+    // wiggle when stuck
+    if (still > 20) { dx += Math.sin(steps) * 0.8; dy += Math.cos(steps) * 0.8; if (still > 40) { path = null; still = 0; } }
+    step({ x: dx, y: dy });
+    steps++; repath--;
+    if (Math.hypot(pig.x - lastX, pig.y - lastY) < 0.05 && !pig.herd && !(pig.stun > 0)) still++; else still = 0;
+    lastX = pig.x; lastY = pig.y;
+  }
+  step({ x: 0, y: 0 });
+  return world.status !== 'play' ? 'ended' : false;
+}
+
+export function wait(world, n, step) {
+  for (let i = 0; i < n && world.status === 'play'; i++) step({ x: 0, y: 0 });
+}
+
+// Headless stepping for unit tests.
+export function headless(world) {
+  return (input) => world.update(input);
+}
