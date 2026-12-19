@@ -6,12 +6,12 @@
 <title>Marsupeli storyboard</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;700&family=Fredoka:wght@400;500;600;700&family=Patrick+Hand&family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;700&family=Fredoka:wght@400;500;600;700&family=Patrick+Hand&family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
 <style>
   :root { --ink:#2a2522; --muted:#7a6f66; --paper:#f6f2eb; --line:#e3dbcf; --accent:#d9682b; }
   * { box-sizing: border-box; }
   body { margin:0; background:var(--paper); color:var(--ink); font:15px/1.5 Inter, system-ui, sans-serif; }
-  .wrap { max-width: 1240px; margin: 0 auto; padding: 40px 32px 80px; }
+  .wrap { max-width: 1300px; margin: 0 auto; padding: 40px 32px 80px; }
   header.top { display:flex; justify-content:space-between; align-items:flex-end; gap:24px; border-bottom:2px solid var(--ink); padding-bottom:18px; }
   header.top h1 { margin:0; font-size:44px; letter-spacing:-1.5px; line-height:1; }
   header.top h1 small { display:block; font-size:15px; font-weight:500; letter-spacing:0; color:var(--muted); margin-top:10px; }
@@ -118,8 +118,8 @@
   .hud-pixel, .sel-pixel { color:#f4efe4; font-family:'Pixelify Sans', monospace; }
   .hud-pixel .mission { background:#1d1b33; border:4px solid #8a74b3; box-shadow: 0 0 0 4px #0b0a14, 6px 6px 0 4px rgba(0,0,0,.5); }
   .hud-pixel .m-kicker { color:#c9bfff; }
-  .hud-pixel .m-title { color:#ffe14d; font-weight:700; }
-  .hud-pixel .m-prog .it { background:#0b0a14; border:2px solid #8a74b3; color:#8a74b3; font-weight:700; }
+  .hud-pixel .m-title { color:#ffe14d; font-weight:400; }
+  .hud-pixel .m-prog .it { background:#0b0a14; border:2px solid #8a74b3; color:#8a74b3; font-weight:400; }
   .hud-pixel .m-prog .it.got { border-color:#ffe14d; background:#3a3320; }
   .hud-pixel .portrait { background:#1d1b33; border:4px solid #ffe14d; box-shadow:0 0 0 3px #0b0a14; image-rendering:pixelated; }
   .hud-pixel .meter { background:#0b0a14cc; padding:3px 6px; }
@@ -129,8 +129,8 @@
   .hud-pixel .joy { clip-path: polygon(30% 0,70% 0,100% 30%,100% 70%,70% 100%,30% 100%,0 70%,0 30%); background:#ffffff26; outline:none; }
   .hud-pixel .joy::before { content:''; position:absolute; inset:6px; clip-path: inherit; background:#0b0a1488; }
   .hud-pixel .knob { clip-path: polygon(30% 0,70% 0,100% 30%,100% 70%,70% 100%,30% 100%,0 70%,0 30%); background:#c9bfff; box-shadow: inset -6px -6px 0 #8a74b3; }
-  .hud-pixel .act { clip-path: polygon(30% 0,70% 0,100% 30%,100% 70%,70% 100%,30% 100%,0 70%,0 30%); background:#ffe14d; color:#1d1b33; font-weight:700; font-size:18px; box-shadow: inset -6px -6px 0 #d9a300; }
-  .hud-pixel .act2 { clip-path: polygon(30% 0,70% 0,100% 30%,100% 70%,70% 100%,30% 100%,0 70%,0 30%); background:#8a74b3; color:#fff; font-weight:700; box-shadow: inset -4px -4px 0 #5c4a7d; }
+  .hud-pixel .act { clip-path: polygon(30% 0,70% 0,100% 30%,100% 70%,70% 100%,30% 100%,0 70%,0 30%); background:#ffe14d; color:#1d1b33; font-weight:400; font-size:18px; box-shadow: inset -6px -6px 0 #d9a300; }
+  .hud-pixel .act2 { clip-path: polygon(30% 0,70% 0,100% 30%,100% 70%,70% 100%,30% 100%,0 70%,0 30%); background:#8a74b3; color:#fff; font-weight:400; box-shadow: inset -4px -4px 0 #5c4a7d; }
   .sel-pixel { background:#1b1630; background-image: radial-gradient(#2a2350 1.5px, transparent 1.5px); background-size:16px 16px; }
   .sel-pixel .sel-logo { color:#ffe14d; font-weight:700; text-shadow: 3px 3px 0 #d9584a, 6px 6px 0 #0b0a14; }
   .sel-pixel .sel-title { color:#c9bfff; }
@@ -138,13 +138,13 @@
   .sel-pixel .card.on { border-color:#ffe14d; box-shadow: 0 0 0 4px #0b0a14, 0 0 0 8px #ffe14d44; }
   .sel-pixel .card.on::after { content:'▶'; position:absolute; left:-2px; top:50%; transform:translate(-100%,-50%); color:#ffe14d; font-size:16px; }
   .sel-pixel .card-art svg { image-rendering:pixelated; }
-  .sel-pixel .card-name { color:#ffe14d; font-weight:700; }
+  .sel-pixel .card-name { color:#ffe14d; font-weight:400; }
   .sel-pixel .card-tag { color:#c9bfff; }
   .sel-pixel .card-ab b { color:#7fe0ff; }
   .sel-pixel .card-warn { color:#ff9d3c; }
   .sel-pixel .stats i { background:#3a3358; }
   .sel-pixel .stats i.on { background:#6cbf4a; }
-  .sel-pixel .sel-btn { background:#ffe14d; color:#1d1b33; font-weight:700; box-shadow: inset -6px -6px 0 #d9a300, 0 0 0 4px #0b0a14; }
+  .sel-pixel .sel-btn { background:#ffe14d; color:#1d1b33; font-weight:400; box-shadow: inset -6px -6px 0 #d9a300, 0 0 0 4px #0b0a14; }
 
   /* ===== VECTOR ===== */
   .v-zzz, .v-tag { font-family:'Fredoka', sans-serif; font-weight:700; }
@@ -247,6 +247,39 @@
   .sel-lowpoly .stats i.on { background:#5ef2c0; }
   .sel-lowpoly .sel-btn { background:linear-gradient(90deg,#5ef2c0,#7c8cff); color:#101a33; font-weight:700; text-transform:uppercase; letter-spacing:2px; font-size:16px; clip-path: polygon(14px 0,100% 0,calc(100% - 14px) 100%,0 100%); }
 
+
+  .lede { max-width: 760px; margin: -6px 0 22px; color: var(--muted); }
+  .screen > img.pix { position:absolute; inset:0; width:360px; height:740px; image-rendering:pixelated; display:block; }
+  .row3, .notes3 { display:grid; grid-template-columns: repeat(3, 384px); gap:24px; justify-content:space-between; }
+  .notes3 { margin-top:18px; }
+  .row3 .cap { font-size:13px; text-align:center; margin-top:12px; color:var(--muted); }
+  .row3 .cap b { display:block; font-size:16px; color:var(--ink); margin-bottom:2px; }
+  .controls { display:grid; grid-template-columns: 384px 1fr; gap:36px; align-items:start; }
+  .controls .cap { font-size:12px; color:var(--muted); text-align:center; margin-top:10px; }
+  .legend { font-size:14px; }
+  .legend h4 { margin:22px 0 6px; font-size:12px; text-transform:uppercase; letter-spacing:1px; color:var(--muted); }
+  .legend ul { margin:0; padding-left:18px; } .legend li { margin-bottom:5px; }
+  .btnrow { display:grid; grid-template-columns: 76px 1fr; gap:16px; align-items:center; padding:12px 0; border-bottom:1px solid var(--line); }
+  .btnrow b { margin-right:4px; }
+  .sw { width:66px; height:66px; display:grid; place-items:center; align-content:center; text-align:center; font:400 11px/1.1 'Pixelify Sans', monospace; clip-path: polygon(30% 0,70% 0,100% 30%,100% 70%,70% 100%,30% 100%,0 70%,0 30%); }
+  .sw-joy { background:#1d1b33; } .sw-joy::after { content:''; width:28px; height:28px; background:#c9bfff; clip-path: inherit; box-shadow: inset -4px -4px 0 #8a74b3; }
+  .sw-act { background:#ffe14d; color:#1d1b33; font-size:13px; box-shadow: inset -5px -5px 0 #d9a300; }
+  .sw-pap { background:#8a5a34; color:#fff; box-shadow: inset -4px -4px 0 #5b3519; }
+  .sw-pap i, .act3 .pel { display:block; width:14px; height:8px; margin:0 auto 3px; border-radius:4px; background:#4a2e1c; box-shadow: inset 3px 2px 0 #7a5236, 0 0 0 2px #2a180c; }
+  .sw-pop { background:#ffb3d1; color:#1d1b33; box-shadow: inset -4px -4px 0 #e07aa6; }
+  .act3 { position:absolute; right:122px; bottom:62px; width:64px; height:64px; display:grid; place-items:center; align-content:center; text-align:center; line-height:1.05; }
+  .hud-pixel .act3 { clip-path: polygon(30% 0,70% 0,100% 30%,100% 70%,70% 100%,30% 100%,0 70%,0 30%); background:#8a5a34; color:#fff; font-weight:400; font-size:10px; box-shadow: inset -4px -4px 0 #5b3519; }
+  .act3 b, .act3 em { display:block; font-style:normal; }
+  .act3 em { color:#ffe14d; font-size:12px; }
+  .hud-pixel .act2.popcorn { background:#ffb3d1; color:#1d1b33; font-size:12px; line-height:1.1; box-shadow: inset -4px -4px 0 #e07aa6; }
+  .act2.popcorn { align-content:center; } .act2.popcorn b { display:block; }
+  .hud-pixel b, .sel-pixel b { font-weight:400; }
+  .hud-pixel .m-text { color:#ffe14d; }
+  .pet svg { image-rendering: pixelated; }
+  details { margin-top:56px; border-top:1px solid var(--line); padding-top:18px; }
+  details summary { cursor:pointer; font-weight:600; color:var(--muted); }
+  details h3 { margin:28px 0 12px; }
+  .v1row { display:flex; gap:24px; }
   footer { margin-top:64px; padding-top:24px; border-top:2px solid var(--ink); display:grid; grid-template-columns: 1fr 1fr; gap:28px; font-size:14px; }
   footer h4 { margin:0 0 8px; }
   footer ul { margin:0; padding-left:18px; }
@@ -274,11 +307,56 @@
 
 <div class="wrap">
   <header class="top">
-    <h1>Marsupeli<small>Storyboard v1 · four art styles, each with a character select screen and a gameplay screen</small></h1>
-    <nav><a href="#A">A Pixel</a><a href="#B">B Vector</a><a href="#C">C Paper</a><a href="#D">D Low-poly</a></nav>
+    <h1>Marsupeli<small>Storyboard v2 · pixel art with three camera options and fun buttons</small></h1>
+    <nav><a href="#cams">Cameras</a><a href="#controls">Buttons</a><a href="#cast">Cast</a><a href="#v1">v1</a></nav>
   </header>
 
-  <h2>The cast</h2>
+  <h2 id="cams">Three camera options for the pixel art style</h2>
+  <p class="lede">All three use the same sprites, the same heads-up display (HUD) and the same buttons. Only the camera angle changes. Each screen shows a different guinea pig, so you also see all three special powers in action.</p>
+  <div class="row3">
+    <div><div class="phone"><div class="screen s-pixel" id="P1"></div></div><div class="cap"><b>1 · Angled top-down view</b>Taco’s hay heist. Tikva stops to sniff a papana.</div></div>
+    <div><div class="phone"><div class="screen s-pixel" id="P2"></div></div><div class="cap"><b>2 · Isometric pixel art</b>Chico’s kitchen raid. POMOTA moves Pilli out of the way.</div></div>
+    <div><div class="phone"><div class="screen s-pixel" id="P3"></div></div><div class="cap"><b>3 · Guinea pig’s-eye view (side view at floor level)</b>Toto under the sofa. Taika pokes her nose in.</div></div>
+  </div>
+  <div class="notes3">
+    <div class="notes">
+      <h4>Strengths</h4><ul class="pro"><li>Rooms look like rooms: you see the walls, windows and fronts of furniture.</li><li>Characters are drawn from the side, so their markings and faces are easy to read.</li><li>The joystick maps directly: up is up.</li></ul>
+      <h4>Watch out</h4><ul class="con"><li>Tall furniture can hide things behind it, so it needs to turn see-through.</li><li>A little more art than the straight top-down view.</li></ul>
+      <h4>Build effort</h4><div class="effort"><i class="on"></i><i class="on"></i><i></i><i></i><i></i>&nbsp; Low</div>
+    </div>
+    <div class="notes">
+      <h4>Strengths</h4><ul class="pro"><li>Looks the most impressive. Every room is like a little diorama.</li><li>Depth makes sneaking and staring (POMOTA) easy to read.</li></ul>
+      <h4>Watch out</h4><ul class="con"><li>The joystick has to map to diagonal movement, which can feel odd at first.</li><li>Drawing order (what's in front of what) and the art take the most time.</li></ul>
+      <h4>Build effort</h4><div class="effort"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i>&nbsp; High</div>
+    </div>
+    <div class="notes">
+      <h4>Strengths</h4><ul class="pro"><li>The house from a guinea pig's height: huge furniture, dust bunnies and adventures under the sofa.</li><li>Biggest sprites with the most personality. POPCORN works naturally as a jump.</li><li>Simple sideways movement, like a platformer.</li></ul>
+      <h4>Watch out</h4><ul class="con"><li>Shows only a thin slice of a room at a time, so you can't see the whole room for planning.</li><li>Sneaking past pets is harder to show than from above.</li></ul>
+      <h4>Build effort</h4><div class="effort"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i>&nbsp; Medium</div>
+    </div>
+  </div>
+
+  <h2 id="controls">Buttons and fun</h2>
+  <div class="controls">
+    <div><div class="phone"><div class="screen" id="SEL"></div></div><div class="cap">Character select</div></div>
+    <div class="legend">
+      <div class="btnrow"><span class="sw sw-joy"></span><div><b>Joystick</b>Move around. Bottom left, in reach of your thumb.</div></div>
+      <div class="btnrow"><span class="sw sw-act">VINGU!</span><div><b>Special power</b> (big button)<br><b>VINGU!</b> Toto squeaks so loudly the dogs get distracted, but the cats wake up.<br><b>POMOTA</b> Chico stares in silence until the others move out of the way.<br><b>PIILOUDU</b> Taco disappears into a shadow, a box or under the sofa.</div></div>
+      <div class="btnrow"><span class="sw sw-pap"><i></i>PAPANA</span><div><b>PAPANA</b> Drop a papana. The dogs stop to sniff it (<i>nuuh nuuh</i>), and the cats step carefully around it. It also marks the way back. Taco never runs out. Chico drops them automatically when his stomach hurts.</div></div>
+      <div class="btnrow"><span class="sw sw-pop">POP<br>CORN</span><div><b>POPCORN</b> The happy jump real guinea pigs do. Hop over toys and dodge paws. After a finished mission, everyone does a popcorn dance.</div></div>
+      <h4>More fun ideas</h4>
+      <ul>
+        <li><b>Cucumber stars:</b> each mission scores 1–3 cucumber slices.</li>
+        <li><b>Tikva herds:</b> a Finnish Lapphund is a herding dog, so she tries to herd the guinea pig back to the cage.</li>
+        <li><b>Taika licks:</b> if she catches you, you get a slobbery lick and slow down for a moment.</li>
+        <li><b>Pulla plays, Pilli swats:</b> the cats aren't dangerous, just annoying.</li>
+        <li><b>Stomach ache:</b> when Chico overeats, he slows down, his stomach rumbles, and papanat start popping out.</li>
+        <li><b>Tiny hats:</b> hidden in the rooms as collectibles to dress up the guinea pigs.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2 id="cast">The cast</h2>
   <div class="cast">
     <figure>
       <img src="../photos/tortilla-taco-chico.jpg" alt="Tortilla, Taco and Chico on a wooden floor">
@@ -287,102 +365,45 @@
     <div class="cast-cards">
       <div class="cc"><h3>Tortilla “Toto”</h3><div class="role">Loud, brave explorer</div><dl>
         <dt>Markings</dt><dd>Ginger head and rump, white saddle in the middle, ginger ears.</dd>
-        <dt>Power: VINKU!</dt><dd>A loud squeak that distracts the dogs. Fastest and bravest.</dd>
+        <dt>Power: VINGU!</dt><dd>A loud squeak that distracts the dogs. Fastest and bravest.</dd>
         <dt>Weakness</dt><dd>Noisy. The noise meter fills and wakes animals up.</dd></dl></div>
       <div class="cc"><h3>Chico</h3><div class="role">Silent boss</div><dl>
         <dt>Markings</dt><dd>Rough rosette coat. Black, with a white blaze and collar, one ginger cheek and a ginger patch on the back. One pinkish ear.</dd>
-        <dt>Power: POMOTUS</dt><dd>A silent, bossy stare that moves others out of the way. The quietest walker.</dd>
-        <dt>Weakness</dt><dd>Snacks fill his stomach meter. When it's full, his stomach hurts and he slows down.</dd></dl></div>
+        <dt>Power: POMOTA</dt><dd>A silent, bossy stare that moves others out of the way. The quietest walker.</dd>
+        <dt>Weakness</dt><dd>Snacks fill his stomach meter. When it's full, his stomach hurts and papanat start popping out.</dd></dl></div>
       <div class="cc"><h3>Taco</h3><div class="role">Shy hider</div><dl>
         <dt>Markings</dt><dd>Black head and front half with a white blaze down the nose. White back half. Black ears.</dd>
         <dt>Power: PIILOUDU</dt><dd>Hides in shadows, under furniture and in boxes.</dd>
-        <dt>Weakness</dt><dd>Poops a lot. The poops (papanat) leave a trail others can follow, but he can also use it to find his way back.</dd></dl></div>
+        <dt>Bonus and weakness</dt><dd>Endless papanat to distract the dogs with, but the trail they leave is easy to follow.</dd></dl></div>
     </div>
     <div class="pets" id="pets"></div>
   </div>
 
-  <h2>Game loop</h2>
-  <div class="loop">
-    <div><b>Valitse marsu</b>Pick Toto, Chico or Taco. Each one plays differently.</div>
-    <div><b>Tehtävä</b>A short mission: a food heist, exploring or a stealth escape.</div>
-    <div><b>Pelaa</b>Portrait mode. Joystick bottom left, special power bottom right.</div>
-    <div><b>Palkinto</b>Snacks and stickers. They unlock new rooms and hats.</div>
-  </div>
-
-  <section class="opt" id="A">
-    <div class="opt-head"><div class="letter">A</div><div><h3>Chunky pixel art · top-down</h3><p>Retro 16-bit. Mission: Toto explores the living room under fog of war while Tikva sleeps.</p></div></div>
-    <div class="opt-row">
-      <div><div class="phone"><div class="screen" id="A-sel"></div></div><div class="cap">Character select</div></div>
-      <div><div class="phone"><div class="screen s-pixel" id="A-game"></div></div><div class="cap">Gameplay: “Kadonnut sukka” (The lost sock)</div></div>
-      <div class="notes">
-        <h4>Strengths</h4><ul class="pro"><li>Top-down view suits a joystick, stealth and fog of war.</li><li>Sprites are quick to draw and animate (sprite sheets).</li><li>Feels like a “real game” to 12–14-year-olds.</li></ul>
-        <h4>Watch out</h4><ul class="con"><li>Small faces show less personality.</li><li>Markings need care at low resolution. Toto vs. Chico from above is the hardest.</li></ul>
-        <h4>Build effort</h4><div class="effort"><i class="on"></i><i class="on"></i><i></i><i></i><i></i>&nbsp; Low</div>
-      </div>
-    </div>
-  </section>
-
-  <section class="opt" id="B">
-    <div class="opt-head"><div class="letter">B</div><div><h3>Flat cute vector · side view</h3><p>Bold outlines and sticker-like shapes. Mission: Chico steals a cucumber from the counter without waking Taika.</p></div></div>
-    <div class="opt-row">
-      <div><div class="phone"><div class="screen" id="B-sel"></div></div><div class="cap">Character select</div></div>
-      <div><div class="phone"><div class="screen" id="B-game"></div></div><div class="cap">Gameplay: “Kurkkuryöstö” (Cucumber heist)</div></div>
-      <div class="notes">
-        <h4>Strengths</h4><ul class="pro"><li>Biggest, most expressive faces. Easy to recognize each guinea pig.</li><li>Side view makes climbing furniture fun (chair → counter).</li><li>Crisp on any screen size, since the art is vector.</li></ul>
-        <h4>Watch out</h4><ul class="con"><li>Jumping needs a second button, and platforming is fiddly on touch screens.</li><li>Can feel young for 14-year-olds unless the humor is sharp.</li></ul>
-        <h4>Build effort</h4><div class="effort"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i>&nbsp; Medium</div>
-      </div>
-    </div>
-  </section>
-
-  <section class="opt" id="C">
-    <div class="opt-head"><div class="letter">C</div><div><h3>Paper cut-out · dollhouse cross-section</h3><p>Textured paper with drop shadows. Mission: at night, Taco escapes the attic past Pilli back to the cage.</p></div></div>
-    <div class="opt-row">
-      <div><div class="phone"><div class="screen" id="C-sel"></div></div><div class="cap">Character select</div></div>
-      <div><div class="phone"><div class="screen" id="C-game"></div></div><div class="cap">Gameplay: “Pako ullakolta” (Escape from the attic)</div></div>
-      <div class="notes">
-        <h4>Strengths</h4><ul class="pro"><li>Unique and cozy. Looks handmade.</li><li>The dollhouse shows several rooms at once, which works well as a mission map.</li><li>Puppet-style animation is cheap and still charming.</li></ul>
-        <h4>Watch out</h4><ul class="con"><li>Paper texture filters are heavy on phones, so the art should be baked into images.</li><li>Side view again means jumping between floors.</li></ul>
-        <h4>Build effort</h4><div class="effort"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i>&nbsp; Medium</div>
-      </div>
-    </div>
-  </section>
-
-  <section class="opt" id="D">
-    <div class="opt-head"><div class="letter">D</div><div><h3>Low-poly · isometric room</h3><p>Faceted 3D-ish shapes. Mission: Chico sneaks past Tikva's line of sight to fetch the dandelions.</p></div></div>
-    <div class="opt-row">
-      <div><div class="phone"><div class="screen" id="D-sel"></div></div><div class="cap">Character select</div></div>
-      <div><div class="phone"><div class="screen" id="D-game"></div></div><div class="cap">Gameplay: “Hiippailu” (Sneaking)</div></div>
-      <div class="notes">
-        <h4>Strengths</h4><ul class="pro"><li>Most “grown-up” look of the four.</li><li>The isometric view shows depth, so stealth and vision cones read clearly.</li><li>Rooms feel like little dioramas.</li></ul>
-        <h4>Watch out</h4><ul class="con"><li>Most work: depth sorting, and mapping the joystick to diagonal movement.</li><li>Characters are less detailed, and faces are small.</li></ul>
-        <h4>Build effort</h4><div class="effort"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i>&nbsp; High</div>
-      </div>
-    </div>
-  </section>
-
   <footer>
-    <div><h4>How to choose</h4><ul><li>Pick a favorite <b>look</b> (A–D) and a favorite <b>view</b> (top-down, side or isometric). They can come from different options.</li><li>Do you recognize Toto, Chico and Taco? Tell me which markings look off.</li><li>Check that the Finnish names for the powers sound right: VINKU!, POMOTUS, PIILOUDU.</li></ul></div>
-    <div><h4>Still open</h4><ul><li>Rewards: stickers, hats or new rooms?</li><li>Do Taika, Tikva, Pulla and Pilli only get in the way, or can some of them help?</li><li>A mission list for the first version (5–8 missions?)</li></ul></div>
+    <div><h4>To decide</h4><ul><li>Which camera: 1, 2 or 3? (Or the original straight top-down view, under v1 below.)</li><li>Are the PAPANA and POPCORN buttons good, or is one button too many?</li><li>Which of the fun ideas go into the first version?</li></ul></div>
+    <div><h4>Still open</h4><ul><li>Rewards: cucumber stars, hats or new rooms?</li><li>A mission list for the first version (5–8 missions?)</li></ul></div>
   </footer>
+
+  <details id="v1"><summary>v1: earlier style options (pixel, vector, paper, low-poly)</summary><div id="v1grid"></div></details>
 </div>
 
 <script src="art.js"></script>
 <script src="scenes.js"></script>
+<script src="pixel.js"></script>
 <script>
-  const STY = { A: 'pixel', B: 'vector', C: 'paper', D: 'lowpoly' };
-  const SC = { A: sceneA, B: sceneB, C: sceneC, D: sceneD };
-  for (const k of Object.keys(STY)) {
-    document.getElementById(k + '-sel').innerHTML = selectScreen(STY[k]);
-    document.getElementById(k + '-game').innerHTML = SC[k]();
-  }
+  document.getElementById('P1').innerHTML = scenePixOblique();
+  document.getElementById('P2').innerHTML = scenePixIso();
+  document.getElementById('P3').innerHTML = scenePixFloor();
+  document.getElementById('SEL').innerHTML = selectScreen('pixel');
   const pets = [
-    ['Taika', 'White golden retriever', renderVector(taikaSide(), PAL.vector)],
-    ['Tikva', 'Brown Finnish Lapphund', renderVector(tikvaSide(), PAL.vector)],
-    ['Pulla', 'Fluffy orange cat', renderVector(pullaLying({ open: true }), PAL.vector)],
-    ['Pilli', 'White/brown/black calico cat', renderVector(pilliSitting(), PAL.vector)],
+    ['Taika', 'White golden retriever', renderPixel(taikaSide(), PAL.pixel, 34)],
+    ['Tikva', 'Brown Finnish Lapphund', renderPixel(tikvaSide(), PAL.pixel, 30)],
+    ['Pulla', 'Fluffy orange cat', renderPixel(pullaLying({ open: true }), PAL.pixel, 28)],
+    ['Pilli', 'White/brown/black calico cat', renderPixel(pilliSitting(), PAL.pixel, 18)],
   ];
   document.getElementById('pets').innerHTML = pets.map(([n, d, r]) => `<div class="pet">${svgOf(r)}<div><b>${n}</b><span>${d}</span></div></div>`).join('');
+  const v1 = [['A', 'Pixel art · straight top-down', 'pixel', sceneA], ['B', 'Flat vector · side view', 'vector', sceneB], ['C', 'Paper cut-out · dollhouse', 'paper', sceneC], ['D', 'Low-poly · isometric', 'lowpoly', sceneD]];
+  document.getElementById('v1grid').innerHTML = v1.map(([k, t, st, fn]) => `<h3>${k} · ${t}</h3><div class="v1row"><div class="phone"><div class="screen">${selectScreen(st)}</div></div><div class="phone"><div class="screen${st === 'pixel' ? ' s-pixel' : ''}">${fn()}</div></div></div>`).join('');
 </script>
 </body>
 </html>

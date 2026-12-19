@@ -1,9 +1,9 @@
 // Marsupeli storyboard: game-screen scenes (360 x 740 phone screens) and UI.
 
 const CAST = {
-  toto: { name: 'Tortilla', nick: 'Toto', tag: 'Äänekäs seikkailija', ab: 'VINKU!', abTxt: 'kova vinkaisu harhauttaa koirat', warn: 'Kova ääni herättää eläimet', stats: [3, 1, 3] },
-  chico: { name: 'Chico', nick: '', tag: 'Hiljainen pomo', ab: 'POMOTUS', abTxt: 'tuijotus siirtää muut tieltä', warn: 'Ahmii ja saa mahakivun', stats: [2, 3, 2] },
-  taco: { name: 'Taco', nick: '', tag: 'Ujo piilottelija', ab: 'PIILOUDU', abTxt: 'katoaa varjoihin', warn: 'Papanoista jää jälki', stats: [1, 2, 1] },
+  toto: { name: 'Tortilla', nick: 'Toto', tag: 'Äänekäs seikkailija', ab: 'VINGU!', abTxt: 'kova vinkaisu harhauttaa koirat', warn: 'Kova ääni herättää eläimet', stats: [3, 1, 3] },
+  chico: { name: 'Chico', nick: '', tag: 'Hiljainen pomo', ab: 'POMOTA', abTxt: 'tuijotus siirtää muut tieltä', warn: 'Ahmii ja saa mahakivun', stats: [2, 3, 2] },
+  taco: { name: 'Taco', nick: '', tag: 'Ujo piilottelija', ab: 'PIILOUDU', abTxt: 'katoaa varjoihin', warn: 'Papanoita tulee koko ajan', stats: [1, 2, 1] },
 };
 const STATS = ['Nopeus', 'Hiljaisuus', 'Rohkeus'];
 
@@ -55,6 +55,8 @@ function hud(style, o) {
     <div class="joy" style="--kx:${o.joy?.[0] ?? 14}px;--ky:${o.joy?.[1] ?? -10}px"><div class="knob"></div></div>
     <div class="act">${o.action}</div>
     ${o.action2 ? `<div class="act2">${o.action2}</div>` : ''}
+    ${o.papana ? `<div class="act3 papana"><span class="pel"></span><b>PAPANA</b><em>${o.papana}</em></div>` : ''}
+    ${o.popcorn ? `<div class="act2 popcorn"><b>POP</b><b>CORN</b></div>` : ''}
   </div>`;
 }
 
@@ -142,7 +144,7 @@ function sceneA() {
     progress: '<span class="it got">🧦</span><span class="it">?</span><span class="it">?</span>',
     portrait: svgOf(headOf(renderPixel(pigSide('toto'), PAL.pixel, 30), [17, 0, 16, 18])),
     meters: [{ label: 'MELU', value: 0.7, color: '#ff9d3c', note: 'Älä herätä Tikvaa!' }],
-    action: 'VINKU!', action2: 'KARTTA', joy: [16, 10],
+    action: 'VINGU!', action2: 'KARTTA', joy: [16, 10],
   });
 }
 

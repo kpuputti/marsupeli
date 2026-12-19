@@ -70,7 +70,8 @@ function svgOf(r, { w, h, cls = '', style = '' } = {}) {
 }
 
 // ---------- PIXEL ----------
-function renderPixel(fig, pal, cols, { outline = '#2a1d17', flip = false } = {}) {
+// Pixel sprite as a 2D array of colours (null = transparent), outline included.
+function pixelCells(fig, pal, cols, { outline = '#2a1d17', flip = false } = {}) {
   const cell = fig.w / cols, rows = Math.ceil(fig.h / cell);
   const grid = [];
   for (let j = 0; j < rows; j++) { grid[j] = []; for (let i = 0; i < cols; i++) grid[j][i] = colorAt(fig, (i + 0.5) * cell, (j + 0.5) * cell); }
@@ -100,11 +101,15 @@ function renderPixel(fig, pal, cols, { outline = '#2a1d17', flip = false } = {})
       } else if (filled(i - 1, j) || filled(i + 1, j) || filled(i, j - 1) || filled(i, j + 1)) c = outline;
       row.push(c);
     }
-    cells.push(row);
+    cells.push(flip ? row.reverse() : row);
   }
+  return cells;
+}
+function renderPixel(fig, pal, cols, opts = {}) {
+  const cells = pixelCells(fig, pal, cols, opts);
+  const rows = cells.length - 2;
   let s = '';
-  cells.forEach((row, j) => {
-    const r = flip ? [...row].reverse() : row;
+  cells.forEach((r, j) => {
     let i = 0;
     while (i < r.length) { const c = r[i]; let k = i; while (k + 1 < r.length && r[k + 1] === c) k++; if (c) s += `<rect x="${i}" y="${j}" width="${k - i + 1}" height="1" fill="${c}"/>`; i = k + 1; }
   });
