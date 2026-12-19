@@ -1,5 +1,14 @@
-// Mission registry, in play order.
-export const MISSIONS = [];
+// Mission registry, in play order. Each mission module adds its logic to the
+// storyboard facts in meta.js.
+import { META } from './meta.js';
+
+const LOGIC = {};
+export const MISSIONS = META.map((m) => ({
+  ...m,
+  kicker: m.n === 8 ? 'TEHTÄVÄ 8 · FINAALI' : `TEHTÄVÄ ${m.n}`,
+  bonuses: [],
+  ...(LOGIC[m.id] || { notReady: true }),
+}));
 export const missionById = (id) => MISSIONS.find((m) => m.id === id);
 
 // Free roaming in an unlocked room: no goal, the room's pets idle about.
@@ -9,6 +18,7 @@ export function freeRoam(room) {
     kicker: 'VAPAA KULJESKELU',
     title: room.name,
     objective: 'Tutki rauhassa. Ei kiirettä!',
+    bonuses: [],
     setup(w) { room.freeSetup?.(w); },
     hud: () => ({ clock: '' }),
   };

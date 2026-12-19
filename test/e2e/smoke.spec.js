@@ -1,11 +1,6 @@
 import { test, expect } from '@playwright/test';
+import { trackErrors } from './helpers.js';
 
-export function trackErrors(page) {
-  const errors = [];
-  page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
-  page.on('pageerror', (e) => errors.push(e.message));
-  return errors;
-}
 
 test('page loads without console errors', async ({ page }) => {
   const errors = trackErrors(page);

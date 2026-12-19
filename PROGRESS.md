@@ -12,7 +12,7 @@ Read this first when starting or resuming. Keep it short and current.
 |---|---|---|
 | M0 Setup | done | Draft PR #2. Workflow in `deploy/` (token lacks workflow scope). |
 | M1 Engine and movement | done | Living room, joystick + keys, y-sorted props, corner sliding, path finding for bots. |
-| M2 Game flow, saving and the reward | todo | |
+| M2 Game flow, saving and the reward | done | Select, mission list, intro, reward lap scene, pause, settings, save v1. Wardrobe/map stubs until M8. |
 | M3 Mission 1 Heinävarkaus | todo | |
 | M4 Mission 2 Kurkkuryöstö | todo | |
 | M5 Mission 3 Kultainen porkkana | todo | |
@@ -25,7 +25,7 @@ Read this first when starting or resuming. Keep it short and current.
 
 ## Now working on
 
-M2: game flow, saving and the reward.
+M3: mission 1 Heinävarkaus.
 
 ## Blocked
 

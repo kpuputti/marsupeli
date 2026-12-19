@@ -200,23 +200,38 @@ export class Renderer {
     }
   }
 
-  // text bubbles at full resolution
-  drawTexts(world, cx, cy) {
+  // one text bubble at full resolution, at game coordinates (x, y) minus the camera
+  text(x, y, text, color, size, alpha = 1, cx = 0, cy = 0) {
     const ctx = this.ctx, S = this.scale * this.dpr, k = (this.scale / 3) * this.dpr;
     ctx.textAlign = 'center';
     ctx.textBaseline = 'alphabetic';
     ctx.lineJoin = 'round';
-    const draw = (x, y, text, color, size, alpha = 1) => {
-      ctx.globalAlpha = alpha;
-      ctx.font = `${Math.round(size * k)}px ${FONT}`;
-      ctx.lineWidth = 4 * k;
-      ctx.strokeStyle = '#0b0a14';
-      const px = Math.round((x - cx) * S), py = Math.round((y - cy) * S);
-      ctx.strokeText(text, px, py);
-      ctx.fillStyle = color;
-      ctx.fillText(text, px, py);
-      ctx.globalAlpha = 1;
-    };
+    ctx.globalAlpha = alpha;
+    ctx.font = `${Math.round(size * k)}px ${FONT}`;
+    ctx.lineWidth = 4 * k;
+    ctx.strokeStyle = '#0b0a14';
+    const px = Math.round((x - cx) * S), py = Math.round((y - cy) * S);
+    ctx.strokeText(text, px, py);
+    ctx.fillStyle = color;
+    ctx.fillText(text, px, py);
+    ctx.globalAlpha = 1;
+  }
+
+  // Draw a full-screen game-resolution picture made by fn(g, viewH), then texts.
+  drawScene(fn, texts = []) {
+    const g = this.gctx;
+    g.setTransform(1, 0, 0, 1, 0, 0);
+    fn(g, this.viewH);
+    const ctx = this.ctx, S = this.scale * this.dpr;
+    ctx.imageSmoothingEnabled = false;
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.drawImage(this.g, 0, 0, GW, this.viewH, 0, 0, GW * S, this.viewH * S);
+    for (const t of texts) this.text(t[0], t[1], t[2], t[3], t[4]);
+  }
+
+  // text bubbles at full resolution
+  drawTexts(world, cx, cy) {
+    const draw = (x, y, text, color, size, alpha = 1) => this.text(x, y, text, color, size, alpha, cx, cy);
     for (const t of world.fx.texts) {
       const a = t.t > t.life - 0.25 ? (t.life - t.t) / 0.25 : 1;
       draw(t.x, t.y - Math.min(6, t.t * 14), t.text, t.color, t.size, a);

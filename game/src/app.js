@@ -162,6 +162,7 @@ export class App {
   }
 
   persist() { save.store(this.save); }
+  setSound(on) { this.save.sound = on; audio.setEnabled(on); this.persist(); }
 }
 
 // ---------- debug hook (?debug) ----------
@@ -206,6 +207,15 @@ export function installDebug(app) {
     },
     wait(n) { app.input.sim = { x: 0, y: 0 }; return api.step(n); },
     missions: () => MISSIONS.map((m) => m.id),
+    // Finish the current mission now with the given bonuses (for flow tests).
+    forceWin(bonusesGot = []) {
+      const w = app.world;
+      if (!w?.mission) return null;
+      w.mission = { ...w.mission, bonuses: (w.mission.bonuses || []).map((b, i) => ({ ...b, check: () => !!bonusesGot[i] })) };
+      w.win();
+      for (const e of w.events) app.onEvent(e);
+      return api.state();
+    },
   };
   window.__marsu = api;
 }

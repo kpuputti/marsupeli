@@ -35,3 +35,10 @@ last.
   controls, and may scroll past the room edges so nothing hides behind them.
 - Movement slips around corners that are a few pixels off, so kids don't get
   stuck on furniture edges.
+- The select screen picks your current guinea pig (saved as `lastPig`). It
+  is used for mission 6 (any pig) and free roaming; other missions have a
+  fixed pig, shown on the mission intro.
+- "Lap time" means time in a kid's lap (the reward scene), not a race lap.
+  The mission clock is shown on the reward line as extra info.
+- Reward lap items follow the storyboard: ♥ Sylissä, ♥ Rapsutuksia,
+  ♥ Herkkupala. Bonus goals are listed below with ✓/✗.
