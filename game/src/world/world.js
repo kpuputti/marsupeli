@@ -53,7 +53,7 @@ export class World {
 
   // ---------- events and effects ----------
   emit(type, data = {}) { this.events.push({ type, ...data }); }
-  sfx(id) { this.emit('sfx', { id }); }
+  sfx(id, vol) { this.emit('sfx', vol === undefined ? { id } : { id, vol }); }
   say(x, y, text, color = '#ffffff', size = 12, life = 1.2) {
     this.fx.texts.push({ x, y, text, color, size, t: 0, life });
   }
@@ -251,7 +251,10 @@ export class World {
       pig.dir = [ix / mag, iy / mag];
       if (moved > 0.05) {
         pig.moving = true;
+        const step0 = Math.floor(pig.walkT * 4);
         pig.walkT += dt * (speed / 40);
+        // tiny footsteps for the pig you control (quieter when sneaking)
+        if (pig === this.pig && Math.floor(pig.walkT * 4) !== step0) this.sfx('askel', mag < 0.7 ? 0.4 : 1);
         if (pig.trailEvery && !(pig.sneakSafe && mag < 0.7)) {
           pig.trail += moved;
           if (pig.trail >= pig.trailEvery) { pig.trail = 0; this.dropPapana(pig, true); }

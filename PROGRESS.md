@@ -19,13 +19,13 @@ Read this first when starting or resuming. Keep it short and current.
 | M6 Missions 4–7 | done | 4 under the sofa (dark, dust bunnies, Taika's nose), 5 hall doorbell (hide in 10 s, papana trails, sneaking), 6 bedroom (lead Pilli to 3 yarn balls, she naps), 7 garden (carry 5 dandelions, don't eat, Taika licks). Long bots in `game/src/world/bots`. |
 | M7 Mission 8 finale | done | Talo room, VAIHDA, 2:00 timer and lose screen, helper Tikva, all pets, confetti reward. |
 | M8 Hats and rooms | done | Wardrobe, house map with 9 areas, free roaming with all three pigs, new sauna room, golden hat at 24♥. |
-| M9 Sound and music | todo | |
+| M9 Sound and music | done | 15 storyboard sounds + 8 extras, 4 music loops shared by rooms, mute saved, iOS unlock + audioSession. Unit tests map events to sounds. |
 | M10 Polish and fun pass | todo | |
 | M11 Final check and hand-off | todo | |
 
 ## Now working on
 
-M9: sound effects, music, mute, iOS audio unlock.
+M10: polish and fun pass (juice, app icon, manifest, service worker, perf).
 
 ## Blocked
 

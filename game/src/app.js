@@ -27,6 +27,9 @@ export class App {
     this.acc = 0;
     this.screens = new Screens(this);
     audio.setEnabled(this.save.sound);
+    // sound starts only after the first touch (iOS rule); keep listening, iOS can suspend audio later
+    const unlock = () => audio.unlock();
+    for (const ev of ['pointerdown', 'touchend', 'keydown']) addEventListener(ev, unlock, { capture: true, passive: true });
     this.resize();
     addEventListener('resize', () => this.resize());
     visualViewport?.addEventListener('resize', () => this.resize());
@@ -80,7 +83,7 @@ export class App {
   }
 
   onEvent(e) {
-    if (e.type === 'sfx') audio.play(e.id);
+    if (e.type === 'sfx') audio.play(e.id, e.vol);
     else if (e.type === 'won') setTimeout(() => this.world?.status === 'won' && this.finish(), this.manual ? 0 : 1300);
     else if (e.type === 'lost') setTimeout(() => this.world?.status === 'lost' && this.screens.show('lost'), this.manual ? 0 : 1100);
   }
@@ -136,11 +139,13 @@ export class App {
     if (this.screen !== 'play' || this.paused) return;
     this.paused = true;
     this.input.reset();
+    audio.music(null);
     this.screens.show('pause');
   }
   resume() {
     this.paused = false;
     this.input.reset();
+    if (this.world) audio.music(this.world.room.music || 'olohuone');
     this.screens.clear();
   }
   retry() {
@@ -241,6 +246,7 @@ export function installDebug(app) {
       return api.state();
     },
     missions: () => MISSIONS.map((m) => m.id),
+    audio: () => ({ ctx: !!audio.ctx, state: audio.ctx?.state ?? null, enabled: audio.enabled, wanted: audio.wanted }),
     // Finish the current mission now with the given bonuses (for flow tests).
     forceWin(bonusesGot = []) {
       const w = app.world;
