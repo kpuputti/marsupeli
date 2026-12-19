@@ -38,6 +38,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .m-prog { display: flex; gap: 3px; flex-wrap: wrap; justify-content: flex-end; }
 .m-prog .it { min-width: 22px; height: 22px; display: grid; place-items: center; font-size: 12px; background: #0b0a14; border: 2px solid #8a74b3; color: #8a74b3; padding: 0 2px; }
 .m-prog .it.got { border-color: #ffe14d; background: #3a3320; color: #ffe14d; }
+.m-prog .it:not(.got) { filter: grayscale(1); opacity: .6; }
 .pause { flex: none; width: 34px; background: #1d1b33; border: 3px solid #8a74b3 !important; box-shadow: 0 0 0 3px #0b0a14; color: #c9bfff; font-size: 14px; }
 .meters { display: flex; flex-direction: column; gap: 3px; align-items: flex-start; }
 .meter { display: flex; align-items: center; gap: 6px; font-size: 12px; background: #0b0a14cc; padding: 2px 6px; }

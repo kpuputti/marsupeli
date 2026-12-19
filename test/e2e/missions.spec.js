@@ -45,12 +45,13 @@ const ROUTES = {
       while (w.status === 'play' && w.ms.round === r) m.wait(30);
     }
   },
+  leikkitunti: () => window.__marsu.bot('leikkitunti'),
 };
 
-async function playMission(page, id, { hearts = 3, hat, room } = {}) {
+async function playMission(page, id, { hearts = 3, hat, room, pig } = {}) {
   const errors = trackErrors(page);
-  await page.evaluate((id) => { __marsu.setSeed(1); __marsu.start(id); }, id);
-  await page.evaluate(`(${ROUTES[id].toString()})()`);
+  await page.evaluate(([id, pig]) => { __marsu.setSeed(1); __marsu.start(id, pig); }, [id, pig]);
+  await page.evaluate(`(${ROUTES[id].toString()})()`); // may return a promise; evaluate waits
   await expect(page.locator('.reward-box')).toBeVisible();
   const st = await page.evaluate(() => __marsu.state());
   expect(st.reward.hearts).toBe(hearts);
@@ -109,4 +110,10 @@ test('mission 5 bot playthrough: sneaking and hiding gives 3 hearts and the part
   await open(page);
   await page.evaluate(() => __marsu.setSave({ hearts: { heinavarkaus: 3, kurkkuryosto: 3, kultainenporkkana: 2, sohvanalla: 1 } }));
   await playMission(page, 'ovikello', { hearts: 3, hat: 'synttari', room: 'makuuhuone' });
+});
+
+test('mission 6 bot playthrough: Pilli plays and naps, the wreath hat unlocks', async ({ page }) => {
+  await open(page);
+  await page.evaluate(() => __marsu.setSave({ hearts: { heinavarkaus: 3, kurkkuryosto: 3, kultainenporkkana: 2, sohvanalla: 1, ovikello: 2 }, lastPig: 'chico' }));
+  await playMission(page, 'leikkitunti', { hearts: 3, hat: 'seppele', room: 'piha', pig: 'chico' });
 });

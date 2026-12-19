@@ -59,3 +59,6 @@ last.
   After finding both things you leave through the side you came in.
 - M5 Ovikello: 3 doorbell rounds with 10 s to hide; hide spots only (PIILOUDU fails in the open); running Taco drops a papana every 26 px but sneaking (joystick under 70%) drops none; Tikva walks the hall after the door opens and follows papana chains to the spot; a used spot gets a bag on it. Why: the storyboard asks for a hide timer and papana trails giving Taco away, and a new spot each round keeps it fresh.
 - New sound ids for M9: ovikello, ovi, tick.
+- M6 Pillin leikkitunti: three yarn balls; Pilli plays with each only once, stays where she played, and after three naps on the bed next to Pulla (win). Pigs can nudge yarn balls. Pilli's yarn reach is 22 px here. Why: "lead Pilli to the yarn ball" with one ball was over in seconds; three balls make it a real lure-and-run puzzle that works for every pig.
+- Mission bots that are too long for inline E2E routes live in game/src/world/bots and run through `__marsu.bot(id)` (lazy import, so not in the main bundle path).
+- HUD progress icons that are not yet collected are greyed out (emoji kept their colour before).

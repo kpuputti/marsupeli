@@ -291,7 +291,7 @@ const PET_DRAW = {
     const s = petSprite('pilli', p.face < 0);
     const bob = p.moving ? Math.floor(this.time * 12) % 2 : 0;
     const hop = p.state === 'pounce' ? Math.round(Math.abs(Math.sin(this.time * 14)) * 3) : p.state === 'startled' ? 3 : 0;
-    this.shadow(g, p.x, p.y, s.width - 2);
+    if (!p.noShadow) this.shadow(g, p.x, p.y, s.width - 2);
     g.drawImage(s, Math.round(p.x - s.width / 2), Math.round(p.y - s.height + 1 - bob - hop));
     if (p.state === 'play' || p.state === 'chase') {
       // swishing tail

@@ -9,7 +9,7 @@ export const PILLI_BOX = [12, 4];
 export const pilli = {
   init: (o) => ({
     state: o.state || 'idle', home: o.home || [o.x ?? 60, o.y ?? 160], range: o.range ?? 40, speed: o.speed ?? 30,
-    swatEvery: o.swatEvery ?? 0, swatT: 2, excitedT: 0, restT: 0, yarn: o.yarn ?? null, lovesYarn: !!o.lovesYarn, playT: 0,
+    swatEvery: o.swatEvery ?? 0, swatT: 2, excitedT: 0, restT: 0, yarn: o.yarn ?? null, lovesYarn: !!o.lovesYarn, yarnReach: o.yarnReach ?? 18, playT: 0,
   }),
 
   update(p, w, dt) {
@@ -39,7 +39,7 @@ export const pilli = {
       case 'chase': {
         if (!canSee || d > p.range * 1.9) { p.state = 'idle'; w.say(p.x, p.y - 22, '?', '#ffffff', 13, 0.6); break; }
         // a yarn ball nearby is even better than a guinea pig
-        if (yarn && p.lovesYarn && !yarn.rolling && distTo(p, yarn) < 18) { startPlay(p, w, yarn); break; }
+        if (yarn && p.lovesYarn && !yarn.rolling && distTo(p, yarn) < p.yarnReach) { startPlay(p, w, yarn); break; }
         if (yarn && p.swatEvery && p.swatT <= 0 && d > 30 && !yarn.rolling && distTo(p, yarn) < 16) { swat(p, w, yarn, pig); break; }
         walkTo(p, w, pig.x - Math.sign(pig.x - p.x) * 4, pig.y, speed, dt, 1);
         if (d < 9 && pig.stun <= 0) {

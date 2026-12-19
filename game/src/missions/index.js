@@ -6,8 +6,9 @@ import m2 from './m2-kurkkuryosto.js';
 import m3 from './m3-kultainenporkkana.js';
 import m4 from './m4-sohvanalla.js';
 import m5 from './m5-ovikello.js';
+import m6 from './m6-leikkitunti.js';
 
-const LOGIC = Object.fromEntries([m1, m2, m3, m4, m5].map((m) => [m.id, m]));
+const LOGIC = Object.fromEntries([m1, m2, m3, m4, m5, m6].map((m) => [m.id, m]));
 export const MISSIONS = META.map((m) => ({
   ...m,
   kicker: m.n === 8 ? 'TEHTÄVÄ 8 · FINAALI' : `TEHTÄVÄ ${m.n}`,

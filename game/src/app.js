@@ -218,6 +218,15 @@ export function installDebug(app) {
       return r;
     },
     wait(n) { app.input.sim = { x: 0, y: 0 }; return api.step(n); },
+    // Run a mission bot (world/bots) on the current mission until it ends.
+    async bot(id) {
+      const { BOTS } = await import('./world/bots/index.js');
+      app.manual = true;
+      const w = app.world;
+      BOTS[id || w.mission.id](w, (inp) => { app.input.sim = { x: inp.x, y: inp.y }; if (inp.power) app.input.press('power'); app.step(); });
+      app.input.sim = { x: 0, y: 0 };
+      return api.state();
+    },
     missions: () => MISSIONS.map((m) => m.id),
     // Finish the current mission now with the given bonuses (for flow tests).
     forceWin(bonusesGot = []) {
