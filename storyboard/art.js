@@ -270,6 +270,13 @@ function pigSide(name, { kawaii = false } = {}) {
     L('out', 'M191 94 q4 5 9 2', 2.2),
     E('blush', 176, 86, 9, 5.5, 0, { vectorOnly: true }),
   ];
+  if (name === 'toto') {
+    // adventurer's fedora: brim, crown with a pinched top, dark band
+    feats.splice(1, 0,
+      P('hat', [[124, 26], [127, -2], [134, -10], [166, -11], [173, -4], [176, 23]]),
+      P('band', [[125, 13], [174, 10], [176, 20], [125, 24]]),
+      E('hat2', 150, 25, 52, 9, -8));
+  }
   let base, patches;
   if (name === 'toto') {
     base = 'w';
@@ -288,7 +295,13 @@ function pigSide(name, { kawaii = false } = {}) {
       E('w', 64, 38, 13, 8, -10),
     ];
   }
-  return { w: 210, h: 140, sil, base, patches, under, feats };
+  const fig = { w: 210, h: 140, sil, base, patches, under, feats };
+  return name === 'toto' ? shiftFig(fig, 16) : fig;
+}
+// Move a figure down by dy (to make room above it, e.g. for a hat).
+function shiftFig(fig, dy) {
+  const mv = (p) => p.t === 'e' ? { ...p, y: p.y + dy } : p.t === 'p' ? { ...p, pts: p.pts.map(([x, y]) => [x, y + dy]) } : { ...p, d: p.d.replace(/^M(\S+) (\S+)/, (_, x, y) => `M${x} ${+y + dy}`) };
+  return { ...fig, h: fig.h + dy, sil: fig.sil.map(mv), patches: fig.patches.map(mv), under: fig.under.map(mv), feats: fig.feats.map(mv) };
 }
 
 // Top-down: 210 x 140, nose to the right (rotate as needed).
@@ -368,7 +381,7 @@ function pilliSitting() {
 
 // ---------- PALETTES ----------
 const BASEPAL = {
-  g: '#cf8746', g2: '#a8652c', w: '#f6f1e8', k: '#2c2a31', k2: '#1c1b20', p: '#e7a7a2', e: '#1b1a1f', hl: '#ffffff', n: '#d68d8d', f: '#e8b2a4',
+  g: '#cf8746', g2: '#a8652c', hat: '#7a4f28', hat2: '#5a3818', band: '#1f140c', w: '#f6f1e8', k: '#2c2a31', k2: '#1c1b20', p: '#e7a7a2', e: '#1b1a1f', hl: '#ffffff', n: '#d68d8d', f: '#e8b2a4',
   db: '#7d4b29', db2: '#a06a3c', db3: '#5e361c', tan: '#d8a86e', cr: '#f7f0e2', cr2: '#e8cf9a', cr3: '#efe3c8',
   o: '#f0953d', o2: '#c9681e', o3: '#fbc98a', ce: '#b7d33f', out: '#3b2a20',
 };

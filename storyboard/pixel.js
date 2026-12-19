@@ -146,7 +146,7 @@ function scenePixOblique() {
     kicker: 'TEHTÄVÄ 1', title: 'Heinävarkaus', obj: 'Hae heinät ikkunan alta. Tikva vahtii!',
     portrait: pixPortrait('taco'),
     meters: [{ label: 'PIILOSSA', kind: 'text', text: 'ei' }, { label: 'HÄLY', value: 0.3, color: '#ff9d3c', note: 'Tikva nuuskii!' }],
-    action: 'PIILOUDU', papana: '∞', popcorn: true, joy: [-14, -12],
+    action: 'PIILOUDU', papana: '∞', joy: [-14, -12],
   });
 }
 
@@ -213,7 +213,7 @@ function scenePixIso() {
     kicker: 'TEHTÄVÄ 3', title: 'Kurkkuryöstö', obj: 'Nappaa kurkku tiskipöydältä. Älä herätä Taikaa!',
     portrait: pixPortrait('chico'),
     meters: [{ label: 'MAHA', value: 0.66, color: '#ff9d3c', note: 'Älä ahmi!' }],
-    action: 'POMOTA', papana: '×4', popcorn: true, joy: [12, -16],
+    action: 'POMOTA', papana: '×4', joy: [12, -16],
   });
 }
 
@@ -271,6 +271,6 @@ function scenePixFloor() {
     progress: '<span class="it">?</span><span class="it got">🧦</span>',
     portrait: pixPortrait('toto'),
     meters: [{ label: 'MELU', value: 0.85, color: '#ff9d3c', note: 'Taika heräsi!' }],
-    action: 'VINGU!', papana: '×2', popcorn: true, joy: [18, 0],
+    action: 'VINGU!', papana: '×2', joy: [18, 0],
   });
 }

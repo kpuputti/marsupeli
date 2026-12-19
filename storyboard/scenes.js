@@ -56,7 +56,6 @@ function hud(style, o) {
     <div class="act">${o.action}</div>
     ${o.action2 ? `<div class="act2">${o.action2}</div>` : ''}
     ${o.papana ? `<div class="act3 papana"><span class="pel"></span><b>PAPANA</b><em>${o.papana}</em></div>` : ''}
-    ${o.popcorn ? `<div class="act2 popcorn"><b>POP</b><b>CORN</b></div>` : ''}
   </div>`;
 }
 
