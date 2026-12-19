@@ -69,3 +69,7 @@ last.
 - VAIHDA moved from a big button above the action button to the top HUD row: the big one covered pigs at the bottom of the room.
 - M9 audio: all sounds synthesised with WebAudio (ported from storyboard/sounds.js, no files), plus small extras (klik, slurp, swish, pomps, poof, tick, ovikello, ovi). Music: 4 chiptune loops (koti = the storyboard "musa", hiivinta, leikki, finaali) shared between rooms instead of one per room (per-room music is on the cut list). Footsteps (askel) are very quiet and only for the pig you control. Music stops in menus and pause.
 - iOS: the AudioContext is created on the first pointerdown/touchend/keydown, a silent buffer wakes the output, and `navigator.audioSession.type = 'playback'` lets sound play with the silent switch on. Audio suspends when the page is hidden.
+- M10 icon: made by `scripts/make-icons.mjs` from the game's own pixel Toto in his fedora (no image tools needed); PNGs live in game/public/icons.
+- M10 service worker: network first for the page (so updates arrive when online), cache first for hashed assets; registered only in the built game.
+- M10 juice: a heart flies from the pig into the HUD progress on every goal step (deliveries, finds, survived doorbell rounds).
+- M10 perf: finale at 4× CPU throttle in Chrome: median frame 8.3 ms, worst 35 ms, no long tasks; trace showed no issues.

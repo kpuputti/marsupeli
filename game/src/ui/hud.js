@@ -1,5 +1,5 @@
 // In-game heads-up display (DOM over the canvas), styled like the storyboard.
-import { pigHead } from '../art/sprites.js';
+import { pigHead, heartSprite } from '../art/sprites.js';
 import { PIG_INFO } from '../world/world.js';
 
 const fmt = (t) => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`;
@@ -56,6 +56,25 @@ export class Hud {
   }
 
   set(key, val, fn) { if (this.last[key] !== val) { this.last[key] = val; fn(val); } }
+
+  // A heart flies from (x, y) (CSS px) into the progress icons or the meters.
+  flyHeart(x, y) {
+    const target = this.root.querySelector('.m-prog .it:not(.got)') || this.root.querySelector('.m-prog') || this.root.querySelector('.portrait');
+    if (!target || !this.root.animate) return;
+    const src = heartSprite();
+    const h = document.createElement('canvas');
+    h.width = src.width; h.height = src.height; h.getContext('2d').drawImage(src, 0, 0);
+    h.className = 'fly-heart';
+    this.root.appendChild(h);
+    const r = target.getBoundingClientRect(), app = this.root.getBoundingClientRect();
+    const tx = r.left + r.width / 2 - app.left, ty = r.top + r.height / 2 - app.top;
+    const fx = x - app.left, fy = y - app.top;
+    h.animate([
+      { transform: `translate(${fx}px, ${fy}px) scale(1)`, opacity: 1 },
+      { transform: `translate(${(fx + tx) / 2 + 30}px, ${Math.min(fy, ty) - 20}px) scale(1.6)`, opacity: 1, offset: 0.4 },
+      { transform: `translate(${tx}px, ${ty}px) scale(0.8)`, opacity: 0.6 },
+    ], { duration: 700, easing: 'ease-in' }).onfinish = () => { h.remove(); target.animate?.([{ transform: 'scale(1.35)' }, { transform: 'scale(1)' }], { duration: 250 }); };
+  }
 
   update(world) {
     const pig = world.pig, m = world.mission;

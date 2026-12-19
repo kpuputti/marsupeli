@@ -57,7 +57,7 @@ export default {
       ms.done.push(pig.carry);
       w.addItem(pig.carry, 92 + ms.done.length * 5, 229);
       pig.carry = null;
-      w.sfx('nam'); w.sparkle(pig.x, pig.y - 8, '#7fcf5f');
+      w.sfx('sydan'); w.sparkle(pig.x, pig.y - 8, '#7fcf5f');
       w.say(pig.x, pig.y - 22, `${ms.done.length}/3`, '#ffe14d', 14);
       if (ms.done.length === VEG.length) { w.win(); return; }
       // Pulla misses her warm spot and strolls back to it

@@ -84,6 +84,11 @@ export class App {
 
   onEvent(e) {
     if (e.type === 'sfx') audio.play(e.id, e.vol);
+    if (e.type === 'sfx' && e.id === 'sydan' && this.world && !this.manual) {
+      // a heart flies from the pig into the HUD
+      const R = this.renderer, cr = this.canvas.getBoundingClientRect(), p = this.world.pig;
+      this.hud.flyHeart(cr.left + (p.x - (R.cam.x || 0)) * R.scale, cr.top + (p.y - 14 - R.cam.y) * R.scale);
+    }
     else if (e.type === 'won') setTimeout(() => this.world?.status === 'won' && this.finish(), this.manual ? 0 : 1300);
     else if (e.type === 'lost') setTimeout(() => this.world?.status === 'lost' && this.screens.show('lost'), this.manual ? 0 : 1100);
   }

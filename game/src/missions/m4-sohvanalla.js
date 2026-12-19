@@ -44,7 +44,7 @@ export default {
         w.sfx('poof');
         if (it.hides === 'coin' || it.hides === 'sock') {
           ms.found.push(it.hides);
-          w.sfx('wheek'); w.sparkle(it.x, it.y - 6);
+          w.sfx('wheek'); w.sfx('sydan'); w.sparkle(it.x, it.y - 6);
           w.say(it.x, it.y - 18, NAMES[it.hides], '#ffe14d', 13, 1.3);
           if (ms.found.length === 2) tip(3, 'Löysit molemmat! Nyt ulos sohvan alta (vasemmalle).', 5);
         } else if (it.hides) {

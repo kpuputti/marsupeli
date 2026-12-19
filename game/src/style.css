@@ -226,3 +226,4 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .map-room.open:active { background: #ffe14d33; }
 @keyframes bob { to { transform: translateY(-3px); } }
 .toast { position: absolute; left: 16px; right: 16px; bottom: 90px; padding: 10px 12px; background: #1d1b33; border: 3px solid #ffe14d; color: #fff; text-align: center; font-size: 14px; box-shadow: 0 0 0 3px #0b0a14; z-index: 5; }
+.fly-heart { position: absolute; left: 0; top: 0; width: 21px; height: 18px; margin: -9px 0 0 -10px; image-rendering: pixelated; pointer-events: none; z-index: 6; }

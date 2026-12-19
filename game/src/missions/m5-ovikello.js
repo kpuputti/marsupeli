@@ -77,7 +77,7 @@ export default {
       const walkDone = ms.legs >= SNIFF_ROUTE.length && tik.state === 'patrol';
       if (walkDone || ms.result === 'found' && ms.timer <= 0 || ms.timer <= 0) {
         ms.phase = 'after'; ms.timer = 2.4;
-        if (!ms.result) { w.say(tik.x, tik.y - 26, 'hmm?', '#ffffff', 12, 1); w.sparkle(pig.x, pig.y - 8); }
+        if (!ms.result) { w.say(tik.x, tik.y - 26, 'hmm?', '#ffffff', 12, 1); w.sparkle(pig.x, pig.y - 8); w.sfx('sydan'); }
       }
     } else if (ms.phase === 'after') {
       if (ms.timer <= 0) {
