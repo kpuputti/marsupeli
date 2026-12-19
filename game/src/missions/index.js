@@ -3,8 +3,9 @@
 import { META } from './meta.js';
 import m1 from './m1-heinavarkaus.js';
 import m2 from './m2-kurkkuryosto.js';
+import m3 from './m3-kultainenporkkana.js';
 
-const LOGIC = Object.fromEntries([m1, m2].map((m) => [m.id, m]));
+const LOGIC = Object.fromEntries([m1, m2, m3].map((m) => [m.id, m]));
 export const MISSIONS = META.map((m) => ({
   ...m,
   kicker: m.n === 8 ? 'TEHTÄVÄ 8 · FINAALI' : `TEHTÄVÄ ${m.n}`,

@@ -264,7 +264,19 @@ const PET_DRAW = {
     g.drawImage(s, Math.round(p.x - s.width / 2), Math.round(p.y - s.height + 1 - bob));
   },
   taika(g, p, world) { PET_EXTRA.taika?.call(this, g, p, world); },
-  pilli(g, p, world) { PET_EXTRA.pilli?.call(this, g, p, world); },
+  pilli(g, p) {
+    const s = petSprite('pilli', p.face < 0);
+    const bob = p.moving ? Math.floor(this.time * 12) % 2 : 0;
+    const hop = p.state === 'pounce' ? Math.round(Math.abs(Math.sin(this.time * 14)) * 3) : p.state === 'startled' ? 3 : 0;
+    this.shadow(g, p.x, p.y, s.width - 2);
+    g.drawImage(s, Math.round(p.x - s.width / 2), Math.round(p.y - s.height + 1 - bob - hop));
+    if (p.state === 'play' || p.state === 'chase') {
+      // swishing tail
+      g.fillStyle = '#c98f4a';
+      const k = Math.floor(this.time * 6) % 2;
+      g.fillRect(Math.round(p.x - p.face * 9), Math.round(p.y - 6 - k * 2), 2, 4);
+    }
+  },
 };
 // filled in by modules that add pets later (keeps this file small)
 export const PET_EXTRA = {};

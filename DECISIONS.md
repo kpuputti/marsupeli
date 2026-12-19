@@ -50,3 +50,6 @@ last.
 - Mission 2: three vegetables, one trip each. Pulla strolls back to her
   warm spot by the crate after every delivery, so each trip needs a POMOTA.
   Snacks on the floor are eaten when you walk over them (+30 % MAHA each).
+- Mission 3: VINGU! startles Pilli (she jumps back), but each squeak adds
+  34 % MELU. A full MELU makes Pilli extra excited (faster) for a while and
+  costs the "quiet" bonus. Bonuses: not caught by Pilli, MELU never full.

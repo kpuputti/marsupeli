@@ -15,7 +15,7 @@ Read this first when starting or resuming. Keep it short and current.
 | M2 Game flow, saving and the reward | done | Select, mission list, intro, reward lap scene, pause, settings, save v1. Wardrobe/map stubs until M8. |
 | M3 Mission 1 Heinävarkaus | done | Tikva patrol/notice/herd/sniff, hiding, papana, tutorial hints. Bonuses: not herded, under 1:15. |
 | M4 Mission 2 Kurkkuryöstö | done | Kitchen, 3 veggies to the nest, Pulla blocks the crate (POMOTA), snacks fill MAHA. |
-| M5 Mission 3 Kultainen porkkana | todo | |
+| M5 Mission 3 Kultainen porkkana | done | Kids room, Pilli chase/pounce/yarn swats, VINGU startles, MELU meter. |
 | M6 Missions 4–7 | todo | |
 | M7 Mission 8 finale | todo | |
 | M8 Hats and rooms | todo | |
@@ -25,7 +25,7 @@ Read this first when starting or resuming. Keep it short and current.
 
 ## Now working on
 
-M5: mission 3 Kultainen porkkana (kids room, Pilli).
+M6: missions 4–7.
 
 ## Blocked
 

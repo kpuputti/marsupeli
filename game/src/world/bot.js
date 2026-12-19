@@ -40,3 +40,4 @@ export function headless(world) {
 
 // Boxes around uneaten snacks, so a careful bot walks around them.
 export const avoidSnacks = (w) => w.items.filter((i) => i.snack && !i.taken).map((i) => ({ x: i.x - 9, y: i.y - 4, w: 18, h: 9 }));
+export const avoidPets = (w) => w.pets.filter((p) => !p.gone).map((p) => ({ x: p.x - 22, y: p.y - 14, w: 44, h: 22 }));
