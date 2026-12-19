@@ -182,7 +182,7 @@ export class Screens {
     ].join('');
     const title = result.hearts === 3 ? 'Täydet sydämet!' : result.hearts === 2 ? 'Pääsit syliin!' : 'Syliin!';
     this.render(`
-      <div class="mission reward-top"><div class="m-kicker">TEHTÄVÄ SUORITETTU!</div><div class="m-title">${m.title}</div><div class="m-obj">${who} pääsi syliin rapsuteltavaksi. Aika ${fmt(result.time)}.</div></div>
+      <div class="mission reward-top"><div class="m-kicker">${m.n === 8 ? 'FINAALI SUORITETTU!' : 'TEHTÄVÄ SUORITETTU!'}</div><div class="m-title">${m.title}</div><div class="m-obj">${m.n === 8 ? `Kaikki kolme ehtivät kotiin ennen lapsia! Hyvää joulua! Aika ${fmt(result.time)}.` : `${who} pääsi syliin rapsuteltavaksi. Aika ${fmt(result.time)}.`}</div></div>
       <div class="reward-box">
         <div class="rw-hearts">${[0, 1, 2].map((k) => `<span class="rh" data-k="${k}">${canvasSlot(() => heartSprite('#3a3358'), 'heart h34')}</span>`).join('')}</div>
         <div class="rw-title">${title}</div>

@@ -70,6 +70,18 @@ export function drawReward(g, viewH, pigs, t, offY, hearts = 3) {
     g.drawImage(heartSprite(i % 2 ? '#ff8fb1' : '#ff5d8f'), Math.round(x), Math.round(y));
   }
   g.globalAlpha = 1;
+  if (pigs.length > 1) {
+    // the finale: confetti and snow
+    const cols = ['#ffe14d', '#ff5d8f', '#7fe0ff', '#7fcf5f', '#ffffff', '#c9bfff'];
+    for (let i = 0; i < 40; i++) {
+      const k = (t * (0.18 + (i % 5) * 0.03) + i * 0.137) % 1;
+      const x = (i * 29 + Math.sin(t * 1.6 + i) * 6) % 120;
+      const y = offY - 10 + k * 160;
+      g.fillStyle = cols[i % cols.length];
+      if (i % 3 === 0) g.fillRect(Math.round(x), Math.round(y), 1, 1);
+      else g.fillRect(Math.round(x), Math.round(y), (Math.floor(t * 6 + i) % 2) + 1, 2 - (Math.floor(t * 6 + i) % 2));
+    }
+  }
 }
 
 // text overlays ("rapsu", "puur...") in screen space

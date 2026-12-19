@@ -17,7 +17,7 @@ Read this first when starting or resuming. Keep it short and current.
 | M4 Mission 2 Kurkkuryöstö | done | Kitchen, 3 veggies to the nest, Pulla blocks the crate (POMOTA), snacks fill MAHA. |
 | M5 Mission 3 Kultainen porkkana | done | Kids room, Pilli chase/pounce/yarn swats, VINGU startles, MELU meter. |
 | M6 Missions 4–7 | done | 4 under the sofa (dark, dust bunnies, Taika's nose), 5 hall doorbell (hide in 10 s, papana trails, sneaking), 6 bedroom (lead Pilli to 3 yarn balls, she naps), 7 garden (carry 5 dandelions, don't eat, Taika licks). Long bots in `game/src/world/bots`. |
-| M7 Mission 8 finale | todo | |
+| M7 Mission 8 finale | done | Talo room, VAIHDA, 2:00 timer and lose screen, helper Tikva, all pets, confetti reward. |
 | M8 Hats and rooms | todo | |
 | M9 Sound and music | todo | |
 | M10 Polish and fun pass | todo | |
@@ -25,7 +25,7 @@ Read this first when starting or resuming. Keep it short and current.
 
 ## Now working on
 
-M7: mission 8 finale (talo room, VAIHDA, timer, helper Tikva).
+M8: hats in every view, wardrobe, house map, golden hat, free roaming.
 
 ## Blocked
 
