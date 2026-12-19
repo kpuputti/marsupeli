@@ -359,6 +359,7 @@
   .rtab td:first-child { color:var(--muted); width:16px; }
   .rtab small { display:block; color:var(--muted); font-size:11.5px; }
   .rtab .hc { width:40px; } .rtab .hc .hat-ic { width:36px; height:20px; background:#1d1b33; border-radius:4px; padding:1px 2px; }
+  .ptab td { padding:6px 4px; vertical-align:top; font-size:12.5px; } .ptab td:first-child { width:96px; color:var(--ink); } .ptab i { font-style:normal; font-weight:600; color:#2f8a4f; }
   footer { margin-top:64px; padding-top:24px; border-top:2px solid var(--ink); display:grid; grid-template-columns: 1fr 1fr; gap:28px; font-size:14px; }
   footer h4 { margin:0 0 8px; }
   footer ul { margin:0; padding-left:18px; }
@@ -386,8 +387,8 @@
 
 <div class="wrap">
   <header class="top">
-    <h1>Marsupeli<small>Storyboard v3.1 · angled top-down pixel art, eight missions, rewards, sounds and saving</small></h1>
-    <nav><a href="#flow">Flow</a><a href="#play">Gameplay</a><a href="#missions">Missions</a><a href="#rewards">Rewards</a><a href="#sounds">Sounds</a><a href="#save">Saving</a><a href="#controls">Buttons</a><a href="#cast">Cast</a></nav>
+    <h1>Marsupeli<small>Storyboard v3.2 · a Christmas present for the kids · angled top-down pixel art</small></h1>
+    <nav><a href="#flow">Flow</a><a href="#play">Gameplay</a><a href="#missions">Missions</a><a href="#pets-sec">Pets</a><a href="#rewards">Rewards</a><a href="#sounds">Sounds</a><a href="#save">Saving</a><a href="#controls">Buttons</a><a href="#cast">Cast</a></nav>
   </header>
 
   <h2 id="flow">The game in four screens</h2>
@@ -415,10 +416,27 @@
   <p class="lede">All eight go into the game. Each takes 2–4 minutes in one room and teaches one new thing. They start easy, and the last one uses everything. Each finished mission gives a hat and opens the room for the next one.</p>
   <div class="missions" id="mcards"></div>
 
+  <h2 id="pets-sec">The other pets: how they get in the way</h2>
+  <p class="lede">None of the pets are dangerous. They cost time and make missions funnier, and each one has a trick that beats it.</p>
+  <div class="row3">
+    <div><div class="phone"><div class="screen s-pixel" id="B1"></div></div><div class="cap"><b>Mission 7 · Voikukkajahti</b>Taika licks Chico, who already ate too much. Wet and with a stomach ache, he’s slow, and papanat pop out by themselves.</div></div>
+    <div><div class="phone"><div class="screen s-pixel" id="B2"></div></div><div class="cap"><b>Mission 8 · Kotiin ennen lapsia</b>Toto is already in the cage. Tikva herds Taco along a curved path. Switch guinea pigs with the VAIHDA button.</div></div>
+    <div class="notes">
+      <h4>Pet behaviours (all in the game)</h4>
+      <table class="rtab ptab">
+        <tr><td><b>Tikva herds</b></td><td>When she sees a guinea pig, she circles it and pushes it back toward the cage, so you lose time. <i>Beat it:</i> drop a PAPANA and she stops to sniff. In the finale she helps instead.</td></tr>
+        <tr><td><b>Taika licks</b></td><td>If she catches you, you get a slobbery lick: MÄRKÄ, slow for 3 seconds. <i>Beat it:</i> one VINGU! makes her back off.</td></tr>
+        <tr><td><b>Chico’s stomach ache</b></td><td>Each snack fills the MAHA meter. When it’s full, Chico slows down, his stomach rumbles, and papanat pop out by themselves, which the dogs then follow. It calms down after a short rest. <i>Beat it:</i> carry food home instead of eating it.</td></tr>
+        <tr><td><b>Pulla blocks</b></td><td>Naps in doorways and won’t move. <i>Beat it:</i> go around her, or POMOTA.</td></tr>
+        <tr><td><b>Pilli plays</b></td><td>Chases anything that moves and sends toys rolling. <i>Beat it:</i> keep her busy with a yarn ball.</td></tr>
+      </table>
+    </div>
+  </div>
+
   <h2 id="rewards">Rewards: hearts, lap time, hats and rooms</h2>
   <p class="lede">Every finished mission ends in a kid’s lap and gives 1–3 hearts (♥ lap, ♥♥ petting, ♥♥♥ a treat too). It also unlocks a hat and a new part of the house. Collecting all 24 hearts unlocks the golden hat.</p>
   <div class="row3">
-    <div><div class="phone"><div class="screen s-pixel" id="R1"></div></div><div class="cap"><b>Hat wardrobe</b>Any guinea pig can wear any unlocked hat. Chico in the chef’s hat, because of course.</div></div>
+    <div><div class="phone"><div class="screen s-pixel" id="R1"></div></div><div class="cap"><b>Hat wardrobe</b>Any guinea pig can wear any unlocked hat. Chico in Herkkukokin myssy, because of course.</div></div>
     <div><div class="phone"><div class="screen s-pixel" id="R2"></div></div><div class="cap"><b>House map</b>Locked rooms stay dark. The secret spot under the sofa is marked with a dotted line.</div></div>
     <div class="notes">
       <h4>What each mission unlocks</h4>
@@ -463,14 +481,11 @@
       <div class="btnrow"><span class="sw sw-pap"><i></i>PAPANA</span><div><b>PAPANA</b> Drop a papana. The dogs stop to sniff it (<i>nuuh nuuh</i>), and the cats step carefully around it. It also marks the way back. Taco never runs out. Chico drops them automatically when his stomach hurts.</div></div>
     </div>
     <div>
-      <h4 style="margin-top:0">More fun ideas</h4>
+      <h4 style="margin-top:0">More fun ideas (maybe later)</h4>
       <ul>
-        <li><b>Lap time:</b> every mission ends in a kid’s lap. 1–3 hearts: ♥ lap, ♥♥ petting, ♥♥♥ a treat too.</li>
-        <li><b>Tikva herds:</b> a Finnish Lapphund is a herding dog, so she tries to herd the guinea pig back to the cage.</li>
-        <li><b>Taika licks:</b> if she catches you, you get a slobbery lick and slow down for a moment.</li>
-        <li><b>Pulla blocks, Pilli plays:</b> the cats aren’t dangerous. Pulla is in the way, and Pilli wants to play.</li>
-        <li><b>Stomach ache:</b> when Chico overeats, he slows down, his stomach rumbles, and papanat start popping out.</li>
-        <li><b>Toto’s hat:</b> whatever hat he wears could fall off when he’s startled, and he has to go back for it.</li>
+        <li><b>Hat falls off:</b> when a guinea pig gets startled, its hat flies off and it has to go back for it.</li>
+        <li><b>Christmas morning:</b> after the finale, the whole house is decorated, and every guinea pig wears Joulumarsun lakki.</li>
+        <li><b>Photo mode:</b> pose all three guinea pigs in their hats and save a picture.</li>
       </ul>
     </div>
   </div>
@@ -499,8 +514,8 @@
   </div>
 
   <footer>
-    <div><h4>Decided</h4><ul class="done"><li>Pixel art with the angled top-down camera.</li><li>All eight missions.</li><li>Rewards: hearts, lap time, hats and new rooms.</li><li>Retro synth sounds made in code.</li><li>Progress saved in the browser.</li></ul></div>
-    <div><h4>Still open</h4><ul><li>Which of the other fun ideas (Tikva herds, Taika licks, Chico’s stomach ache) go in first?</li><li>Should the kids name the hats or design new ones?</li></ul></div>
+    <div><h4>Decided</h4><ul class="done"><li>Pixel art with the angled top-down camera.</li><li>All eight missions.</li><li>Rewards: hearts, lap time, hats and new rooms. The hat names are set.</li><li>Pet behaviours: Tikva herds, Taika licks, Chico’s stomach ache, Pulla blocks, Pilli plays.</li><li>Retro synth sounds made in code.</li><li>Progress saved in the browser.</li></ul></div>
+    <div><h4>Next</h4><ul><li>Build the game: first the movement, HUD and mission 1, then the other rooms one at a time.</li><li>It’s a Christmas present, so the kids shouldn’t see anything before then.</li></ul></div>
   </footer>
 
   <details id="earlier"><summary>Earlier explorations: v2 camera options and v1 art styles</summary>
@@ -525,6 +540,8 @@
   $('F3').innerHTML = sceneTotoCarrot();
   $('F4').innerHTML = rewardScreen();
   $('G1').innerHTML = scenePixOblique();
+  $('B1').innerHTML = sceneGardenLick();
+  $('B2').innerHTML = sceneFinaleHerd();
   $('R1').innerHTML = wardrobeScreen();
   $('R2').innerHTML = houseMapScreen();
   $('G2').innerHTML = sceneChicoKitchen();

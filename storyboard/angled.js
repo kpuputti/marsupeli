@@ -39,7 +39,7 @@ function wardrobeScreen() {
     <div class="sel-title">Kuka pukeutuu?</div>
     <div class="tabs">${tabs}</div>
     <div class="preview">${svgOf(renderPixel(pigSide('chico', { hat: 'kokki' }), PAL.pixel, 40))}<span class="spk s1">+</span><span class="spk s2">+</span></div>
-    <div class="hatname"><b>Kokin hattu</b><small>Kurkkuryöstö · tehtävä 2</small></div>
+    <div class="hatname"><b>${HATS.kokki.fi}</b><small>Kurkkuryöstö · tehtävä 2</small></div>
     <div class="hatgrid">${slots}</div>
     <div class="hatnote">Kaikki 24 ${pixHeart('#ff5d8f', 12)} = Kultainen hattu</div>
     <div class="sel-btn">Valmis ▸</div>
@@ -311,8 +311,95 @@ function rewardScreen(name = 'toto', title = 'Kultainen porkkana', obj = 'Toto l
       <div class="rw-hearts">${hearts(3, 34)}</div>
       <div class="rw-title">Pääsit syliin!</div>
       <div class="rw-list"><span>♥ Sylissä</span><span>♥ Rapsutuksia</span><span>♥ Herkkupala</span></div>
-      <div class="rw-unlocks"><div class="ul">${hatIcon('merirosvo', 40)}<span><small>UUSI HATTU</small>Merirosvohattu</span></div><div class="ul">${pixSofa()}<span><small>UUSI ALUE</small>Sohvan alus</span></div></div>
+      <div class="rw-unlocks"><div class="ul">${hatIcon('merirosvo', 40)}<span><small>UUSI HATTU</small>${HATS.merirosvo.fi}</span></div><div class="ul">${pixSofa()}<span><small>UUSI ALUE</small>Sohvan alus</span></div></div>
       <div class="sel-btn">Seuraava tehtävä ▸</div>
     </div>
   </div>`;
+}
+
+// =====================================================================
+// Mission 7, garden: Taika licks Chico, whose stomach already aches.
+// =====================================================================
+function sceneGardenLick() {
+  const P = new Pix(120, 247, '#1b1630');
+  let ov = '';
+  // house wall with the back door and steps
+  P.rect(0, 58, 120, 44, '#c9b48f'); for (let y = 62; y < 102; y += 6) P.rect(0, y, 120, 1, '#b39d77');
+  P.rect(0, 56, 120, 3, '#8f5d34');
+  P.rect(50, 64, 22, 38, '#8f5d34'); P.rect(52, 66, 18, 36, '#4f9a7a'); P.rect(66, 82, 2, 3, '#e9c46a');
+  P.rect(46, 102, 30, 4, '#a8a2b8'); P.rect(44, 106, 34, 4, '#8a8499');
+  P.rect(10, 68, 26, 18, '#e9e1f7'); P.rect(12, 70, 22, 14, '#7fc8f0'); P.rect(22, 70, 2, 14, '#e9e1f7');
+  P.rect(86, 68, 26, 18, '#e9e1f7'); P.rect(88, 70, 22, 14, '#7fc8f0'); P.rect(98, 70, 2, 14, '#e9e1f7');
+  // lawn
+  for (let y = 102; y < 247; y += 4) for (let x = 0; x < 120; x += 4) P.rect(x, y, 4, 4, ((x + y) / 4) % 2 ? '#6cbf4a' : '#62b244');
+  for (let i = 0; i < 70; i++) { const x = (i * 37) % 118, y = 110 + ((i * 53) % 130); P.set(x, y, '#4f9a3c'); P.set(x + 1, y - 1, '#4f9a3c'); }
+  P.rect(44, 106, 34, 4, '#8a8499');
+  // fence on the sides
+  [0, 112].forEach((fx) => { for (let y = 104; y < 247; y += 10) { P.rect(fx + 2, y, 4, 9, '#f1ece2'); P.set(fx + 3, y, '#d8d1c4'); } P.rect(fx, 110, 8, 2, '#d8d1c4'); });
+  // flower bed + dandelions to collect
+  P.ellipse(96, 128, 12, 6, '#7a4e33'); [[90, 126, '#d9584a'], [96, 124, '#ffffff'], [102, 127, '#d96bb0']].forEach(([x, y, c]) => { P.rect(x, y, 2, 2, c); P.set(x, y + 2, '#4f9a3c'); });
+  const dand = (x, y) => { P.rect(x, y + 2, 1, 4, '#3f7f2f'); P.set(x - 1, y + 4, '#4f9a3c'); P.ellipse(x, y, 2.5, 2.5, '#ffd23f'); P.set(x, y, '#e0a920'); };
+  [[22, 134], [96, 196], [58, 198]].forEach(([x, y]) => { dand(x, y); spark(P, x + 5, y - 4, '#fff5b0'); });
+  // carried home: two dandelions by the door
+  P.rect(56, 112, 12, 5, '#c49a6c'); P.ellipse(59, 111, 2, 2, '#ffd23f'); P.ellipse(64, 111, 2, 2, '#ffd23f');
+  ov += ptxt(62, 124, 'kotipesä', { size: 10, fill: '#ffffff', anchor: 'middle' });
+  // Chico: stomach ache, papanat popping out by themselves
+  const cb = P.feet(sp(pigSide('chico'), 21, true), 78, 172);
+  [[94, 170], [99, 166], [104, 171]].forEach(([x, y]) => pel(P, x, y));
+  ov += ptxt(102, 162, 'plop', { size: 10, fill: '#ffffff', anchor: 'middle' });
+  ov += ptxt(78, cb.y - 2, 'murr murr', { size: 11, fill: '#ff9d3c', anchor: 'middle' });
+  // Taika: big friendly lick
+  const tb = P.feet(sp(taikaSide(), 40), 34, 182);
+  P.rect(tb.x + tb.w - 2, tb.y + Math.round(tb.h * 0.62), 6, 3, '#ff8fb1'); P.rect(tb.x + tb.w + 3, tb.y + Math.round(tb.h * 0.62) - 1, 3, 3, '#ff8fb1');
+  // drops on Chico
+  [[72, 154], [85, 152], [68, 162], [90, 160]].forEach(([x, y]) => { P.set(x, y, '#ffffff'); P.rect(x - 1, y + 1, 3, 2, '#7fe0ff'); });
+  ov += ptxt(40, 146, 'SLURP!', { size: 15, fill: '#ff8fb1', anchor: 'middle' });
+  ov += ptxt(30, 192, 'Taika', { size: 11, fill: '#c9bfff', anchor: 'middle' });
+  return pixScene(P, ov) + hud('pixel', {
+    kicker: 'TEHTÄVÄ 7', title: 'Voikukkajahti', obj: 'Vie 5 voikukkaa kotipesään. Älä syö niitä!',
+    progress: '<span class="it got">✿</span><span class="it got">✿</span><span class="it">✿</span><span class="it">✿</span><span class="it">✿</span>',
+    portrait: pixPortrait('chico'),
+    meters: [{ label: 'MAHA', value: 0.9, color: '#ff5d5d', note: 'Mahakipu!' }, { label: 'TILA', kind: 'text', text: 'MÄRKÄ · hidas 3 s' }],
+    action: 'POMOTA', papana: 'auto', joy: [8, -14],
+  });
+}
+
+// =====================================================================
+// Mission 8, finale: switch pigs; Tikva herds Taco toward the cage.
+// =====================================================================
+function sceneFinaleHerd() {
+  const P = new Pix(120, 247, '#1b1630');
+  let ov = '';
+  aWall(P, '#8a74b3', '#9682be', '#b8a6dc', '#5c4a7d');
+  // clock on the wall: almost four
+  P.ellipse(30, 80, 9, 9, '#f1ece2'); P.ellipse(30, 80, 8, 8, '#ffffff'); P.line([30, 80], [30, 74], '#1b1630'); P.line([30, 80], [35, 82], '#d9584a');
+  // front door with window: kids are coming
+  P.rect(84, 66, 24, 37, '#8f5d34'); P.rect(86, 68, 20, 35, '#a8754f'); P.rect(90, 72, 12, 8, '#7fc8f0'); P.rect(102, 86, 2, 3, '#e9c46a');
+  [[93, 74], [97, 75]].forEach(([x, y]) => P.rect(x, y, 2, 4, '#3a3358'));
+  ov += ptxt(96, 112, 'lapset tulossa!', { size: 10, fill: '#ffe14d', anchor: 'middle' });
+  aPlanks(P, '#c99a63', '#d4a66d', '#a87a48');
+  aSides(P, '#5c4a7d');
+  // the cage (goal) with Toto already inside
+  P.rect(6, 106, 40, 24, '#e9e1f7'); P.rect(7, 107, 38, 22, '#f4d58d'); for (let y = 108; y < 128; y += 4) for (let x = 8; x < 44; x += 6) P.rect(x, y, 2, 1, '#e9b949');
+  P.feet(sp(pigSide('toto'), 16), 20, 126);
+  for (let x = 6; x < 46; x += 3) P.rect(x, 100, 1, 30, '#b8b2c8'); P.rect(6, 100, 40, 2, '#8a8499'); P.rect(6, 128, 40, 3, '#8a8499');
+  P.rect(46, 112, 8, 2, '#ffe14d'); spark(P, 50, 106);
+  ov += ptxt(26, 140, 'häkki 1/3', { size: 11, fill: '#ffe14d', anchor: 'middle' });
+  // Chico waiting on the rug, not selected
+  P.ellipse(84, 140, 28, 10, '#d9584a'); P.ellipse(84, 140, 24, 8, '#e9796a');
+  P.feet(sp(pigSide('chico'), 18, true), 92, 143);
+  ov += ptxt(92, 152, 'odottaa', { size: 10, fill: '#ffffff', anchor: 'middle' });
+  // Taco, being herded by Tikva in a dotted arc toward the cage
+  const tb = P.feet(sp(pigSide('taco'), 20, true), 50, 178);
+  for (let a = 0.1; a < 3.0; a += 0.22) P.rect(Math.round(54 + Math.cos(a) * 32), Math.round(186 - Math.sin(a) * 20), 2, 1, '#ffffff');
+  P.poly([[20, 184], [24, 176], [28, 184]], '#ffffff');
+  P.line([42, 166], [34, 146], '#ffe14d'); P.poly([[30, 148], [33, 140], [37, 147]], '#ffe14d');
+  P.feet(sp(tikvaSide(), 30, true), 94, 190);
+  ov += ptxt(94, 199, 'Tikva paimentaa!', { size: 11, fill: '#7fe0ff', anchor: 'middle' });
+  return pixScene(P, ov) + hud('pixel', {
+    kicker: 'TEHTÄVÄ 8 · FINAALI', title: 'Kotiin ennen lapsia', obj: 'Kaikki kolme häkkiin! Vaihda marsua napista.',
+    portrait: pixPortrait('taco'),
+    meters: [{ label: 'AIKA', value: 0.35, color: '#7fe0ff', note: '0:42' }, { label: 'VAIHDA', kind: 'text', text: 'Toto ✓ · Chico · <b>Taco</b>' }],
+    action: 'PIILOUDU', papana: '∞', joy: [-10, -16],
+  });
 }
