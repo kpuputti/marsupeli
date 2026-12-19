@@ -1,0 +1,36 @@
+# Progress
+
+Read this first when starting or resuming. Keep it short and current.
+
+## Morning summary
+
+(Written when every milestone is done.)
+
+## Status
+
+| Milestone | Status | Notes |
+|---|---|---|
+| M0 Setup | todo | |
+| M1 Engine and movement | todo | |
+| M2 Game flow, saving and the reward | todo | |
+| M3 Mission 1 Heinävarkaus | todo | |
+| M4 Mission 2 Kurkkuryöstö | todo | |
+| M5 Mission 3 Kultainen porkkana | todo | |
+| M6 Missions 4–7 | todo | |
+| M7 Mission 8 finale | todo | |
+| M8 Hats and rooms | todo | |
+| M9 Sound and music | todo | |
+| M10 Polish and fun pass | todo | |
+| M11 Final check and hand-off | todo | |
+
+## Now working on
+
+Nothing yet. Start with M0.
+
+## Blocked
+
+Nothing.
+
+## Cut
+
+Nothing.
