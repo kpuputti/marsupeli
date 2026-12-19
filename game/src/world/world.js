@@ -252,7 +252,7 @@ export class World {
       if (moved > 0.05) {
         pig.moving = true;
         pig.walkT += dt * (speed / 40);
-        if (pig.trailEvery) {
+        if (pig.trailEvery && !(pig.sneakSafe && mag < 0.7)) {
           pig.trail += moved;
           if (pig.trail >= pig.trailEvery) { pig.trail = 0; this.dropPapana(pig, true); }
         }

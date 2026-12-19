@@ -4,17 +4,18 @@
 import { walkTo, distTo } from './common.js';
 
 export const tikva = {
-  init: (o) => ({ route: o.route || [], ri: 0, sight: o.sight ?? 44, smell: o.smell ?? 58, state: 'patrol', alarm: 0, helper: !!o.helper, wait: 0 }),
+  init: (o) => ({ route: o.route || [], ri: 0, sight: o.sight ?? 44, smell: o.smell ?? 58, sniffTime: o.sniffTime ?? 2.8, speed: o.speed ?? 20, state: 'patrol', alarm: 0, helper: !!o.helper, wait: 0 }),
 
   update(p, w, dt) {
     p.t += dt;
+    if (p.gone) return;
     p.moving = false;
     const pig = w.pig;
     const home = w.zone('home');
     const homePt = home ? [home.x + home.w / 2, home.y + home.h / 2 + 2] : [p.x, p.y];
 
     // papana nearby? Sniffing beats everything except an ongoing herd.
-    if (p.state !== 'herd' && p.state !== 'sniff' && p.state !== 'backoff' && !p.helper) {
+    if (p.state !== 'herd' && p.state !== 'sniff' && p.state !== 'backoff' && !p.helper && !p.gone) {
       const pap = w.papanat.find((q) => !q.sniffed && Math.hypot(q.x - p.x, q.y - p.y) < p.smell);
       if (pap) { p.state = 'sniff'; p.target = pap.id; p.sniffT = 0; p.alarm = 0; w.say(p.x, p.y - 26, '?', '#ffffff', 14, 0.6); }
     }
@@ -23,7 +24,7 @@ export const tikva = {
       case 'patrol': {
         if (p.wait > 0) { p.wait -= dt; break; }
         const wp = p.route[p.ri];
-        if (wp && walkTo(p, w, wp[0], wp[1], p.helper ? 30 : 20, dt)) { p.ri = (p.ri + 1) % p.route.length; p.wait = 0.8; }
+        if (wp && walkTo(p, w, wp[0], wp[1], p.helper ? 30 : p.speed, dt)) { p.ri = (p.ri + 1) % p.route.length; p.wait = 0.8; }
         break;
       }
       case 'sniff': {
@@ -35,7 +36,7 @@ export const tikva = {
         p.sniffT += dt;
         p.face = pap.x > p.x ? 1 : -1;
         if (Math.floor(before / 0.9) !== Math.floor(p.sniffT / 0.9)) w.say(p.x + p.face * 10, p.y - 24 - (Math.floor(p.sniffT / 0.9) % 2) * 5, 'nuuh', '#ffe14d', 11, 0.9);
-        if (p.sniffT > 2.8) { pap.sniffed = true; p.state = 'patrol'; p.wait = 0.4; w.emit('sniffed', { papana: pap }); }
+        if (p.sniffT > p.sniffTime) { pap.sniffed = true; p.state = 'patrol'; p.wait = p.sniffTime < 1 ? 0 : 0.4; w.emit('sniffed', { papana: pap, tikva: p }); }
         break;
       }
       case 'herd': {
@@ -79,7 +80,7 @@ export const tikva = {
 
     // noticing
     if (p.state === 'patrol' || p.state === 'alert' || (p.helper && p.state === 'rest' && false)) {
-      const sees = w.visible(pig) && !pig.herd && distTo(p, pig) < p.sight && w.status === 'play';
+      const sees = w.visible(pig) && !pig.herd && distTo(p, pig) < p.sight && w.status === 'play' && !p.noHerd;
       if (sees) {
         p.alarm = Math.min(1, p.alarm + dt * (p.helper ? 2 : distTo(p, pig) < 22 ? 1.5 : 0.85));
         p.face = pig.x > p.x ? 1 : -1;

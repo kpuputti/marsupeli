@@ -36,6 +36,15 @@ const ROUTES = {
     }
     m.walkTo(12, 168, opts);
   },
+  ovikello: () => {
+    const m = window.__marsu, w = m.app.world;
+    for (const [x, y] of [[104, 228], [24, 160], [102, 128]]) {
+      m.walkTo(x, y, { sneak: 0.55 });
+      m.input({ power: true }); m.step(1);
+      const r = w.ms.round;
+      while (w.status === 'play' && w.ms.round === r) m.wait(30);
+    }
+  },
 };
 
 async function playMission(page, id, { hearts = 3, hat, room } = {}) {
@@ -94,4 +103,10 @@ test('mission 4 bot playthrough: 3 hearts and the cap', async ({ page }) => {
   await open(page);
   await page.evaluate(() => __marsu.setSave({ hearts: { heinavarkaus: 3, kurkkuryosto: 3, kultainenporkkana: 2 } }));
   await playMission(page, 'sohvanalla', { hearts: 3, hat: 'lippis', room: 'eteinen' });
+});
+
+test('mission 5 bot playthrough: sneaking and hiding gives 3 hearts and the party hat', async ({ page }) => {
+  await open(page);
+  await page.evaluate(() => __marsu.setSave({ hearts: { heinavarkaus: 3, kurkkuryosto: 3, kultainenporkkana: 2, sohvanalla: 1 } }));
+  await playMission(page, 'ovikello', { hearts: 3, hat: 'synttari', room: 'makuuhuone' });
 });

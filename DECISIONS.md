@@ -57,3 +57,5 @@ last.
   The room is dark with light around Toto; dust bunnies glint faintly.
   Taika's nose pokes in from the open front edge; VINGU! sends it away 6 s.
   After finding both things you leave through the side you came in.
+- M5 Ovikello: 3 doorbell rounds with 10 s to hide; hide spots only (PIILOUDU fails in the open); running Taco drops a papana every 26 px but sneaking (joystick under 70%) drops none; Tikva walks the hall after the door opens and follows papana chains to the spot; a used spot gets a bag on it. Why: the storyboard asks for a hide timer and papana trails giving Taco away, and a new spot each round keeps it fresh.
+- New sound ids for M9: ovikello, ovi, tick.

@@ -199,7 +199,8 @@ export function installDebug(app) {
     setSeed(n) { app.seed = n; },
     setSave(s) { app.save = { ...save.load(), ...s }; app.persist(); },
     // Walk the active pig to (x, y) along a path, stepping the game. Returns true when there.
-    // opts: maxSteps, avoid ('snacks' | 'pets'), power (a function (world) => bool, as source text)
+    // opts: maxSteps, avoid ('snacks' | 'pets'), power (a function (world) => bool, as source text),
+    // sneak (max joystick push, e.g. 0.55)
     walkTo(x, y, opts = {}) {
       if (typeof opts === 'number') opts = { maxSteps: opts };
       app.manual = true;
@@ -207,7 +208,8 @@ export function installDebug(app) {
       const avoid = { snacks: avoidSnacks, pets: avoidPets }[opts.avoid] || null;
       const power = opts.power ? new Function('w', `return (${opts.power})`) : null;
       const r = walkTo(w, x, y, (inp) => {
-        app.input.sim = { x: inp.x, y: inp.y };
+        const k = opts.sneak ? Math.min(1, opts.sneak / (Math.hypot(inp.x, inp.y) || 1)) : 1;
+        app.input.sim = { x: inp.x * k, y: inp.y * k };
         if (power?.(w)) app.input.press('power');
         app.step();
       }, opts.maxSteps || 1800, 2.5, avoid);
