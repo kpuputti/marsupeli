@@ -109,6 +109,7 @@ export class App {
     this.paused = false;
     this.acc = 0;
     this.screens.clear();
+    this.canvas.style.visibility = 'visible';
     this.screen = 'play';
     this.hudEl.hidden = false;
     this.hud.build(this.world, { onPause: () => this.pause() });

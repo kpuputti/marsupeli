@@ -42,3 +42,8 @@ last.
   The mission clock is shown on the reward line as extra info.
 - Reward lap items follow the storyboard: ♥ Sylissä, ♥ Rapsutuksia,
   ♥ Herkkupala. Bonus goals are listed below with ✓/✗.
+- Mission 1 is one trip (hay and back), about a minute for a careful kid. It
+  is the tutorial, so it stays short. If Tikva herds Taco while he carries
+  the hay, the hay drops where he was caught (no free win by being herded).
+- PIILOUDU works anywhere: in a box or shadow you stay hidden until you
+  move; on open floor you "become a rug" for 3 s.

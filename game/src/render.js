@@ -82,7 +82,7 @@ export class Renderer {
     const list = [];
     for (const p of art.props) if (!world.ms.hideProps?.includes(p.id)) list.push({ base: p.base, prop: p });
     for (const it of world.items) if (!it.taken && !it.hidden) list.push({ base: it.y + (it.lift || 0), item: it });
-    for (const pet of world.pets) if (!pet.gone) list.push({ base: pet.y, pet });
+    for (const pet of world.pets) if (!pet.gone) list.push({ base: pet.y + (pet.zBoost || 0), pet });
     world.pigs.forEach((pig, i) => list.push({ base: pig.y + (pig.hidden === 'box' ? 50 : 0) * 0, pig, active: i === world.active }));
     list.sort((a, b) => a.base - b.base);
     const pigs = world.pigs;

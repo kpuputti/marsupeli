@@ -1,8 +1,9 @@
 // Mission registry, in play order. Each mission module adds its logic to the
 // storyboard facts in meta.js.
 import { META } from './meta.js';
+import m1 from './m1-heinavarkaus.js';
 
-const LOGIC = {};
+const LOGIC = Object.fromEntries([m1].map((m) => [m.id, m]));
 export const MISSIONS = META.map((m) => ({
   ...m,
   kicker: m.n === 8 ? 'TEHTÄVÄ 8 · FINAALI' : `TEHTÄVÄ ${m.n}`,

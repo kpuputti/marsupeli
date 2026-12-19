@@ -27,7 +27,7 @@ export default {
     { x: 38, y: 114, w: 44, h: 5, kind: 'shadow', name: 'sohvan alla' },
   ],
   zones: {
-    hay: { x: 4, y: 108, w: 32, h: 20 },
+    hay: { x: 2, y: 104, w: 36, h: 28 },
     home: cageZone(...CAGE),
     door: { x: 92, y: 104, w: 22, h: 10 },
   },

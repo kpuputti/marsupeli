@@ -45,7 +45,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .m-bar::after { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(90deg, transparent 0 10px, #0b0a14 10px 12px); }
 .m-note { color: #ff9d3c; font-size: 11px; }
 .m-text { color: #ffe14d; }
-.hint { position: absolute; left: 50%; transform: translateX(-50%); bottom: calc(env(safe-area-inset-bottom, 0px) + 176px); max-width: 300px; text-align: center; background: #1d1b33ee; border: 3px solid #ffe14d; box-shadow: 0 0 0 3px #0b0a14; padding: 6px 10px; font-size: 13px; color: #fff; animation: hintIn .3s steps(3); }
+.hint { position: absolute; left: 50%; transform: translateX(-50%); bottom: calc(env(safe-area-inset-bottom, 0px) + 150px); max-width: 300px; text-align: center; background: #1d1b33ee; border: 3px solid #ffe14d; box-shadow: 0 0 0 3px #0b0a14; padding: 6px 10px; font-size: 13px; color: #fff; animation: hintIn .3s steps(3); }
 @keyframes hintIn { from { transform: translate(-50%, 10px); opacity: 0; } }
 .joyzone { position: absolute; left: 0; bottom: 0; width: 52%; height: calc(env(safe-area-inset-bottom, 0px) + 190px); }
 .joy { position: absolute; left: 18px; bottom: calc(env(safe-area-inset-bottom, 0px) + 22px); width: 116px; height: 116px; background: #ffffff26; clip-path: polygon(30% 0,70% 0,100% 30%,100% 70%,70% 100%,30% 100%,0 70%,0 30%); }
