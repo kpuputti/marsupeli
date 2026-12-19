@@ -38,7 +38,8 @@ export class Input {
     };
     zone.addEventListener('pointerdown', (e) => {
       e.preventDefault();
-      if (this.joy.id !== null) return;
+      // the newest finger on the stick drives it (a second thumb, or a lost
+      // pointerup, must never leave the stick dead)
       this.joy.id = e.pointerId;
       zone.setPointerCapture?.(e.pointerId);
       base.classList.add('on');

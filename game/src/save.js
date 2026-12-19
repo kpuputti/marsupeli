@@ -1,4 +1,5 @@
 // Progress saved in localStorage under "marsupeli-save" (shape from the storyboard).
+import { META, ROOM_NAMES } from './missions/meta.js';
 export const KEY = 'marsupeli-save';
 export const VERSION = 1;
 export const ALL_HEARTS = 24;
@@ -14,6 +15,11 @@ export const defaults = () => ({
   seen: {},
 });
 
+// ids an old or hand-edited save may only contain
+const MISSION_IDS = new Set(META.map((m) => m.id));
+const HAT_IDS = new Set(['fedora', 'kulta', ...META.map((m) => m.hat)]);
+const ROOM_IDS = new Set(Object.keys(ROOM_NAMES));
+
 const store_ = () => { try { return globalThis.localStorage; } catch { return null; } };
 
 export function migrate(raw) {
@@ -23,10 +29,14 @@ export function migrate(raw) {
   // future versions: transform here based on raw.version
   s.version = VERSION;
   s.hearts = typeof s.hearts === 'object' && s.hearts ? { ...s.hearts } : {};
-  for (const k of Object.keys(s.hearts)) s.hearts[k] = Math.max(0, Math.min(3, Math.round(+s.hearts[k] || 0)));
-  s.hats = Array.isArray(s.hats) ? [...new Set(['fedora', ...s.hats])] : d.hats;
-  s.rooms = Array.isArray(s.rooms) ? [...new Set(['olohuone', ...s.rooms])] : d.rooms;
-  s.wearing = { ...d.wearing, ...(s.wearing || {}) };
+  for (const k of Object.keys(s.hearts)) {
+    if (MISSION_IDS.has(k)) s.hearts[k] = Math.max(0, Math.min(3, Math.round(+s.hearts[k] || 0)));
+    else delete s.hearts[k];
+  }
+  s.hats = Array.isArray(s.hats) ? [...new Set(['fedora', ...s.hats])].filter((h) => HAT_IDS.has(h)) : d.hats;
+  s.rooms = Array.isArray(s.rooms) ? [...new Set(['olohuone', ...s.rooms])].filter((r) => ROOM_IDS.has(r)) : d.rooms;
+  const wearing = typeof s.wearing === 'object' && s.wearing ? s.wearing : {};
+  s.wearing = Object.fromEntries(Object.keys(d.wearing).map((n) => [n, n in wearing ? wearing[n] : d.wearing[n]]));
   for (const k of Object.keys(s.wearing)) if (s.wearing[k] && !s.hats.includes(s.wearing[k])) s.wearing[k] = null;
   if (!['toto', 'chico', 'taco'].includes(s.lastPig)) s.lastPig = 'toto';
   s.sound = s.sound !== false;

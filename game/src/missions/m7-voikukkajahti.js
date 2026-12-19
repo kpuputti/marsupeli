@@ -61,8 +61,11 @@ export default {
     // never run out: a new dandelion pops up if too many got eaten
     const left = w.items.filter((i) => i.flower && !i.taken).length + (pig.carry ? 1 : 0);
     if (ms.delivered + left < NEED) {
-      const free = DANDELIONS.filter(([x, y]) => Math.hypot(x - pig.x, y - pig.y) > 30);
-      const [x, y] = free[Math.floor(w.rng() * free.length)] || DANDELIONS[0];
+      // not next to the pig, and never on top of a flower that is still there
+      const empty = DANDELIONS.filter(([x, y]) => !w.items.some((i) => i.flower && !i.taken && Math.hypot(i.x - x, i.y - y) < 12));
+      const free = empty.filter(([x, y]) => Math.hypot(x - pig.x, y - pig.y) > 30);
+      const pool = free.length ? free : empty.length ? empty : DANDELIONS;
+      const [x, y] = pool[Math.floor(w.rng() * pool.length)];
       w.addItem('dandelion', x, y, { flower: true });
       w.puff(x, y - 3, '#ffe14d', 6, 10);
       w.say(x, y - 12, 'uusi!', '#ffe14d', 10, 1);

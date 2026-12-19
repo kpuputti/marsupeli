@@ -1,0 +1,67 @@
+// Random "kid" play in every mission and every room's free roaming: nothing
+// throws, nobody gets NaN, leaves the room or ends up inside furniture, and no
+// pet stays stuck in one busy state (e.g. Tikva sniffing forever).
+import { describe, it, expect } from 'vitest';
+import { World, PIG_BOX } from '../../game/src/world/world.js';
+import { ROOMS } from '../../game/src/world/rooms/index.js';
+import { MISSIONS, missionById, freeRoam } from '../../game/src/missions/index.js';
+import { makeRng } from '../../game/src/engine/rng.js';
+import { overlaps, feetBox } from '../../game/src/engine/collide.js';
+
+const make = (mission, room, names, seed) => new World({ room, mission, pigs: names.map((n) => ({ name: n, x: room.spawn[n][0], y: room.spawn[n][1] })), seed });
+
+// hold a direction for a while, mash buttons sometimes
+function kid(seed) {
+  const r = makeRng(seed * 7919 + 3);
+  let hold = 0, inp = { x: 0, y: 0 };
+  return () => {
+    if (--hold <= 0) {
+      hold = r.int(5, 90);
+      const a = r.range(0, Math.PI * 2), m = r.pick([0, 0.3, 0.6, 1, 1, 1]);
+      inp = { x: Math.cos(a) * m, y: Math.sin(a) * m };
+    }
+    return { ...inp, power: r.range(0, 1) < 0.02, papana: r.range(0, 1) < 0.01, swap: r.range(0, 1) < 0.004 };
+  };
+}
+
+function problemsIn(w, secs, seed) {
+  const out = [];
+  const b = w.room.bounds, k = kid(seed);
+  const busy = new Map(); // pet -> seconds in the same busy state
+  for (let i = 0; i < secs * 60 && w.status === 'play'; i++) {
+    w.update(k());
+    if (i % 10) continue;
+    for (const p of w.pigs) {
+      if (!Number.isFinite(p.x) || !Number.isFinite(p.y)) out.push(`${p.name} NaN`);
+      if (p.hidden === 'box' || (p.home && w.mission?.id === 'kotiin')) continue;
+      const fb = feetBox(p.x, p.y, PIG_BOX[0], PIG_BOX[1]);
+      if (fb.x < b.x - 0.5 || fb.y < b.y - 0.5 || fb.x + fb.w > b.x + b.w + 0.5 || fb.y + fb.h > b.y + b.h + 0.5) out.push(`${p.name} out of the room`);
+      if (w.room.solids.some((s) => overlaps(fb, s))) out.push(`${p.name} inside furniture`);
+    }
+    for (const q of w.pets) {
+      if (!Number.isFinite(q.x) || !Number.isFinite(q.y)) out.push(`${q.kind} NaN`);
+      const key = `${q.state}:${q.target ?? ''}:${q.yarn ?? ''}`; // a new papana or yarn ball is a new job
+      const prev = busy.get(q);
+      const t = prev && prev.key === key ? prev.t + 10 / 60 : 0;
+      busy.set(q, { key, t });
+      if (['sniff', 'herd', 'chase', 'bedtime', 'walk'].includes(q.state) && t > 30) out.push(`${q.kind} stuck in ${q.state}`);
+    }
+  }
+  return [...new Set(out)];
+}
+
+describe('random play', () => {
+  for (const m of MISSIONS) {
+    const pigsets = m.pig === 'all' ? [['toto', 'chico', 'taco']] : m.pig === 'any' ? [['toto'], ['chico'], ['taco']] : [[m.pig]];
+    for (const names of pigsets) {
+      it(`${m.id} with ${names.join('+')}`, () => {
+        for (let seed = 1; seed <= 3; seed++) expect(problemsIn(make(missionById(m.id), ROOMS[m.room], names, seed), 120, seed), `seed ${seed}`).toEqual([]);
+      });
+    }
+  }
+  for (const [id, room] of Object.entries(ROOMS)) {
+    it(`free roaming in ${id}`, () => {
+      for (let seed = 1; seed <= 2; seed++) expect(problemsIn(make(freeRoam(room), room, ['toto', 'chico', 'taco'], seed), 120, seed), `seed ${seed}`).toEqual([]);
+    });
+  }
+});

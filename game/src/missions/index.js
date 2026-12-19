@@ -28,6 +28,8 @@ export function freeRoam(room) {
     objective: 'Tutki rauhassa. Ei kiirettä!',
     bonuses: [],
     setup(w) { room.freeSetup?.(w); },
+    // VINGU noise fades as in the missions (Taika's nose comes faster when it's loud)
+    update(w, dt) { w.noise = Math.max(0, w.noise - dt * 0.05); },
     hud: () => ({ clock: '' }),
   };
 }

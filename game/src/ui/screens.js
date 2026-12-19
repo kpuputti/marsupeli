@@ -178,7 +178,7 @@ export class Screens {
     const app = this.app, r = app.lastReward;
     if (!r) return app.goto('missions');
     const { mission: m, result } = r;
-    const i = MISSIONS.indexOf(m);
+    const i = MISSIONS.findIndex((x) => x.id === m.id);
     const next = MISSIONS[i + 1];
     const s = app.save;
     const pigs = r.pig.map((n) => ({ name: n, hat: s.wearing[n] }));
@@ -203,6 +203,11 @@ export class Screens {
     `, 'reward');
     this.on('[data-go]', (el) => app.goto(el.dataset.go));
     this.on('[data-next]', () => app.goto('intro', { i: i + 1 }));
+    // the buttons wake up after a moment, so a kid still mashing the action
+    // button (same spot on the screen) doesn't skip the reward
+    const btns = this.root.querySelector('.reward-box .row-btns');
+    btns.classList.add('waking');
+    setTimeout(() => btns.classList.remove('waking'), 900);
     // hearts pop in one by one
     const hs = [...this.root.querySelectorAll('.rh')];
     let t = 0, shown = 0;
@@ -287,6 +292,7 @@ export class Screens {
       if (confirm < 2) return this.show('settings', { confirm: confirm + 1 });
       app.save = resetSave();
       app.persist();
+      audio.setEnabled(app.save.sound);
       app.goto('select');
     });
   }

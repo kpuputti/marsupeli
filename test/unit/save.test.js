@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { load, store, migrate, recordResult, totalHearts, isUnlocked, defaults, KEY } from '../../game/src/save.js';
 
 const mem = () => { const d = {}; return { getItem: (k) => d[k] ?? null, setItem: (k, v) => { d[k] = String(v); }, removeItem: (k) => { delete d[k]; }, d }; };
-const M = [{ id: 'a', hat: 'pipo', opens: 'keittio' }, { id: 'b', hat: 'kokki', opens: 'lastenhuone' }];
+const M = [{ id: 'heinavarkaus', hat: 'pipo', opens: 'keittio' }, { id: 'kurkkuryosto', hat: 'kokki', opens: 'lastenhuone' }];
 
 describe('save', () => {
   it('starts with defaults', () => {
@@ -17,14 +17,14 @@ describe('save', () => {
     recordResult(s, M[0], 2);
     s.lastPig = 'taco';
     store(s, st);
-    expect(JSON.parse(st.d[KEY]).hearts.a).toBe(2);
+    expect(JSON.parse(st.d[KEY]).hearts.heinavarkaus).toBe(2);
     expect(load(st)).toEqual(s);
   });
   it('keeps the best hearts and unlocks hat and room once', () => {
     const s = defaults();
     recordResult(s, M[0], 3);
     recordResult(s, M[0], 1);
-    expect(s.hearts.a).toBe(3);
+    expect(s.hearts.heinavarkaus).toBe(3);
     expect(s.hats).toEqual(['fedora', 'pipo']);
     expect(s.rooms).toEqual(['olohuone', 'keittio']);
   });
@@ -45,13 +45,21 @@ describe('save', () => {
     const st = mem();
     st.setItem(KEY, '{not json');
     expect(load(st)).toEqual(defaults());
-    const s = migrate({ hearts: { a: 7, b: 'x' }, hats: ['pipo'], wearing: { taco: 'kruunu' }, lastPig: 'dog' });
-    expect(s.hearts).toEqual({ a: 3, b: 0 });
+    const s = migrate({ hearts: { heinavarkaus: 7, kurkkuryosto: 'x' }, hats: ['pipo'], wearing: { taco: 'kruunu' }, lastPig: 'dog' });
+    expect(s.hearts).toEqual({ heinavarkaus: 3, kurkkuryosto: 0 });
     expect(s.hats).toEqual(['fedora', 'pipo']);
     expect(s.wearing.taco).toBe(null);
     expect(s.lastPig).toBe('toto');
     expect(s.version).toBe(1);
   });
+  it('drops unknown hats, rooms and missions, and keeps a hat taken off', () => {
+    const s = migrate({ hats: ['fedora', 'pipo', 'sombrero'], wearing: { toto: null, chico: 'sombrero', taco: 'pipo', bob: 'pipo' }, rooms: ['olohuone', 'kellari'], hearts: { heinavarkaus: 3, vanha: 3 } });
+    expect(s.hats).toEqual(['fedora', 'pipo']);
+    expect(s.wearing).toEqual({ toto: null, chico: null, taco: 'pipo' });
+    expect(s.rooms).toEqual(['olohuone']);
+    expect(s.hearts).toEqual({ heinavarkaus: 3 });
+  });
+
   it('works without storage', () => {
     expect(load(null)).toEqual(defaults());
     expect(store(defaults(), { setItem() { throw new Error('full'); } })).toBe(false);

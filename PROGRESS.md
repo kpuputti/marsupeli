@@ -7,8 +7,18 @@ Read this first when starting or resuming. Keep it short and current.
 All milestones (M0–M11) are done. The game is complete and playable from
 start to finish: 8 missions, hearts, 10 hats with a wardrobe, a house map
 with free roaming in 9 areas, sound effects, music, saving and offline play.
-Unit tests (60) and WebKit iPhone SE end-to-end tests (20, including all 8
+Unit tests (96) and WebKit iPhone SE end-to-end tests (22, including all 8
 missions in order from a fresh save) pass. Draft PR #2 is up to date.
+
+**Evening bug hunt (Dec 20):** three review passes (simulation, missions, UI),
+random "kid" play in every mission and room, and recovery runs (random play,
+then a bot must still win: 156 of 157 did, and the one left is the bot's skill,
+not a trap). Fixed: Pilli could freeze for good, Tikva could sniff forever,
+being herded with the hay was a free win in mission 1, a blank first offline
+launch, a lost screen replaced by a frozen pause, a squashed house map, a
+regrown dandelion on top of another, an unreachable hiding spot, and smaller
+things. See the "Bug hunt" lines in `DECISIONS.md`. A new `fuzz.test.js` keeps
+running random play in every mission and room.
 
 **To put it online:** follow "Put it online" in `README.md` (make the repo
 public, move `deploy/pages.yml` to `.github/workflows/`, set Pages to GitHub

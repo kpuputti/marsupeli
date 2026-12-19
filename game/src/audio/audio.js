@@ -109,14 +109,20 @@ export const audio = {
   last: {},
   wanted: null,
 
+  // Sound off leaves the phone's own audio (e.g. the kid's music) alone: the
+  // context is suspended and no music is scheduled. Turning it on happens in a
+  // tap, so the context can be created or resumed right away.
   setEnabled(v) {
+    const was = this.enabled;
     this.enabled = v;
     if (master) master.gain.setTargetAtTime(v ? 0.8 : 0, ctx.currentTime, 0.02);
+    if (!v) Promise.resolve(ctx?.suspend?.()).catch(() => {});
+    else if (!was) this.unlock();
   },
 
   // Call from the first touch / key press. Creates the audio context.
   unlock() {
-    if (typeof window === 'undefined') return;
+    if (typeof window === 'undefined' || !this.enabled) return;
     try {
       // iOS: play even with the ring/silent switch on silent (Safari 16.4+)
       if (navigator.audioSession && navigator.audioSession.type !== 'playback') navigator.audioSession.type = 'playback';
@@ -136,7 +142,7 @@ export const audio = {
       timer = setInterval(scheduleMusic, 60);
       document.addEventListener('visibilitychange', () => {
         if (document.hidden) ctx.suspend?.();
-        else ctx.resume?.();
+        else if (audio.enabled) ctx.resume?.();
       });
     }
     if (ctx.state !== 'running') ctx.resume?.().catch(() => {});

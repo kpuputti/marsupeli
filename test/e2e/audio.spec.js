@@ -25,5 +25,12 @@ test('sound starts only after the first touch, plays without errors, and mute is
   const after = await page.evaluate(() => ({ save: __marsu.state().save.sound, audio: __marsu.audio() }));
   expect(after.save).toBe(false);
   expect(after.audio.enabled).toBe(false);
+  // with sound off a tap doesn't start audio (the phone's own music keeps playing)
+  await page.getByLabel('Asetukset').click();
+  expect((await page.evaluate(() => __marsu.audio())).ctx).toBe(false);
+  // turning it on in settings starts it
+  await page.getByText('Äänet: pois').click();
+  await expect(page.getByText('Äänet: päällä')).toBeVisible();
+  expect((await page.evaluate(() => __marsu.audio())).ctx).toBe(true);
   expect(errors).toEqual([]);
 });

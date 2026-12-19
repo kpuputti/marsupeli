@@ -5,7 +5,7 @@
 import { rollYarn } from '../world/pets/pilli.js';
 import { walkTo } from '../world/pets/common.js';
 
-const YARNS = [['yarn', 26, 160], ['yarnBlue', 98, 196], ['yarnYellow', 26, 228]];
+const YARNS = [['yarn', 26, 160], ['yarnBlue', 100, 214], ['yarnYellow', 26, 228]];
 const PLAY_SECS = 5;
 
 export default {
@@ -83,7 +83,7 @@ export default {
       w.sfx('sydan');
       const left = YARNS.length - ms.played.length;
       w.say(pig.x, pig.y - 26, left ? `vielä ${left}!` : 'jee!', '#ffe14d', 12, 1.2);
-      tip(left === 2 ? 3 : 4, left ? `Pilli leikkii! Houkuttele se vielä ${left === 1 ? 'yhden' : 'kahden'} lankakerän luo.` : 'Pilli väsyi leikkimään.', 4);
+      tip(5 - left + 2, left ? `Pilli leikkii! Houkuttele se vielä ${left === 1 ? 'yhden' : 'kahden'} lankakerän luo.` : 'Pilli väsyi leikkimiseen.', 4);
     }
     if (!playing && ms.wasPlaying) {
       // she stays where she played, so you have to come and get her again

@@ -54,4 +54,33 @@ test('settings: sound toggle and start over asks twice', async ({ page }) => {
   await page.getByText('Ihan varmasti').click();
   await expect(page.getByText('Valitse marsu')).toBeVisible();
   expect((await page.evaluate(() => __marsu.state().save)).hearts).toEqual({});
+  // the reset turns sound back on, for real
+  expect((await page.evaluate(() => __marsu.audio())).enabled).toBe(true);
+});
+
+test('locking the phone on the lost screen keeps the lost screen', async ({ page }) => {
+  await open(page);
+  await page.evaluate(() => { __marsu.start('heinavarkaus'); __marsu.auto(); __marsu.app.world.lose('testi'); __marsu.app.onEvent({ type: 'lost' }); });
+  await expect(page.locator('.dialog')).toContainText('VOI EI!');
+  await page.evaluate(() => {
+    Object.defineProperty(document, 'hidden', { configurable: true, get: () => true });
+    document.dispatchEvent(new Event('visibilitychange'));
+    Object.defineProperty(document, 'hidden', { configurable: true, get: () => false });
+    document.dispatchEvent(new Event('visibilitychange'));
+  });
+  await expect(page.locator('.dialog')).toContainText('VOI EI!');
+  await page.getByText('Yritä uudelleen').click();
+  await expect(page.locator('.dialog')).toHaveCount(0);
+  expect(await page.evaluate(() => __marsu.app.world.status)).toBe('play');
+});
+
+test('the reward buttons wake up after a moment, so mashing the action button skips nothing', async ({ page }) => {
+  await open(page);
+  await page.evaluate(() => { __marsu.start('heinavarkaus'); __marsu.forceWin([true, true]); });
+  await expect(page.locator('.reward-box')).toBeVisible();
+  await expect(page.locator('.row-btns')).toHaveClass(/waking/);
+  await expect(page.locator('.row-btns')).not.toHaveClass(/waking/, { timeout: 3000 });
+  // forceWin keeps the real "next" mission
+  await page.locator('[data-next]').click();
+  await expect(page.locator('.m-title')).toContainText('Kurkkuryöstö');
 });

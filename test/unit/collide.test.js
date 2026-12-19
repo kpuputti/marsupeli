@@ -35,4 +35,19 @@ describe('collision', () => {
     expect(p.some(([, y]) => y >= 80)).toBe(true);
     expect(isFree(...p.at(-1), 10, 4, solids, bounds)).toBe(true);
   });
+  it('a free goal that cannot be reached gives no path', () => {
+    const wall = [{ x: 0, y: 60, w: 200, h: 6 }];
+    expect(findPath(20, 40, 50, 90, 10, 4, wall, bounds)).toBeNull();
+  });
+  it('a goal inside furniture next to a closed pocket leads as close as possible', () => {
+    // the goal is inside the block; its nearest free cells are in a closed pocket above it
+    const solids = [{ x: 40, y: 40, w: 40, h: 30 }, { x: 30, y: 20, w: 4, h: 22 }, { x: 86, y: 20, w: 4, h: 22 }, { x: 30, y: 16, w: 60, h: 4 }];
+    const p = findPath(20, 90, 60, 50, 10, 4, solids, bounds);
+    expect(p).not.toBeNull();
+    expect(isFree(...p.at(-1), 10, 4, solids, bounds)).toBe(true);
+  });
+  it('a character sticking out of the room steps back in instead of freezing', () => {
+    const r = moveAndSlide(bounds.x + bounds.w - 2, 50, -1, 0, 14, 4, [], bounds);
+    expect(r.x).toBeLessThanOrEqual(bounds.x + bounds.w - 7);
+  });
 });

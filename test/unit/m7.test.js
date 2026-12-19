@@ -14,6 +14,19 @@ describe('mission 7: Voikukkajahti', () => {
     });
   }
 
+  it('a regrown dandelion never lands on top of another one', () => {
+    for (let seed = 1; seed <= 60; seed++) {
+      const { w, step } = startMission('voikukkajahti', seed);
+      const flowers = w.items.filter((i) => i.flower);
+      flowers.slice(0, 4).forEach((f) => { f.taken = true; });
+      flowers[4].taken = true; w.pig.carry = 'dandelion';
+      w.pig.x = 60; w.pig.y = 132;
+      step({ x: 0, y: 0 });
+      const left = w.items.filter((i) => i.flower && !i.taken);
+      for (const a of left) for (const b of left) if (a !== b) expect(Math.hypot(a.x - b.x, a.y - b.y)).toBeGreaterThanOrEqual(12);
+    }
+  });
+
   it('walking over a dandelion while carrying one eats it', () => {
     const { w, step } = startMission('voikukkajahti');
     const [a, b] = w.items.filter((i) => i.flower && i.y > 170 && i.y < 220 && i.x > 40);

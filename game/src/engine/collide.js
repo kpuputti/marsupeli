@@ -11,6 +11,12 @@ export const feetBox = (x, y, w, h) => ({ x: x - w / 2, y: y - h, w, h });
 // sliding along solids. Returns the new {x, y, hitX, hitY}.
 export function moveAndSlide(x, y, dx, dy, bw, bh, solids, bounds) {
   let hitX = false, hitY = false;
+  // already sticking out of the room (e.g. moved earlier with a smaller box)? step back in first,
+  // otherwise every move would be refused and the character would freeze for good
+  if (bounds) {
+    x = Math.min(Math.max(x, bounds.x + bw / 2), bounds.x + bounds.w - bw / 2);
+    y = Math.min(Math.max(y, bounds.y + bh), bounds.y + bounds.h);
+  }
   // something that already overlaps you (a cat lying down on you) never traps you
   const start = feetBox(x, y, bw, bh);
   if (solids.some((s) => overlaps(start, s))) solids = solids.filter((s) => !overlaps(start, s));
@@ -60,7 +66,8 @@ export function findPath(x0, y0, x1, y1, bw, bh, solids, bounds, cell = 4) {
   const free = (i, j) => i >= 0 && j >= 0 && i < cols && j < rows && isFree(...toW(i, j), bw, bh, solids, bounds);
   const [si, sj] = toC(x0, y0);
   let [ei, ej] = toC(x1, y1);
-  if (!free(ei, ej)) {
+  const snapped = !free(ei, ej);
+  if (snapped) {
     // nearest free cell to the goal
     let best = null, bd = 1e9;
     for (let j = ej - 6; j <= ej + 6; j++) for (let i = ei - 6; i <= ei + 6; i++) if (free(i, j)) { const d = (i - ei) ** 2 + (j - ej) ** 2; if (d < bd) { bd = d; best = [i, j]; } }
@@ -71,9 +78,15 @@ export function findPath(x0, y0, x1, y1, bw, bh, solids, bounds, cell = 4) {
   const prev = new Map([[key(si, sj), -1]]);
   const q = [[si, sj]];
   let found = false;
+  // a goal inside furniture whose nearest free cell is a pocket that can't be
+  // reached (e.g. behind the hay bale): go as close as possible instead.
+  // A free goal that can't be reached still returns null.
+  let near = null, nd = (si - ei) ** 2 + (sj - ej) ** 2;
   while (q.length) {
     const [i, j] = q.shift();
     if (i === ei && j === ej) { found = true; break; }
+    const d = (i - ei) ** 2 + (j - ej) ** 2;
+    if (d < nd) { nd = d; near = [i, j]; }
     for (const [di, dj] of [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [-1, 1], [1, -1], [-1, -1]]) {
       const ni = i + di, nj = j + dj, k = key(ni, nj);
       if (prev.has(k) || !free(ni, nj)) continue;
@@ -81,7 +94,10 @@ export function findPath(x0, y0, x1, y1, bw, bh, solids, bounds, cell = 4) {
       prev.set(k, key(i, j)); q.push([ni, nj]);
     }
   }
-  if (!found) return null;
+  if (!found) {
+    if (!snapped || !near) return null;
+    [ei, ej] = near;
+  }
   const pts = [];
   for (let k = key(ei, ej); k !== -1; k = prev.get(k)) pts.push(toW(k % cols, Math.floor(k / cols)));
   pts.reverse();

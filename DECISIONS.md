@@ -73,3 +73,18 @@ last.
 - M10 service worker: network first for the page (so updates arrive when online), cache first for hashed assets; registered only in the built game.
 - M10 juice: a heart flies from the pig into the HUD progress on every goal step (deliveries, finds, survived doorbell rounds).
 - M10 perf: finale at 4× CPU throttle in Chrome: median frame 8.3 ms, worst 35 ms, no long tasks; trace showed no issues.
+- Bug hunt (Dec 20): `moveAndSlide` first steps a character back inside the room. Pilli could end up just outside the room edge (moved with her smaller box), and then every later move was refused, so she froze for good.
+- Bug hunt: `findPath` toward a goal inside furniture whose nearest free cell is in a closed pocket now leads as close as it can, instead of giving no path. A free goal that can't be reached still gives no path, so callers can react.
+- Bug hunt: Tikva no longer sniffs forever at a papana she can't reach. After 3 s of failed walking she sniffs from where she is (within 20 px) or gives up. A papana dropped from a hiding box lands where the pig climbed in, not inside the box. Papanat are kept inside the room.
+- Bug hunt, mission 1: no hay pick-up while being herded. Before, the hay dropped and was picked up again every frame, so being herded home with it was a free win.
+- Bug hunt, mission 6: the blue yarn ball moved from 20 px to 38 px from Pilli, so ball 1 also needs luring. Pilli's tip numbering was fixed so the last tip ("Pilli väsyi leikkimiseen.") shows. The e2e bot gets 3♥ with Taco and 2♥ with Toto (caught once); that's the bot, not the layout.
+- Bug hunt, mission 7: a regrown dandelion never lands on top of one that is still there (that could eat one by accident and cost the no-ache bonus).
+- Bug hunt: the kids' room "sängyn alla" hiding spot was unreachable (it was inside the bed's solid box). Moved it 3 px down. A test checks every hiding spot in every room can be reached.
+- Bug hunt: Pulla takes turns between napping spots when a room gives her several (the kitchen in free roaming). On her only spot, POMOTA just gets a grumble. Free-roaming noise (VINGU) fades like in the missions.
+- Bug hunt: the newest finger on the joystick drives it, so a second thumb or a lost pointerup can't leave the stick dead.
+- Bug hunt, offline: the build writes the list of all its files into `sw.js` (a small Vite plugin), and the service worker caches them all at install. Before, only files fetched after the first visit were cached, so the very first home-screen launch offline was blank. The cache name comes from the file contents, so every deploy replaces the old cache. Only a good start page replaces the cached one (never a 404 page).
+- Bug hunt, app: a win is saved the moment it happens (before, quitting in the 1.3 s before the reward screen lost it). No pause once a mission is won or lost: locking the phone on the lost screen replaced it with the pause dialog and left a frozen game. The reward buttons wake up after 0.9 s so a kid mashing the action button (same spot) doesn't skip the reward.
+- Bug hunt, sound off: no AudioContext and no audio session while sound is off, so the phone's own music keeps playing. "Aloita alusta" really turns sound back on.
+- Bug hunt, screens: the house map is sized from the height left over, so it never gets squashed on short screens. Menu buttons allow swipe scrolling (`touch-action: manipulation`); only in-game controls block it. In landscape a "Käännä puhelin pystyyn" message covers the game and the game pauses.
+- Bug hunt, saves: unknown hats, rooms and mission ids from old or hand-edited saves are dropped.
+- Not changed: button presses while being herded or knocked back are ignored. That is by design (you can't escape a herd with VINGU).

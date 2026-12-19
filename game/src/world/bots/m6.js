@@ -23,10 +23,17 @@ export function m6Bot(w, step) {
     for (let i = 0; i < 200 && p.state !== 'chase' && p.state !== 'play'; i++) step({ x: i % 16 < 8 ? 0.4 : -0.4, y: 0 });
     // 3. if the yarn ball is not between us, run so it is: to its far side
     if (p.state === 'chase' && d >= 30) {
-      const bx = y.x - w.pig.x, by = y.y - w.pig.y, bd = Math.hypot(bx, by) || 1;
-      const far = clampPt(y.x + (bx / bd) * 18, y.y + (by / bd) * 14);
+      // she goes for whichever ball is nearest to her, so aim at her current one
+      let tgt = null, far = null;
       for (let i = 0; i < 400 && p.state === 'chase'; i++) {
         if (dist(p, w.pig) < 12) { dodge(); continue; }
+        const cur = w.items.find((it) => it.id === p.yarn);
+        if (!cur) break;
+        if (cur !== tgt) {
+          tgt = cur;
+          const bx = cur.x - w.pig.x, by = cur.y - w.pig.y, bd = Math.hypot(bx, by) || 1;
+          far = clampPt(cur.x + (bx / bd) * 18, cur.y + (by / bd) * 14);
+        }
         const r = walkTo(w, far[0], far[1], step, 6, 3, around);
         if (r === true) step({ x: 0, y: 0 });
       }

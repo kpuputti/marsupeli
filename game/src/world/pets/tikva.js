@@ -17,7 +17,7 @@ export const tikva = {
     // papana nearby? Sniffing beats everything except an ongoing herd.
     if (p.state !== 'herd' && p.state !== 'sniff' && p.state !== 'backoff' && !p.helper && !p.gone) {
       const pap = w.papanat.find((q) => !q.sniffed && Math.hypot(q.x - p.x, q.y - p.y) < p.smell);
-      if (pap) { p.state = 'sniff'; p.target = pap.id; p.sniffT = 0; p.alarm = 0; w.say(p.x, p.y - 26, '?', '#ffffff', 14, 0.6); }
+      if (pap) { p.state = 'sniff'; p.target = pap.id; p.sniffT = 0; p.sniffWalk = 0; p.alarm = 0; w.say(p.x, p.y - 26, '?', '#ffffff', 14, 0.6); }
     }
 
     switch (p.state) {
@@ -30,7 +30,13 @@ export const tikva = {
       case 'sniff': {
         const pap = w.papanat.find((q) => q.id === p.target);
         if (!pap) { p.state = 'patrol'; break; }
-        if (p.sniffT === 0 && !walkTo(p, w, pap.x + (p.x < pap.x ? -10 : 10), pap.y, 36, dt, 3)) break;
+        if (p.sniffT === 0 && !walkTo(p, w, pap.x + (p.x < pap.x ? -10 : 10), pap.y, 36, dt, 3)) {
+          // can't get to her sniffing spot (furniture, a wall)? After a while she
+          // sniffs from where she is if it's close, or gives up
+          p.sniffWalk = (p.sniffWalk || 0) + dt;
+          if (p.sniffWalk <= 3) break;
+          if (Math.hypot(pap.x - p.x, pap.y - p.y) > 20) { pap.sniffed = true; p.state = 'patrol'; break; }
+        }
         if (p.sniffT === 0) { w.sfx('nuuh'); }
         const before = p.sniffT;
         p.sniffT += dt;

@@ -19,6 +19,22 @@ describe('mission 1: Heinävarkaus', () => {
     expect(w.result.hearts).toBe(3);
   });
 
+  it('being herded while carrying the hay drops it once and is no free win', () => {
+    const { w, step } = startMission('heinavarkaus');
+    w.pig.x = 30; w.pig.y = 128;
+    step({ x: 0, y: 0 });
+    expect(w.pig.carry).toBe('hay');
+    const tik = w.petsOf('tikva')[0];
+    w.pig.x = 70; w.pig.y = 190;
+    tik.x = 60; tik.y = 196; tik.route = [[60, 196]];
+    for (let i = 0; i < 600 && !w.pig.herd; i++) step({ x: 0, y: 0 });
+    expect(w.pig.herd).not.toBe(null);
+    wait(w, 300, step);
+    expect(w.status).toBe('play');
+    expect(w.pig.carry).toBe(null);
+    expect(w.items.filter((i) => i.kind === 'hay' && !i.taken)).toHaveLength(1);
+  });
+
   it('Tikva herds a careless Taco home but the mission can still be won', () => {
     const { w, step } = startMission('heinavarkaus');
     w.pig.x = 70; w.pig.y = 190;
@@ -60,5 +76,23 @@ describe('mission 1: Heinävarkaus', () => {
     for (let i = 0; i < 300; i++) step({ x: 0, y: 0 });
     expect(w.stats.caught).toBe(0);
     expect(tik.alarm).toBe(0);
+  });
+
+  it('a papana dropped from the hiding box lands outside it, and Tikva never sniffs forever', () => {
+    const { w, step } = startMission('heinavarkaus');
+    expect(walkTo(w, 20, 181, step, 1800, 1)).toBe(true);
+    step({ x: 0, y: 0, power: true });
+    expect(w.pig.hidden).toBe('box');
+    w.pig.face = 1;
+    step({ x: 0, y: 0, papana: true });
+    const pap = w.papanat.at(-1);
+    expect(w.free(pap.x, pap.y, [2, 2])).toBe(true);
+    // and a papana inside furniture next to Tikva: she sniffs it or gives up
+    const tik = w.petsOf('tikva')[0];
+    const solid = w.room.solids[0];
+    w.papanat.push({ id: 999, x: solid.x + solid.w / 2, y: solid.y + solid.h / 2, t: 0, sniffed: false, by: 'taco' });
+    tik.state = 'sniff'; tik.target = 999; tik.sniffT = 0; tik.sniffWalk = 0;
+    wait(w, 60 * 8, step);
+    expect(tik.state).not.toBe('sniff');
   });
 });

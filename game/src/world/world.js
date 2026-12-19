@@ -102,7 +102,12 @@ export class World {
       if (pig.papanat <= 0) { this.say(pig.x, pig.y - 20, 'ei enää!', '#c9bfff', 10, 0.8); return null; }
       pig.papanat -= 1;
     }
-    const p = { id: this.id(), x: pig.x - pig.face * 7, y: pig.y, t: 0, sniffed: false, by: pig.name };
+    // behind the pig, but never outside the room; from a hiding box it lands
+    // where the pig climbed in (not inside the box, where nobody can sniff it)
+    const b = this.room.bounds;
+    const [ox, oy] = pig.hidden === 'box' && pig.hideFrom ? pig.hideFrom : [pig.x, pig.y];
+    const px = Math.min(Math.max(ox - pig.face * 7, b.x + 2), b.x + b.w - 2);
+    const p = { id: this.id(), x: px, y: oy, t: 0, sniffed: false, by: pig.name };
     this.papanat.push(p);
     this.stats.papanat++;
     this.sfx('papana');

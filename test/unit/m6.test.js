@@ -15,6 +15,12 @@ describe('mission 6: Pillin leikkitunti', () => {
     });
   }
 
+  it('no yarn ball starts within Pilli\'s reach (each one needs luring)', () => {
+    const { w } = startMission('leikkitunti');
+    const p = w.petsOf('pilli')[0];
+    for (const y of w.items.filter((i) => i.yarnBall)) expect(Math.hypot(y.x - p.x, y.y - p.y)).toBeGreaterThan(p.yarnReach + 8);
+  });
+
   it('walking into a yarn ball nudges it', () => {
     const { w, step } = startMission('leikkitunti');
     const y = w.items.find((i) => i.yarnBall && i.kind === 'yarnYellow');

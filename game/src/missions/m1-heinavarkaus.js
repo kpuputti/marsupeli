@@ -25,8 +25,8 @@ export default {
     if (ms.hintT > 0) { ms.hintT -= dt; if (ms.hintT <= 0) w.hint = null; }
     const tip = (n, text, secs = 4.5) => { if (ms.tips < n) { ms.tips = n; w.hint = text; ms.hintT = secs; } };
 
-    // grab hay from the bale, or a dropped tuft
-    if (!pig.carry) {
+    // grab hay from the bale, or a dropped tuft (not while Tikva herds you)
+    if (!pig.carry && !pig.herd) {
       const dropped = ms.hayItem && w.items.find((i) => i.id === ms.hayItem && !i.taken);
       if (dropped && Math.hypot(dropped.x - pig.x, dropped.y - pig.y) < 10) {
         dropped.taken = true; ms.hayItem = null; pig.carry = 'hay'; w.sfx('nam'); w.say(pig.x, pig.y - 22, 'heinät!', '#ffe14d', 12);
@@ -53,7 +53,7 @@ export default {
 
   marks(w) {
     const pig = w.pig;
-    if (pig.carry) return [[22, 226, '#ffe14d'], [97, 228, '#fff5b0']];
+    if (pig.carry) return [[88, 226, '#ffe14d'], [106, 228, '#fff5b0']];
     const it = w.ms.hayItem && w.items.find((i) => i.id === w.ms.hayItem && !i.taken);
     if (it) return [[it.x, it.y - 8]];
     return [[10, 106], [30, 110], [20, 102, '#fff5b0']];

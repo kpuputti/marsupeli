@@ -19,7 +19,7 @@ export default {
     { x: 24, y: 196, w: 8, h: 5 },
   ],
   hides: [
-    { x: 6, y: 128, w: 36, h: 5, kind: 'shadow', name: 'sängyn alla' },
+    { x: 6, y: 131, w: 36, h: 6, kind: 'shadow', name: 'sängyn alla' },
   ],
   zones: {
     pile: { x: 44, y: 158, w: 32, h: 12 },

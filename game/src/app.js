@@ -34,6 +34,9 @@ export class App {
     addEventListener('resize', () => this.resize());
     visualViewport?.addEventListener('resize', () => this.resize());
     document.addEventListener('visibilitychange', () => { if (document.hidden && this.screen === 'play') this.pause(); });
+    // turned sideways: the "turn the phone" message covers the game, so pause it
+    this.sideways = matchMedia('(orientation: landscape) and (max-height: 500px)');
+    this.sideways.addEventListener?.('change', (e) => { if (e.matches) this.pause(); });
   }
 
   resize() {
@@ -61,7 +64,7 @@ export class App {
   frame(dt) {
     const w = this.world;
     if (w && this.screen === 'play') {
-      if (!this.manual && !this.paused) {
+      if (!this.manual && !this.paused && !this.sideways.matches) {
         this.acc += dt;
         let n = 0;
         while (this.acc >= DT && n < 6) { this.step(); this.acc -= DT; n++; }
@@ -89,7 +92,12 @@ export class App {
       const R = this.renderer, cr = this.canvas.getBoundingClientRect(), p = this.world.pig;
       this.hud.flyHeart(cr.left + (p.x - (R.cam.x || 0)) * R.scale, cr.top + (p.y - 14 - R.cam.y) * R.scale);
     }
-    else if (e.type === 'won') setTimeout(() => this.world?.status === 'won' && this.finish(), this.manual ? 0 : 1300);
+    else if (e.type === 'won') {
+      // save right away; the reward screen follows a moment later
+      this.recordWin();
+      const w = this.world;
+      setTimeout(() => this.world === w && this.finish(), this.manual ? 0 : 1300);
+    }
     else if (e.type === 'lost') setTimeout(() => this.world?.status === 'lost' && this.screens.show('lost'), this.manual ? 0 : 1100);
   }
 
@@ -141,7 +149,8 @@ export class App {
   }
 
   pause() {
-    if (this.screen !== 'play' || this.paused) return;
+    // not once the mission is won or lost: the result screen is on its way or showing
+    if (this.screen !== 'play' || this.paused || this.world?.status !== 'play') return;
     this.paused = true;
     this.input.reset();
     audio.music(null);
@@ -158,15 +167,20 @@ export class App {
     else if (this.current?.roomId) this.roam(this.current.roomId, this.current.pigName);
   }
 
-  finish() {
+  recordWin() {
     const w = this.world;
-    const m = w.mission;
-    if (!m || m.free) return;
+    const m = w?.mission;
+    if (!m || m.free || w.status !== 'won' || this.lastReward?.world === w) return;
     const before = save.snapshotUnlocks(this.save);
     save.recordResult(this.save, m, w.result.hearts);
     save.store(this.save);
     const after = save.snapshotUnlocks(this.save);
-    this.lastReward = { mission: m, result: w.result, pig: w.pigs.map((p) => p.name), newHats: after.hats.filter((h) => !before.hats.includes(h)), newRooms: after.rooms.filter((r) => !before.rooms.includes(r)) };
+    this.lastReward = { world: w, mission: m, result: w.result, pig: w.pigs.map((p) => p.name), newHats: after.hats.filter((h) => !before.hats.includes(h)), newRooms: after.rooms.filter((r) => !before.rooms.includes(r)) };
+  }
+  finish() {
+    const w = this.world;
+    if (!w || w.status !== 'won' || w.mission?.free) return;
+    this.recordWin();
     this.leavePlay();
     this.goto('reward');
   }
