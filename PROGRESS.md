@@ -10,7 +10,7 @@ Read this first when starting or resuming. Keep it short and current.
 
 | Milestone | Status | Notes |
 |---|---|---|
-| M0 Setup | todo | |
+| M0 Setup | done | Draft PR #2. Workflow in `deploy/` (token lacks workflow scope). |
 | M1 Engine and movement | todo | |
 | M2 Game flow, saving and the reward | todo | |
 | M3 Mission 1 Heinävarkaus | todo | |
@@ -25,7 +25,7 @@ Read this first when starting or resuming. Keep it short and current.
 
 ## Now working on
 
-Nothing yet. Start with M0.
+M1: engine and movement.
 
 ## Blocked
 

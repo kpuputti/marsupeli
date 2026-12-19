@@ -21,3 +21,10 @@ last.
 
 ## Made during the build
 
+- Pages workflow lives in `deploy/pages.yml`: the `gh` token lacks the
+  `workflow` scope, so pushing `.github/workflows/` was refused. The user
+  moves it (see README).
+- Push over HTTPS with `gh` credentials (local git config): the SSH agent
+  needed interactive approval.
+- Pixelify Sans: only the latin 400 woff2 is bundled (covers ä/ö), copied
+  from `@fontsource/pixelify-sans`.
