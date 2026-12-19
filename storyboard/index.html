@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marsupeli storyboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;700&family=Fredoka:wght@400;500;600;700&family=Patrick+Hand&family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+  :root { --ink:#2a2522; --muted:#7a6f66; --paper:#f6f2eb; --line:#e3dbcf; --accent:#d9682b; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--paper); color:var(--ink); font:15px/1.5 Inter, system-ui, sans-serif; }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 40px 32px 80px; }
+  header.top { display:flex; justify-content:space-between; align-items:flex-end; gap:24px; border-bottom:2px solid var(--ink); padding-bottom:18px; }
+  header.top h1 { margin:0; font-size:44px; letter-spacing:-1.5px; line-height:1; }
+  header.top h1 small { display:block; font-size:15px; font-weight:500; letter-spacing:0; color:var(--muted); margin-top:10px; }
+  nav a { display:inline-block; margin-left:6px; padding:6px 12px; border:1.5px solid var(--ink); border-radius:999px; color:var(--ink); text-decoration:none; font-weight:600; font-size:13px; }
+  nav a:hover { background:var(--ink); color:var(--paper); }
+  h2 { font-size:13px; text-transform:uppercase; letter-spacing:1.5px; color:var(--muted); margin:48px 0 16px; }
+
+  /* cast */
+  .cast { display:grid; grid-template-columns: 380px 1fr; gap:28px; align-items:start; }
+  .cast figure { margin:0; }
+  .cast figure img { width:100%; border-radius:12px; display:block; }
+  .cast figcaption { font-size:12px; color:var(--muted); margin-top:6px; }
+  .cast-cards { display:grid; grid-template-columns: repeat(3, 1fr); gap:14px; }
+  .cc { background:#fff; border:1px solid var(--line); border-radius:12px; padding:14px 16px; }
+  .cc h3 { margin:0 0 2px; font-size:19px; }
+  .cc .role { color:var(--accent); font-weight:600; font-size:13px; margin-bottom:8px; }
+  .cc dl { margin:0; font-size:13px; }
+  .cc dt { font-weight:700; margin-top:6px; font-size:11px; text-transform:uppercase; letter-spacing:.8px; color:var(--muted); }
+  .cc dd { margin:0; }
+  .pets { grid-column: 1 / -1; display:grid; grid-template-columns: repeat(4, 1fr); gap:14px; }
+  .pet { display:flex; gap:10px; align-items:center; background:#fff; border:1px solid var(--line); border-radius:12px; padding:8px 12px; font-size:13px; }
+  .pet svg { width:74px; height:52px; flex:none; }
+  .pet b { display:block; font-size:15px; }
+  .pet span { color:var(--muted); }
+
+  /* loop */
+  .loop { display:grid; grid-template-columns: repeat(4,1fr); gap:0; counter-reset: step; }
+  .loop div { position:relative; padding:14px 18px 14px 44px; border:1px solid var(--line); background:#fff; font-size:13px; }
+  .loop div + div { border-left:none; }
+  .loop div::before { counter-increment: step; content: counter(step); position:absolute; left:14px; top:14px; width:20px; height:20px; border-radius:50%; background:var(--ink); color:#fff; font-size:11px; font-weight:700; display:grid; place-items:center; }
+  .loop b { display:block; font-size:14px; }
+
+  /* options */
+  section.opt { margin-top:64px; padding-top:28px; border-top:1px solid var(--line); }
+  .opt-head { display:flex; align-items:baseline; gap:16px; margin-bottom:22px; }
+  .opt-head .letter { font-size:64px; font-weight:800; line-height:.8; letter-spacing:-3px; }
+  .opt-head h3 { margin:0; font-size:26px; letter-spacing:-.5px; }
+  .opt-head p { margin:2px 0 0; color:var(--muted); }
+  .opt-row { display:grid; grid-template-columns: 384px 384px 1fr; gap:28px; align-items:start; }
+  .opt-row > div > .cap { font-size:12px; color:var(--muted); text-align:center; margin-top:10px; }
+  .notes { background:#fff; border:1px solid var(--line); border-radius:14px; padding:20px 22px; font-size:14px; }
+  .notes h4 { margin:0 0 6px; font-size:12px; text-transform:uppercase; letter-spacing:1px; color:var(--muted); }
+  .notes ul { margin:0 0 16px; padding-left:18px; }
+  .notes li { margin-bottom:5px; }
+  .notes .pro li::marker { content:'+  '; color:#2f8a4f; font-weight:800; }
+  .notes .con li::marker { content:'–  '; color:#c24a2b; font-weight:800; }
+  .effort { display:flex; gap:4px; align-items:center; font-size:13px; }
+  .effort i { width:22px; height:8px; border-radius:4px; background:var(--line); }
+  .effort i.on { background:var(--ink); }
+
+  /* phone */
+  .phone { width:384px; height:764px; padding:12px; border-radius:48px; background:#16141a; box-shadow: 0 30px 60px -30px rgba(40,25,10,.45), inset 0 0 0 2px #2d2a33; }
+  .screen { position:relative; width:360px; height:740px; border-radius:36px; overflow:hidden; background:#000; }
+  .screen::before { content:''; position:absolute; z-index:20; top:10px; left:50%; width:96px; height:26px; margin-left:-48px; border-radius:14px; background:#000; }
+  .screen > svg.scene { position:absolute; inset:0; width:360px; height:740px; display:block; }
+
+  /* ---------------- HUD (shared layout) ---------------- */
+  .hud { position:absolute; inset:0; pointer-events:none; z-index:5; }
+  .mission { position:absolute; left:12px; right:12px; top:44px; padding:10px 14px; }
+  .m-kicker { font-size:11px; letter-spacing:1px; opacity:.8; }
+  .m-title { font-size:22px; line-height:1.1; }
+  .m-obj { font-size:13px; line-height:1.3; margin-top:2px; }
+  .m-prog { position:absolute; right:12px; top:10px; display:flex; gap:4px; }
+  .m-prog .it { width:26px; height:26px; display:grid; place-items:center; font-size:14px; }
+  .status { position:absolute; left:12px; top:152px; display:flex; gap:10px; align-items:center; }
+  .portrait { width:56px; height:56px; flex:none; overflow:hidden; display:grid; place-items:center; }
+  .portrait svg { width:100%; height:100%; }
+  .meters { display:flex; flex-direction:column; gap:4px; }
+  .meter { display:flex; align-items:center; gap:6px; font-size:12px; }
+  .m-label { min-width:52px; }
+  .m-bar { width:96px; height:12px; position:relative; overflow:hidden; }
+  .m-bar i { position:absolute; left:0; top:0; bottom:0; }
+  .m-icons { display:flex; gap:3px; }
+  .m-note { font-size:11px; opacity:.9; }
+  .joy { position:absolute; left:22px; bottom:30px; width:116px; height:116px; }
+  .knob { position:absolute; width:52px; height:52px; left:32px; top:32px; transform: translate(var(--kx), var(--ky)); }
+  .act { position:absolute; right:20px; bottom:40px; width:92px; height:92px; display:grid; place-items:center; text-align:center; font-size:16px; }
+  .act2 { position:absolute; right:34px; bottom:146px; width:62px; height:62px; display:grid; place-items:center; font-size:11px; }
+
+  /* ---------------- select screens (shared layout) ---------------- */
+  .select { position:absolute; inset:0; padding:50px 16px 22px; display:flex; flex-direction:column; }
+  .sel-logo { text-align:center; font-size:34px; line-height:1; }
+  .sel-title { text-align:center; font-size:17px; margin:6px 0 12px; }
+  .cards { display:flex; flex-direction:column; gap:10px; flex:1; }
+  .card { flex:1; display:flex; gap:8px; align-items:center; padding:8px 12px 8px 6px; position:relative; }
+  .card-art { width:118px; flex:none; display:grid; place-items:center; }
+  .card-art svg { width:112px; height:auto; }
+  .card-info { flex:1; min-width:0; }
+  .card-name { font-size:20px; line-height:1.1; }
+  .card-name span { font-size:14px; opacity:.75; }
+  .card-tag { font-size:13px; margin-bottom:3px; }
+  .card-ab { font-size:12px; line-height:1.25; }
+  .card-warn { font-size:11px; line-height:1.25; margin-top:2px; opacity:.8; }
+  .card-warn::before { content:'⚠ '; }
+  .stats { margin-top:5px; display:grid; gap:1px; }
+  .stats div { display:flex; justify-content:space-between; align-items:center; font-size:11px; }
+  .stats em { display:flex; gap:3px; font-style:normal; }
+  .stats i { width:16px; height:7px; display:block; }
+  .sel-btn { margin-top:12px; text-align:center; padding:14px; font-size:19px; }
+
+  /* ===== PIXEL ===== */
+  .s-pixel { font-family:'Pixelify Sans', monospace; }
+  .px-txt { font-family:'Pixelify Sans', monospace; }
+  .hud-pixel, .sel-pixel { color:#f4efe4; font-family:'Pixelify Sans', monospace; }
+  .hud-pixel .mission { background:#1d1b33; border:4px solid #8a74b3; box-shadow: 0 0 0 4px #0b0a14, 6px 6px 0 4px rgba(0,0,0,.5); }
+  .hud-pixel .m-kicker { color:#c9bfff; }
+  .hud-pixel .m-title { color:#ffe14d; font-weight:700; }
+  .hud-pixel .m-prog .it { background:#0b0a14; border:2px solid #8a74b3; color:#8a74b3; font-weight:700; }
+  .hud-pixel .m-prog .it.got { border-color:#ffe14d; background:#3a3320; }
+  .hud-pixel .portrait { background:#1d1b33; border:4px solid #ffe14d; box-shadow:0 0 0 3px #0b0a14; image-rendering:pixelated; }
+  .hud-pixel .meter { background:#0b0a14cc; padding:3px 6px; }
+  .hud-pixel .m-bar { background:#3a3358; border:2px solid #0b0a14; }
+  .hud-pixel .m-bar::after { content:''; position:absolute; inset:0; background:repeating-linear-gradient(90deg, transparent 0 10px, #0b0a14 10px 12px); }
+  .hud-pixel .m-note { color:#ff9d3c; }
+  .hud-pixel .joy { clip-path: polygon(30% 0,70% 0,100% 30%,100% 70%,70% 100%,30% 100%,0 70%,0 30%); background:#ffffff26; outline:none; }
+  .hud-pixel .joy::before { content:''; position:absolute; inset:6px; clip-path: inherit; background:#0b0a1488; }
+  .hud-pixel .knob { clip-path: polygon(30% 0,70% 0,100% 30%,100% 70%,70% 100%,30% 100%,0 70%,0 30%); background:#c9bfff; box-shadow: inset -6px -6px 0 #8a74b3; }
+  .hud-pixel .act { clip-path: polygon(30% 0,70% 0,100% 30%,100% 70%,70% 100%,30% 100%,0 70%,0 30%); background:#ffe14d; color:#1d1b33; font-weight:700; font-size:18px; box-shadow: inset -6px -6px 0 #d9a300; }
+  .hud-pixel .act2 { clip-path: polygon(30% 0,70% 0,100% 30%,100% 70%,70% 100%,30% 100%,0 70%,0 30%); background:#8a74b3; color:#fff; font-weight:700; box-shadow: inset -4px -4px 0 #5c4a7d; }
+  .sel-pixel { background:#1b1630; background-image: radial-gradient(#2a2350 1.5px, transparent 1.5px); background-size:16px 16px; }
+  .sel-pixel .sel-logo { color:#ffe14d; font-weight:700; text-shadow: 3px 3px 0 #d9584a, 6px 6px 0 #0b0a14; }
+  .sel-pixel .sel-title { color:#c9bfff; }
+  .sel-pixel .card { background:#1d1b33; border:4px solid #3e3158; }
+  .sel-pixel .card.on { border-color:#ffe14d; box-shadow: 0 0 0 4px #0b0a14, 0 0 0 8px #ffe14d44; }
+  .sel-pixel .card.on::after { content:'▶'; position:absolute; left:-2px; top:50%; transform:translate(-100%,-50%); color:#ffe14d; font-size:16px; }
+  .sel-pixel .card-art svg { image-rendering:pixelated; }
+  .sel-pixel .card-name { color:#ffe14d; font-weight:700; }
+  .sel-pixel .card-tag { color:#c9bfff; }
+  .sel-pixel .card-ab b { color:#7fe0ff; }
+  .sel-pixel .card-warn { color:#ff9d3c; }
+  .sel-pixel .stats i { background:#3a3358; }
+  .sel-pixel .stats i.on { background:#6cbf4a; }
+  .sel-pixel .sel-btn { background:#ffe14d; color:#1d1b33; font-weight:700; box-shadow: inset -6px -6px 0 #d9a300, 0 0 0 4px #0b0a14; }
+
+  /* ===== VECTOR ===== */
+  .v-zzz, .v-tag { font-family:'Fredoka', sans-serif; font-weight:700; }
+  .v-zzz { fill:#7a5cc4; }
+  .v-tag { font-size:13px; fill:#3b2a20; }
+  .hud-vector, .sel-vector { font-family:'Fredoka', sans-serif; color:#3b2a20; }
+  .hud-vector .mission { background:#fff; border:4px solid #3b2a20; border-radius:20px; box-shadow:0 5px 0 #3b2a20; }
+  .hud-vector .m-kicker { font-weight:600; color:#e8603c; }
+  .hud-vector .m-title { font-weight:700; font-size:24px; }
+  .hud-vector .m-obj { font-weight:500; }
+  .hud-vector .portrait { background:#ffd9a8; border:4px solid #3b2a20; border-radius:50%; box-shadow:0 4px 0 #3b2a20; }
+  .hud-vector .meter { background:#fff; border:3px solid #3b2a20; border-radius:999px; padding:3px 10px; font-weight:600; }
+  .hud-vector .m-icons i { width:18px; height:18px; border-radius:50%; border:3px solid #3b2a20; background:#fff; }
+  .hud-vector .m-icons i.on { background:#ff8a5c; }
+  .hud-vector .m-note { color:#e8603c; font-weight:700; }
+  .hud-vector .joy { border-radius:50%; background:#ffffff99; border:4px solid #3b2a20; }
+  .hud-vector .knob { border-radius:50%; background:#ffc24b; border:4px solid #3b2a20; box-shadow: inset 0 -6px 0 #f0a020; }
+  .hud-vector .act { border-radius:50%; background:#ff8a5c; border:4px solid #3b2a20; box-shadow: 0 6px 0 #3b2a20, inset 0 -8px 0 #e8603c; color:#fff; font-weight:700; font-size:17px; text-shadow: 0 2px 0 #3b2a20; }
+  .hud-vector .act2 { border-radius:50%; background:#8ed1b6; border:4px solid #3b2a20; box-shadow: 0 4px 0 #3b2a20; font-weight:700; font-size:12px; }
+  .sel-vector { background: linear-gradient(170deg,#ffe8c8 0%,#ffd1c2 55%,#cbe9dc 100%); }
+  .sel-vector .sel-logo { font-weight:700; color:#ff8a5c; -webkit-text-stroke: 2px #3b2a20; paint-order: stroke fill; text-shadow:0 4px 0 #3b2a20; font-size:40px; }
+  .sel-vector .sel-title { font-weight:600; }
+  .sel-vector .card { background:#fff; border:4px solid #3b2a20; border-radius:22px; box-shadow:0 5px 0 #3b2a2033; }
+  .sel-vector .card.on { background:#fff5e0; box-shadow:0 5px 0 #3b2a20; transform: rotate(-1deg) scale(1.02); }
+  .sel-vector .card.on::after { content:'Valittu!'; position:absolute; right:-6px; top:-12px; background:#ff8a5c; color:#fff; border:3px solid #3b2a20; border-radius:999px; padding:0 10px; font-size:12px; font-weight:700; transform:rotate(6deg); }
+  .sel-vector .card-name { font-weight:700; }
+  .sel-vector .card-tag { color:#e8603c; font-weight:600; }
+  .sel-vector .card-ab b { background:#8ed1b6; border-radius:6px; padding:0 4px; }
+  .sel-vector .stats i { border-radius:4px; background:#f1e2cc; }
+  .sel-vector .stats i.on { background:#ff8a5c; }
+  .sel-vector .sel-btn { background:#ff8a5c; color:#fff; border:4px solid #3b2a20; border-radius:999px; box-shadow:0 6px 0 #3b2a20; font-weight:700; text-shadow:0 2px 0 #3b2a20; }
+
+  /* ===== PAPER ===== */
+  .p-label, .p-zzz, .p-q { font-family:'Patrick Hand', cursive; }
+  .p-label { font-size:15px; fill:#3a2a22; }
+  .p-zzz { font-size:22px; fill:#fff3c9; }
+  .p-q { font-size:22px; fill:#3a2a22; }
+  .hud-paper, .sel-paper { font-family:'Patrick Hand', cursive; color:#3a2a22; }
+  .hud-paper .mission { background:#fff8e6; transform:rotate(-1.2deg); box-shadow: 2px 4px 6px rgba(40,20,0,.35); }
+  .hud-paper .mission::before { content:''; position:absolute; left:50%; top:-10px; width:70px; height:20px; margin-left:-35px; background:#f2c14ecc; transform:rotate(3deg); }
+  .hud-paper .m-title { font-size:28px; }
+  .hud-paper .m-obj { font-size:16px; }
+  .hud-paper .m-kicker { font-size:14px; letter-spacing:0; color:#b4553f; }
+  .hud-paper .portrait { background:#e6cf9f; border-radius:50%; box-shadow: 2px 3px 5px rgba(40,20,0,.4); transform:rotate(-4deg); }
+  .hud-paper .meter { background:#fff8e6; padding:1px 8px; font-size:15px; box-shadow: 1px 2px 4px rgba(40,20,0,.3); }
+  .hud-paper .meter:nth-child(2) { transform:rotate(1.5deg); }
+  .hud-paper .m-icons i { width:9px; height:6px; border-radius:50%; background:#4a2e1c; }
+  .hud-paper .m-note { font-size:15px; }
+  .hud-paper .joy { border-radius:50%; background:#d6bf98; box-shadow: 2px 4px 8px rgba(0,0,0,.45); }
+  .hud-paper .joy::before { content:''; position:absolute; inset:14px; border-radius:50%; border:2px dashed #a8875a; }
+  .hud-paper .knob { border-radius:50%; background:#fff8e6; box-shadow: 2px 3px 5px rgba(0,0,0,.4); }
+  .hud-paper .act { border-radius:50%; background:#c94f3d; color:#fff8e6; font-size:19px; box-shadow: 3px 5px 8px rgba(0,0,0,.5); transform:rotate(-6deg); }
+  .hud-paper .act2 { border-radius:50%; background:#5f8f86; color:#fff8e6; font-size:15px; box-shadow: 2px 3px 6px rgba(0,0,0,.45); transform:rotate(5deg); }
+  .sel-paper { background:#d6bf98; }
+  .sel-paper .sel-logo { font-size:38px; color:#c94f3d; text-shadow: 2px 3px 0 #fff8e6; transform: rotate(-2deg); }
+  .sel-paper .sel-title { font-size:19px; margin:4px 0 8px; }
+  .sel-paper .card { background:#fff8e6; box-shadow: 2px 4px 7px rgba(40,20,0,.35); }
+  .sel-paper .card:nth-child(1) { transform:rotate(-1deg); }
+  .sel-paper .card:nth-child(2) { transform:rotate(.8deg); }
+  .sel-paper .card:nth-child(3) { transform:rotate(-.5deg); }
+  .sel-paper .card.on { outline: 3px dashed #c94f3d; outline-offset:-8px; }
+  .sel-paper .card.on::after { content:''; position:absolute; right:22px; top:-10px; width:56px; height:18px; background:#f2c14ecc; transform:rotate(-8deg); }
+  .sel-paper .card-name { font-size:21px; }
+  .sel-paper .card-tag { font-size:15px; color:#b4553f; margin-bottom:1px; }
+  .sel-paper .card-ab, .sel-paper .card-warn { font-size:13px; line-height:1.15; }
+  .sel-paper .stats { margin-top:3px; gap:0; }
+  .sel-paper .stats div { font-size:12px; line-height:1.25; }
+  .sel-paper .stats i { background:#e6d6b5; border-radius:2px; }
+  .sel-paper .stats i.on { background:#5f8f86; }
+  .sel-paper .sel-btn { background:#c94f3d; color:#fff8e6; font-size:22px; padding:10px; box-shadow: 3px 5px 8px rgba(40,20,0,.45); transform:rotate(-1deg); }
+
+  /* ===== LOW-POLY ===== */
+  .lp-tag { font-family:'Chakra Petch', sans-serif; font-size:12px; font-weight:600; fill:#e8f3ff; }
+  .hud-lowpoly, .sel-lowpoly { font-family:'Chakra Petch', sans-serif; color:#e8f3ff; }
+  .hud-lowpoly .mission { background:linear-gradient(120deg, #101a33ee, #1c1638ee); clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 18px 100%, 0 calc(100% - 18px)); border-left:4px solid #5ef2c0; }
+  .hud-lowpoly .m-kicker { color:#5ef2c0; font-weight:600; }
+  .hud-lowpoly .m-title { font-weight:700; text-transform:uppercase; letter-spacing:1px; }
+  .hud-lowpoly .portrait { background:linear-gradient(160deg,#2d3e66,#1b2440); clip-path: polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%); }
+  .hud-lowpoly .meter { font-weight:600; }
+  .hud-lowpoly .m-bar { background:#ffffff1f; transform:skewX(-20deg); }
+  .hud-lowpoly .m-note { color:#5ef2c0; }
+  .hud-lowpoly .joy { clip-path: polygon(25% 3%,75% 3%,100% 50%,75% 97%,25% 97%,0 50%); background:#ffffff1c; }
+  .hud-lowpoly .knob { clip-path: polygon(25% 3%,75% 3%,100% 50%,75% 97%,25% 97%,0 50%); background:linear-gradient(160deg,#5ef2c0,#2fc79a); }
+  .hud-lowpoly .act { clip-path: polygon(25% 3%,75% 3%,100% 50%,75% 97%,25% 97%,0 50%); background:linear-gradient(160deg,#ffb44d,#e8603c); font-weight:700; font-size:15px; color:#1b1630; }
+  .hud-lowpoly .act2 { clip-path: polygon(25% 3%,75% 3%,100% 50%,75% 97%,25% 97%,0 50%); background:linear-gradient(160deg,#7c8cff,#4f5bd6); font-weight:700; font-size:12px; }
+  .sel-lowpoly { background: linear-gradient(165deg,#1b2440,#2c2148 60%,#3a1f4a); }
+  .sel-lowpoly::before { content:''; position:absolute; inset:0; background:
+    linear-gradient(115deg, transparent 40%, #ffffff08 40% 60%, transparent 60%),
+    linear-gradient(35deg, transparent 55%, #ffffff06 55% 75%, transparent 75%); }
+  .sel-lowpoly > * { position:relative; }
+  .sel-lowpoly .sel-logo { font-weight:700; letter-spacing:4px; background:linear-gradient(90deg,#5ef2c0,#7c8cff); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .sel-lowpoly .sel-title { text-transform:uppercase; letter-spacing:3px; font-size:13px; color:#a9b6d6; }
+  .sel-lowpoly .card { background:#ffffff0d; clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 16px 100%, 0 calc(100% - 16px)); }
+  .sel-lowpoly .card.on { background:linear-gradient(100deg,#5ef2c033,#ffffff10); box-shadow: inset 4px 0 0 #5ef2c0; }
+  .sel-lowpoly .card-name { font-weight:700; text-transform:uppercase; letter-spacing:1px; font-size:19px; }
+  .sel-lowpoly .card-tag { color:#5ef2c0; }
+  .sel-lowpoly .card-ab b { color:#ffb44d; }
+  .sel-lowpoly .card-warn { color:#ff9a8a; }
+  .sel-lowpoly .stats i { background:#ffffff22; transform:skewX(-20deg); }
+  .sel-lowpoly .stats i.on { background:#5ef2c0; }
+  .sel-lowpoly .sel-btn { background:linear-gradient(90deg,#5ef2c0,#7c8cff); color:#101a33; font-weight:700; text-transform:uppercase; letter-spacing:2px; font-size:16px; clip-path: polygon(14px 0,100% 0,calc(100% - 14px) 100%,0 100%); }
+
+  footer { margin-top:64px; padding-top:24px; border-top:2px solid var(--ink); display:grid; grid-template-columns: 1fr 1fr; gap:28px; font-size:14px; }
+  footer h4 { margin:0 0 8px; }
+  footer ul { margin:0; padding-left:18px; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <filter id="paper-lift" x="-20%" y="-20%" width="150%" height="160%"><feDropShadow dx="1.5" dy="3" stdDeviation="1.6" flood-color="#2a1808" flood-opacity=".38"/></filter>
+  <filter id="paper-lift-s" x="-20%" y="-20%" width="150%" height="160%"><feDropShadow dx=".8" dy="1.5" stdDeviation=".8" flood-color="#2a1808" flood-opacity=".32"/></filter>
+  <filter id="paper-tex" x="-10%" y="-10%" width="125%" height="130%">
+    <feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="3" seed="4"/>
+    <feColorMatrix type="saturate" values="0"/>
+    <feComponentTransfer><feFuncR type="linear" slope=".35" intercept=".76"/><feFuncG type="linear" slope=".35" intercept=".76"/><feFuncB type="linear" slope=".35" intercept=".76"/><feFuncA type="linear" slope="0" intercept="1"/></feComponentTransfer>
+    <feComposite operator="in" in2="SourceGraphic" result="tex"/>
+    <feBlend in="SourceGraphic" in2="tex" mode="multiply"/>
+  </filter>
+  <filter id="paper-tex-big" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="3" seed="9"/>
+    <feColorMatrix type="saturate" values="0"/>
+    <feComponentTransfer><feFuncR type="linear" slope=".3" intercept=".8"/><feFuncG type="linear" slope=".3" intercept=".8"/><feFuncB type="linear" slope=".3" intercept=".8"/><feFuncA type="linear" slope="0" intercept="1"/></feComponentTransfer>
+    <feComposite operator="in" in2="SourceGraphic" result="tex"/>
+    <feBlend in="SourceGraphic" in2="tex" mode="multiply"/>
+  </filter>
+</defs></svg>
+
+<div class="wrap">
+  <header class="top">
+    <h1>Marsupeli<small>Storyboard v1 · four art styles, each with a character select screen and a gameplay screen</small></h1>
+    <nav><a href="#A">A Pixel</a><a href="#B">B Vector</a><a href="#C">C Paper</a><a href="#D">D Low-poly</a></nav>
+  </header>
+
+  <h2>The cast</h2>
+  <div class="cast">
+    <figure>
+      <img src="../photos/tortilla-taco-chico.jpg" alt="Tortilla, Taco and Chico on a wooden floor">
+      <figcaption>Reference: Tortilla, Taco, Chico (left to right)</figcaption>
+    </figure>
+    <div class="cast-cards">
+      <div class="cc"><h3>Tortilla “Toto”</h3><div class="role">Loud, brave explorer</div><dl>
+        <dt>Markings</dt><dd>Ginger head and rump, white saddle in the middle, ginger ears.</dd>
+        <dt>Power: VINKU!</dt><dd>A loud squeak that distracts the dogs. Fastest and bravest.</dd>
+        <dt>Weakness</dt><dd>Noisy. The noise meter fills and wakes animals up.</dd></dl></div>
+      <div class="cc"><h3>Chico</h3><div class="role">Silent boss</div><dl>
+        <dt>Markings</dt><dd>Rough rosette coat. Black, with a white blaze and collar, one ginger cheek and a ginger patch on the back. One pinkish ear.</dd>
+        <dt>Power: POMOTUS</dt><dd>A silent, bossy stare that moves others out of the way. The quietest walker.</dd>
+        <dt>Weakness</dt><dd>Snacks fill his stomach meter. When it's full, his stomach hurts and he slows down.</dd></dl></div>
+      <div class="cc"><h3>Taco</h3><div class="role">Shy hider</div><dl>
+        <dt>Markings</dt><dd>Black head and front half with a white blaze down the nose. White back half. Black ears.</dd>
+        <dt>Power: PIILOUDU</dt><dd>Hides in shadows, under furniture and in boxes.</dd>
+        <dt>Weakness</dt><dd>Poops a lot. The poops (papanat) leave a trail others can follow, but he can also use it to find his way back.</dd></dl></div>
+    </div>
+    <div class="pets" id="pets"></div>
+  </div>
+
+  <h2>Game loop</h2>
+  <div class="loop">
+    <div><b>Valitse marsu</b>Pick Toto, Chico or Taco. Each one plays differently.</div>
+    <div><b>Tehtävä</b>A short mission: a food heist, exploring or a stealth escape.</div>
+    <div><b>Pelaa</b>Portrait mode. Joystick bottom left, special power bottom right.</div>
+    <div><b>Palkinto</b>Snacks and stickers. They unlock new rooms and hats.</div>
+  </div>
+
+  <section class="opt" id="A">
+    <div class="opt-head"><div class="letter">A</div><div><h3>Chunky pixel art · top-down</h3><p>Retro 16-bit. Mission: Toto explores the living room under fog of war while Tikva sleeps.</p></div></div>
+    <div class="opt-row">
+      <div><div class="phone"><div class="screen" id="A-sel"></div></div><div class="cap">Character select</div></div>
+      <div><div class="phone"><div class="screen s-pixel" id="A-game"></div></div><div class="cap">Gameplay: “Kadonnut sukka” (The lost sock)</div></div>
+      <div class="notes">
+        <h4>Strengths</h4><ul class="pro"><li>Top-down view suits a joystick, stealth and fog of war.</li><li>Sprites are quick to draw and animate (sprite sheets).</li><li>Feels like a “real game” to 12–14-year-olds.</li></ul>
+        <h4>Watch out</h4><ul class="con"><li>Small faces show less personality.</li><li>Markings need care at low resolution. Toto vs. Chico from above is the hardest.</li></ul>
+        <h4>Build effort</h4><div class="effort"><i class="on"></i><i class="on"></i><i></i><i></i><i></i>&nbsp; Low</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="opt" id="B">
+    <div class="opt-head"><div class="letter">B</div><div><h3>Flat cute vector · side view</h3><p>Bold outlines and sticker-like shapes. Mission: Chico steals a cucumber from the counter without waking Taika.</p></div></div>
+    <div class="opt-row">
+      <div><div class="phone"><div class="screen" id="B-sel"></div></div><div class="cap">Character select</div></div>
+      <div><div class="phone"><div class="screen" id="B-game"></div></div><div class="cap">Gameplay: “Kurkkuryöstö” (Cucumber heist)</div></div>
+      <div class="notes">
+        <h4>Strengths</h4><ul class="pro"><li>Biggest, most expressive faces. Easy to recognize each guinea pig.</li><li>Side view makes climbing furniture fun (chair → counter).</li><li>Crisp on any screen size, since the art is vector.</li></ul>
+        <h4>Watch out</h4><ul class="con"><li>Jumping needs a second button, and platforming is fiddly on touch screens.</li><li>Can feel young for 14-year-olds unless the humor is sharp.</li></ul>
+        <h4>Build effort</h4><div class="effort"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i>&nbsp; Medium</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="opt" id="C">
+    <div class="opt-head"><div class="letter">C</div><div><h3>Paper cut-out · dollhouse cross-section</h3><p>Textured paper with drop shadows. Mission: at night, Taco escapes the attic past Pilli back to the cage.</p></div></div>
+    <div class="opt-row">
+      <div><div class="phone"><div class="screen" id="C-sel"></div></div><div class="cap">Character select</div></div>
+      <div><div class="phone"><div class="screen" id="C-game"></div></div><div class="cap">Gameplay: “Pako ullakolta” (Escape from the attic)</div></div>
+      <div class="notes">
+        <h4>Strengths</h4><ul class="pro"><li>Unique and cozy. Looks handmade.</li><li>The dollhouse shows several rooms at once, which works well as a mission map.</li><li>Puppet-style animation is cheap and still charming.</li></ul>
+        <h4>Watch out</h4><ul class="con"><li>Paper texture filters are heavy on phones, so the art should be baked into images.</li><li>Side view again means jumping between floors.</li></ul>
+        <h4>Build effort</h4><div class="effort"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i>&nbsp; Medium</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="opt" id="D">
+    <div class="opt-head"><div class="letter">D</div><div><h3>Low-poly · isometric room</h3><p>Faceted 3D-ish shapes. Mission: Chico sneaks past Tikva's line of sight to fetch the dandelions.</p></div></div>
+    <div class="opt-row">
+      <div><div class="phone"><div class="screen" id="D-sel"></div></div><div class="cap">Character select</div></div>
+      <div><div class="phone"><div class="screen" id="D-game"></div></div><div class="cap">Gameplay: “Hiippailu” (Sneaking)</div></div>
+      <div class="notes">
+        <h4>Strengths</h4><ul class="pro"><li>Most “grown-up” look of the four.</li><li>The isometric view shows depth, so stealth and vision cones read clearly.</li><li>Rooms feel like little dioramas.</li></ul>
+        <h4>Watch out</h4><ul class="con"><li>Most work: depth sorting, and mapping the joystick to diagonal movement.</li><li>Characters are less detailed, and faces are small.</li></ul>
+        <h4>Build effort</h4><div class="effort"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i>&nbsp; High</div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div><h4>How to choose</h4><ul><li>Pick a favorite <b>look</b> (A–D) and a favorite <b>view</b> (top-down, side or isometric). They can come from different options.</li><li>Do you recognize Toto, Chico and Taco? Tell me which markings look off.</li><li>Check that the Finnish names for the powers sound right: VINKU!, POMOTUS, PIILOUDU.</li></ul></div>
+    <div><h4>Still open</h4><ul><li>Rewards: stickers, hats or new rooms?</li><li>Do Taika, Tikva, Pulla and Pilli only get in the way, or can some of them help?</li><li>A mission list for the first version (5–8 missions?)</li></ul></div>
+  </footer>
+</div>
+
+<script src="art.js"></script>
+<script src="scenes.js"></script>
+<script>
+  const STY = { A: 'pixel', B: 'vector', C: 'paper', D: 'lowpoly' };
+  const SC = { A: sceneA, B: sceneB, C: sceneC, D: sceneD };
+  for (const k of Object.keys(STY)) {
+    document.getElementById(k + '-sel').innerHTML = selectScreen(STY[k]);
+    document.getElementById(k + '-game').innerHTML = SC[k]();
+  }
+  const pets = [
+    ['Taika', 'White golden retriever', renderVector(taikaSide(), PAL.vector)],
+    ['Tikva', 'Brown Finnish Lapphund', renderVector(tikvaSide(), PAL.vector)],
+    ['Pulla', 'Fluffy orange cat', renderVector(pullaLying({ open: true }), PAL.vector)],
+    ['Pilli', 'White/brown/black calico cat', renderVector(pilliSitting(), PAL.vector)],
+  ];
+  document.getElementById('pets').innerHTML = pets.map(([n, d, r]) => `<div class="pet">${svgOf(r)}<div><b>${n}</b><span>${d}</span></div></div>`).join('');
+</script>
+</body>
+</html>
