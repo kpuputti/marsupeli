@@ -96,11 +96,24 @@ export class App {
     this.enterPlay();
   }
 
+  // Free roaming: all three pigs are in the room (VAIHDA switches), no goal.
   roam(roomId, pigName = this.save.lastPig) {
     const room = ROOMS[roomId];
     const m = freeRoam(room);
-    const sp = room.spawn[pigName];
-    this.world = new World({ room, mission: m, pigs: [{ name: pigName, x: sp[0], y: sp[1], hat: this.save.wearing[pigName] ?? null }], seed: this.seed });
+    const names = ['toto', 'chico', 'taco'];
+    const pigs = names.map((n) => ({ name: n, x: room.spawn[n][0], y: room.spawn[n][1], hat: this.save.wearing[n] ?? null }));
+    this.world = new World({ room, mission: m, pigs, seed: this.seed });
+    // stand side by side in the middle of the room, if there is space
+    const b = room.bounds, cy = Math.round(b.y + b.h * 0.55);
+    const w = this.world;
+    const ok = (x, y) => w.free(x, y) && w.pets.every((q) => Math.hypot(q.x - x, q.y - y) > 36);
+    for (const dy of [0, 12, -12, 24, -24, 36, -36, 48, -48, 60]) {
+      if (w.pigs.every((p, i) => ok(60 + (i - 1) * 18, cy + dy))) {
+        w.pigs.forEach((p, i) => { p.x = 60 + (i - 1) * 18; p.y = cy + dy; });
+        break;
+      }
+    }
+    this.world.active = Math.max(0, names.indexOf(pigName));
     this.current = { roomId, pigName };
     this.enterPlay();
   }

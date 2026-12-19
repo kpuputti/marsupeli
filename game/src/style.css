@@ -67,6 +67,9 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .act3 em { color: #ffe14d; font-size: 12px; }
 .act3.down { transform: translateY(2px); }
 .act3.empty { filter: grayscale(.8) brightness(.8); }
+.hud-right { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
+.swap { pointer-events: auto; padding: 6px 10px; background: #8a74b3; color: #fff; font-size: 14px; border: 0 !important; box-shadow: inset -3px -3px 0 #5c4a7d, 0 0 0 3px #0b0a14; }
+.swap.down, .swap:active { box-shadow: inset 3px 3px 0 #5c4a7d, 0 0 0 3px #0b0a14; }
 .act2 { right: 30px; bottom: calc(env(safe-area-inset-bottom, 0px) + 140px); width: 62px; height: 62px; background: #8a74b3; color: #fff; font-size: 11px; box-shadow: inset -4px -4px 0 #5c4a7d; }
 .act2.down { transform: translateY(2px); }
 
@@ -193,3 +196,33 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .info { margin-top: 18px; font-size: 13px; color: #c9bfff; }
 .info p { margin: 0 0 10px; }
 .credits { color: #8a74b3; font-size: 11px; }
+
+/* ---------- wardrobe ---------- */
+.wardrobe { display: flex; flex-direction: column; }
+.preview { position: relative; height: 150px; display: grid; place-items: center; margin: 6px 0 2px; background: radial-gradient(ellipse at 50% 85%, #3e3158 0 40%, transparent 41%); }
+.preview .big-pig canvas { width: 200px; height: auto; image-rendering: pixelated; display: block; }
+.spk { position: absolute; color: #ffe14d; font-size: 22px; } .spk.s1 { left: 18%; top: 16px; } .spk.s2 { right: 16%; top: 44px; }
+.hatname { text-align: center; } .hatname b { display: block; color: #ffe14d; font-size: 20px; font-weight: 400; } .hatname small { color: #c9bfff; font-size: 12px; }
+.hatgrid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-top: 10px; }
+.hs { height: 52px; display: grid; place-items: center; align-content: center; background: #1d1b33; border: 3px solid #3e3158 !important; padding: 0; color: #5c4a7d; }
+.hs .hat canvas { width: 44px; height: auto; max-height: 34px; object-fit: contain; image-rendering: pixelated; display: block; }
+.hs.on { border-color: #ffe14d !important; box-shadow: 0 0 0 3px #0b0a14, 0 0 0 6px #ffe14d44; }
+.hs.locked b { color: #5c4a7d; font-size: 20px; line-height: 1; font-weight: 400; } .hs.locked small { color: #5c4a7d; font-size: 10px; }
+.hs.shake { animation: shake .3s; }
+@keyframes shake { 25% { transform: translateX(-3px); } 75% { transform: translateX(3px); } }
+.hatnote { margin-top: 10px; text-align: center; color: #ff8fb1; font-size: 13px; display: flex; gap: 6px; justify-content: center; align-items: center; flex-wrap: wrap; }
+.wardrobe .sel-btn { margin-top: auto; }
+
+/* ---------- house map ---------- */
+.map-screen { display: flex; flex-direction: column; }
+.map-head { margin-bottom: 8px; background: #1d1b33; border: 3px solid #8a74b3; box-shadow: 0 0 0 3px #0b0a14; padding: 4px 10px; }
+.map-wrap { position: relative; width: 100%; max-width: 330px; margin: 0 auto; aspect-ratio: 120 / 212; flex: none; max-height: calc(100dvh - 250px); }
+.map-wrap .map-cv, .map-wrap .map-cv canvas { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; display: block; }
+.map-room { position: absolute; background: transparent; border: 0 !important; padding: 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; padding-bottom: 2px; }
+.map-room .mr-name { font-size: 11px; color: #8a74b3; text-shadow: 1px 1px 0 #0b0a14; }
+.map-room.open .mr-name { color: #ffffff; }
+.map-room .mr-hearts { font-size: 10px; color: #ff5d8f; letter-spacing: -1px; text-shadow: 1px 1px 0 #0b0a14; } .map-room .mr-hearts i { color: #3a3358; font-style: normal; }
+.map-room .mr-next { position: absolute; right: 4px; top: 0; color: #ffe14d; font-size: 18px; text-shadow: 2px 2px 0 #0b0a14; animation: bob 0.8s infinite alternate; }
+.map-room.open:active { background: #ffe14d33; }
+@keyframes bob { to { transform: translateY(-3px); } }
+.toast { position: absolute; left: 16px; right: 16px; bottom: 90px; padding: 10px 12px; background: #1d1b33; border: 3px solid #ffe14d; color: #fff; text-align: center; font-size: 14px; box-shadow: 0 0 0 3px #0b0a14; z-index: 5; }

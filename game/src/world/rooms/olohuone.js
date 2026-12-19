@@ -91,4 +91,7 @@ export default {
     pullaOnSofa(P) { P.feet(sp(pullaLying(), 20), 62, 104, false); },
     pel, spark,
   },
+  freeSetup(w) {
+    w.addPet('pulla', 62, 104, { spots: [], zBoost: 12, noShadow: true });
+  },
 };

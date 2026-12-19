@@ -27,12 +27,11 @@ export class Hud {
           </div>
           <button class="pause" aria-label="Tauko">II</button>
         </div>
-        <div class="hud-row"><div class="meters"></div><div class="m-prog"></div></div></div>
+        <div class="hud-row"><div class="meters"></div><div class="hud-right"><div class="m-prog"></div>${multi ? '<button class="swap">⇄ VAIHDA</button>' : ''}</div></div></div>
         <div class="hint" hidden></div>
         <div class="joyzone"><div class="joy"><div class="knob"></div></div></div>
         <button class="act"></button>
         <button class="act3 papana"><span class="pel"></span><b>PAPANA</b><em></em></button>
-        ${multi ? '<button class="act2 swap">VAIHDA</button>' : ''}
       </div>`;
     const $ = (s) => this.root.querySelector(s);
     this.el = {

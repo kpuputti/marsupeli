@@ -53,6 +53,15 @@ export class Screens {
     return this.root.firstElementChild;
   }
 
+  // a short message at the bottom of the screen
+  toast(text) {
+    const t = document.createElement('div');
+    t.className = 'toast';
+    t.textContent = text;
+    this.root.appendChild(t);
+    setTimeout(() => t.remove(), 2400);
+  }
+
   on(sel, fn) {
     this.root.querySelectorAll(sel).forEach((el) => el.addEventListener('click', (e) => { audio.play('klik'); fn(el, e); }));
   }
