@@ -1,0 +1,19 @@
+{
+  "name": "marsupeli",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Marsupeli: a guinea pig adventure for the phone",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:e2e": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "vite": "^8.4.4",
+    "vitest": "^5.1.2"
+  }
+}

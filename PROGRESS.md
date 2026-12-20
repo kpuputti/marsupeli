@@ -1,0 +1,65 @@
+# Progress
+
+Read this first when starting or resuming. Keep it short and current.
+
+## Morning summary
+
+All milestones (M0–M11) are done. The game is complete and playable from
+start to finish: 8 missions, hearts, 10 hats with a wardrobe, a house map
+with free roaming in 9 areas, sound effects, music, saving and offline play.
+Unit tests (96) and WebKit iPhone SE end-to-end tests (22, including all 8
+missions in order from a fresh save) pass. Draft PR #2 is up to date.
+
+**Evening bug hunt (Dec 20):** three review passes (simulation, missions, UI),
+random "kid" play in every mission and room, and recovery runs (random play,
+then a bot must still win: 156 of 157 did, and the one left is the bot's skill,
+not a trap). Fixed: Pilli could freeze for good, Tikva could sniff forever,
+being herded with the hay was a free win in mission 1, a blank first offline
+launch, a lost screen replaced by a frozen pause, a squashed house map, a
+regrown dandelion on top of another, an unreachable hiding spot, and smaller
+things. See the "Bug hunt" lines in `DECISIONS.md`. A new `fuzz.test.js` keeps
+running random play in every mission and room.
+
+**To put it online:** follow "Put it online" in `README.md` (make the repo
+public, set Pages to GitHub Actions, merge to `main`).
+
+**Cut or reduced:** per-room music became 4 loops shared between rooms. Nothing
+else from the cut list was cut.
+
+**Please playtest on a real iPhone SE:**
+- Sound: does it start on the first tap, and play with the silent switch on?
+- Mission 5 (Ovikello): is "sneak with a half-pushed joystick" clear enough?
+- Mission 6 (Pillin leikkitunti): is luring Pilli to the yarn balls fun or
+  fiddly? The bot wins in ~30 s; kids will take longer.
+- Mission 8 (finale): is 2:00 a good time limit? The bonus is under 1:15.
+- Difficulty overall: can a 12-year-old get 3♥ without being perfect?
+- Add to home screen, then play offline (airplane mode).
+
+## Status
+
+| Milestone | Status | Notes |
+|---|---|---|
+| M0 Setup | done | Draft PR #2. Workflow in `.github/workflows/pages.yml`. |
+| M1 Engine and movement | done | Living room, joystick + keys, y-sorted props, corner sliding, path finding for bots. |
+| M2 Game flow, saving and the reward | done | Select, mission list, intro, reward lap scene, pause, settings, save v1. Wardrobe/map stubs until M8. |
+| M3 Mission 1 Heinävarkaus | done | Tikva patrol/notice/herd/sniff, hiding, papana, tutorial hints. Bonuses: not herded, under 1:15. |
+| M4 Mission 2 Kurkkuryöstö | done | Kitchen, 3 veggies to the nest, Pulla blocks the crate (POMOTA), snacks fill MAHA. |
+| M5 Mission 3 Kultainen porkkana | done | Kids room, Pilli chase/pounce/yarn swats, VINGU startles, MELU meter. |
+| M6 Missions 4–7 | done | 4 under the sofa (dark, dust bunnies, Taika's nose), 5 hall doorbell (hide in 10 s, papana trails, sneaking), 6 bedroom (lead Pilli to 3 yarn balls, she naps), 7 garden (carry 5 dandelions, don't eat, Taika licks). Long bots in `game/src/world/bots`. |
+| M7 Mission 8 finale | done | Talo room, VAIHDA, 2:00 timer and lose screen, helper Tikva, all pets, confetti reward. |
+| M8 Hats and rooms | done | Wardrobe, house map with 9 areas, free roaming with all three pigs, new sauna room, golden hat at 24♥. |
+| M9 Sound and music | done | 15 storyboard sounds + 8 extras, 4 music loops shared by rooms, mute saved, iOS unlock + audioSession. Unit tests map events to sounds. |
+| M10 Polish and fun pass | done | Flying hearts, app icon, manifest, offline service worker (E2E tested), perf at 4× throttle OK. |
+| M11 Final check and hand-off | done | Full 8-mission E2E from a fresh save through the menus, README, PR description. |
+
+## Now working on
+
+Nothing: all milestones done. Waiting for playtesting feedback.
+
+## Blocked
+
+Nothing.
+
+## Cut
+
+Nothing.
