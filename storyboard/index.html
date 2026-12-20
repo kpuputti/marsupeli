@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marsupeli storyboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;700&family=Fredoka:wght@400;500;600;700&family=Patrick+Hand&family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+  :root { --ink:#2a2522; --muted:#7a6f66; --paper:#f6f2eb; --line:#e3dbcf; --accent:#d9682b; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--paper); color:var(--ink); font:15px/1.5 Inter, system-ui, sans-serif; }
+  .wrap { max-width: 1300px; margin: 0 auto; padding: 40px 32px 80px; }
+  header.top { display:flex; justify-content:space-between; align-items:flex-end; gap:24px; border-bottom:2px solid var(--ink); padding-bottom:18px; }
+  header.top h1 { margin:0; font-size:44px; letter-spacing:-1.5px; line-height:1; }
+  header.top h1 small { display:block; font-size:15px; font-weight:500; letter-spacing:0; color:var(--muted); margin-top:10px; }
+  nav a { display:inline-block; margin-left:6px; padding:6px 12px; border:1.5px solid var(--ink); border-radius:999px; color:var(--ink); text-decoration:none; font-weight:600; font-size:13px; }
+  nav a:hover { background:var(--ink); color:var(--paper); }
+  h2 { font-size:13px; text-transform:uppercase; letter-spacing:1.5px; color:var(--muted); margin:48px 0 16px; }
+
+  /* cast */
+  .cast { display:grid; grid-template-columns: 380px 1fr; gap:28px; align-items:start; }
+  .cast figure { margin:0; }
+  .cast figure img { width:100%; border-radius:12px; display:block; }
+  .cast figcaption { font-size:12px; color:var(--muted); margin-top:6px; }
+  .cast-cards { display:grid; grid-template-columns: repeat(3, 1fr); gap:14px; }
+  .cc { background:#fff; border:1px solid var(--line); border-radius:12px; padding:14px 16px; }
+  .cc h3 { margin:0 0 2px; font-size:19px; }
+  .cc .role { color:var(--accent); font-weight:600; font-size:13px; margin-bottom:8px; }
+  .cc dl { margin:0; font-size:13px; }
+  .cc dt { font-weight:700; margin-top:6px; font-size:11px; text-transform:uppercase; letter-spacing:.8px; color:var(--muted); }
+  .cc dd { margin:0; }
+  .pets { grid-column: 1 / -1; display:grid; grid-template-columns: repeat(4, 1fr); gap:14px; }
+  .pet { display:flex; gap:10px; align-items:center; background:#fff; border:1px solid var(--line); border-radius:12px; padding:8px 12px; font-size:13px; }
+  .pet svg { width:74px; height:52px; flex:none; }
+  .pet b { display:block; font-size:15px; }
+  .pet span { color:var(--muted); }
+
+  /* loop */
+  .loop { display:grid; grid-template-columns: repeat(4,1fr); gap:0; counter-reset: step; }
+  .loop div { position:relative; padding:14px 18px 14px 44px; border:1px solid var(--line); background:#fff; font-size:13px; }
+  .loop div + div { border-left:none; }
+  .loop div::before { counter-increment: step; content: counter(step); position:absolute; left:14px; top:14px; width:20px; height:20px; border-radius:50%; background:var(--ink); color:#fff; font-size:11px; font-weight:700; display:grid; place-items:center; }
+  .loop b { display:block; font-size:14px; }
+
+  /* options */
+  section.opt { margin-top:64px; padding-top:28px; border-top:1px solid var(--line); }
+  .opt-head { display:flex; align-items:baseline; gap:16px; margin-bottom:22px; }
+  .opt-head .letter { font-size:64px; font-weight:800; line-height:.8; letter-spacing:-3px; }
+  .opt-head h3 { margin:0; font-size:26px; letter-spacing:-.5px; }
+  .opt-head p { margin:2px 0 0; color:var(--muted); }
+  .opt-row { display:grid; grid-template-columns: 384px 384px 1fr; gap:28px; align-items:start; }
+  .opt-row > div > .cap { font-size:12px; color:var(--muted); text-align:center; margin-top:10px; }
+  .notes { background:#fff; border:1px solid var(--line); border-radius:14px; padding:20px 22px; font-size:14px; }
+  .notes h4 { margin:0 0 6px; font-size:12px; text-transform:uppercase; letter-spacing:1px; color:var(--muted); }
+  .notes ul { margin:0 0 16px; padding-left:18px; }
+  .notes li { margin-bottom:5px; }
+  .notes .pro li::marker { content:'+  '; color:#2f8a4f; font-weight:800; }
+  .notes .con li::marker { content:'–  '; color:#c24a2b; font-weight:800; }
+  .effort { display:flex; gap:4px; align-items:center; font-size:13px; }
+  .effort i { width:22px; height:8px; border-radius:4px; background:var(--line); }
+  .effort i.on { background:var(--ink); }
+
+  /* phone */
+  .phone { width:384px; height:764px; padding:12px; border-radius:48px; background:#16141a; box-shadow: 0 30px 60px -30px rgba(40,25,10,.45), inset 0 0 0 2px #2d2a33; }
+  .screen { position:relative; width:360px; height:740px; border-radius:36px; overflow:hidden; background:#000; }
+  .screen::before { content:''; position:absolute; z-index:20; top:10px; left:50%; width:96px; height:26px; margin-left:-48px; border-radius:14px; background:#000; }
+  .screen > svg.scene { position:absolute; inset:0; width:360px; height:740px; display:block; }
+
+  /* ---------------- HUD (shared layout) ---------------- */
+  .hud { position:absolute; inset:0; pointer-events:none; z-index:5; }
+  .mission { position:absolute; left:12px; right:12px; top:44px; padding:10px 14px; }
+  .m-kicker { font-size:11px; letter-spacing:1px; opacity:.8; }
+  .m-title { font-size:22px; line-height:1.1; }
+  .m-obj { font-size:13px; line-height:1.3; margin-top:2px; }
+  .m-prog { position:absolute; right:12px; top:10px; display:flex; gap:4px; }
+  .m-prog .it { width:26px; height:26px; display:grid; place-items:center; font-size:14px; }
+  .status { position:absolute; left:12px; top:152px; display:flex; gap:10px; align-items:center; }
+  .portrait { width:56px; height:56px; flex:none; overflow:hidden; display:grid; place-items:center; }
+  .portrait svg { width:100%; height:100%; }
+  .meters { display:flex; flex-direction:column; gap:4px; }
+  .meter { display:flex; align-items:center; gap:6px; font-size:12px; }
+  .m-label { min-width:52px; }
+  .m-bar { width:96px; height:12px; position:relative; overflow:hidden; }
+  .m-bar i { position:absolute; left:0; top:0; bottom:0; }
+  .m-icons { display:flex; gap:3px; }
+  .m-note { font-size:11px; opacity:.9; }
+  .joy { position:absolute; left:22px; bottom:30px; width:116px; height:116px; }
+  .knob { position:absolute; width:52px; height:52px; left:32px; top:32px; transform: translate(var(--kx), var(--ky)); }
+  .act { position:absolute; right:20px; bottom:40px; width:92px; height:92px; display:grid; place-items:center; text-align:center; font-size:16px; }
+  .act2 { position:absolute; right:34px; bottom:146px; width:62px; height:62px; display:grid; place-items:center; font-size:11px; }
+
+  /* ---------------- select screens (shared layout) ---------------- */
+  .select { position:absolute; inset:0; padding:50px 16px 22px; display:flex; flex-direction:column; }
+  .sel-logo { text-align:center; font-size:34px; line-height:1; }
+  .sel-title { text-align:center; font-size:17px; margin:6px 0 12px; }
+  .cards { display:flex; flex-direction:column; gap:10px; flex:1; }
+  .card { flex:1; display:flex; gap:8px; align-items:center; padding:8px 12px 8px 6px; position:relative; }
+  .card-art { width:118px; flex:none; display:grid; place-items:center; }
+  .card-art svg { width:112px; height:auto; }
+  .card-info { flex:1; min-width:0; }
+  .card-name { font-size:20px; line-height:1.1; }
+  .card-name span { font-size:14px; opacity:.75; }
+  .card-tag { font-size:13px; margin-bottom:3px; }
+  .card-ab { font-size:12px; line-height:1.25; }
+  .card-warn { font-size:11px; line-height:1.25; margin-top:2px; opacity:.8; }
+  .card-warn::before { content:'⚠ '; }
+  .stats { margin-top:5px; display:grid; gap:1px; }
+  .stats div { display:flex; justify-content:space-between; align-items:center; font-size:11px; }
+  .stats em { display:flex; gap:3px; font-style:normal; }
+  .stats i { width:16px; height:7px; display:block; }
+  .sel-btn { margin-top:12px; text-align:center; padding:14px; font-size:19px; }
+
+  /* ===== PIXEL ===== */
+  .s-pixel { font-family:'Pixelify Sans', monospace; }
+  .px-txt { font-family:'Pixelify Sans', monospace; }
+  .hud-pixel, .sel-pixel { color:#f4efe4; font-family:'Pixelify Sans', monospace; }
+  .hud-pixel .mission { background:#1d1b33; border:4px solid #8a74b3; box-shadow: 0 0 0 4px #0b0a14, 6px 6px 0 4px rgba(0,0,0,.5); }
+  .hud-pixel .m-kicker { color:#c9bfff; }
+  .hud-pixel .m-title { color:#ffe14d; font-weight:400; }
+  .hud-pixel .m-prog .it { background:#0b0a14; border:2px solid #8a74b3; color:#8a74b3; font-weight:400; }
+  .hud-pixel .m-prog .it.got { border-color:#ffe14d; background:#3a3320; }
+  .hud-pixel .portrait { background:#1d1b33; border:4px solid #ffe14d; box-shadow:0 0 0 3px #0b0a14; image-rendering:pixelated; }
+  .hud-pixel .meter { background:#0b0a14cc; padding:3px 6px; }
+  .hud-pixel .m-bar { background:#3a3358; border:2px solid #0b0a14; }
+  .hud-pixel .m-bar::after { content:''; position:absolute; inset:0; background:repeating-linear-gradient(90deg, transparent 0 10px, #0b0a14 10px 12px); }
+  .hud-pixel .m-note { color:#ff9d3c; }
+  .hud-pixel .joy { clip-path: polygon(30% 0,70% 0,100% 30%,100% 70%,70% 100%,30% 100%,0 70%,0 30%); background:#ffffff26; outline:none; }
+  .hud-pixel .joy::before { content:''; position:absolute; inset:6px; clip-path: inherit; background:#0b0a1488; }
+  .hud-pixel .knob { clip-path: polygon(30% 0,70% 0,100% 30%,100% 70%,70% 100%,30% 100%,0 70%,0 30%); background:#c9bfff; box-shadow: inset -6px -6px 0 #8a74b3; }
+  .hud-pixel .act { clip-path: polygon(30% 0,70% 0,100% 30%,100% 70%,70% 100%,30% 100%,0 70%,0 30%); background:#ffe14d; color:#1d1b33; font-weight:400; font-size:18px; box-shadow: inset -6px -6px 0 #d9a300; }
+  .hud-pixel .act2 { clip-path: polygon(30% 0,70% 0,100% 30%,100% 70%,70% 100%,30% 100%,0 70%,0 30%); background:#8a74b3; color:#fff; font-weight:400; box-shadow: inset -4px -4px 0 #5c4a7d; }
+  .sel-pixel { background:#1b1630; background-image: radial-gradient(#2a2350 1.5px, transparent 1.5px); background-size:16px 16px; }
+  .sel-pixel .sel-logo { color:#ffe14d; font-weight:700; text-shadow: 3px 3px 0 #d9584a, 6px 6px 0 #0b0a14; }
+  .sel-pixel .sel-title { color:#c9bfff; }
+  .sel-pixel .card { background:#1d1b33; border:4px solid #3e3158; }
+  .sel-pixel .card.on { border-color:#ffe14d; box-shadow: 0 0 0 4px #0b0a14, 0 0 0 8px #ffe14d44; }
+  .sel-pixel .card.on::after { content:'▶'; position:absolute; left:-2px; top:50%; transform:translate(-100%,-50%); color:#ffe14d; font-size:16px; }
+  .sel-pixel .card-art svg { image-rendering:pixelated; }
+  .sel-pixel .card-name { color:#ffe14d; font-weight:400; }
+  .sel-pixel .card-tag { color:#c9bfff; }
+  .sel-pixel .card-ab b { color:#7fe0ff; }
+  .sel-pixel .card-warn { color:#ff9d3c; }
+  .sel-pixel .stats i { background:#3a3358; }
+  .sel-pixel .stats i.on { background:#6cbf4a; }
+  .sel-pixel .sel-btn { background:#ffe14d; color:#1d1b33; font-weight:400; box-shadow: inset -6px -6px 0 #d9a300, 0 0 0 4px #0b0a14; }
+
+  /* ===== VECTOR ===== */
+  .v-zzz, .v-tag { font-family:'Fredoka', sans-serif; font-weight:700; }
+  .v-zzz { fill:#7a5cc4; }
+  .v-tag { font-size:13px; fill:#3b2a20; }
+  .hud-vector, .sel-vector { font-family:'Fredoka', sans-serif; color:#3b2a20; }
+  .hud-vector .mission { background:#fff; border:4px solid #3b2a20; border-radius:20px; box-shadow:0 5px 0 #3b2a20; }
+  .hud-vector .m-kicker { font-weight:600; color:#e8603c; }
+  .hud-vector .m-title { font-weight:700; font-size:24px; }
+  .hud-vector .m-obj { font-weight:500; }
+  .hud-vector .portrait { background:#ffd9a8; border:4px solid #3b2a20; border-radius:50%; box-shadow:0 4px 0 #3b2a20; }
+  .hud-vector .meter { background:#fff; border:3px solid #3b2a20; border-radius:999px; padding:3px 10px; font-weight:600; }
+  .hud-vector .m-icons i { width:18px; height:18px; border-radius:50%; border:3px solid #3b2a20; background:#fff; }
+  .hud-vector .m-icons i.on { background:#ff8a5c; }
+  .hud-vector .m-note { color:#e8603c; font-weight:700; }
+  .hud-vector .joy { border-radius:50%; background:#ffffff99; border:4px solid #3b2a20; }
+  .hud-vector .knob { border-radius:50%; background:#ffc24b; border:4px solid #3b2a20; box-shadow: inset 0 -6px 0 #f0a020; }
+  .hud-vector .act { border-radius:50%; background:#ff8a5c; border:4px solid #3b2a20; box-shadow: 0 6px 0 #3b2a20, inset 0 -8px 0 #e8603c; color:#fff; font-weight:700; font-size:17px; text-shadow: 0 2px 0 #3b2a20; }
+  .hud-vector .act2 { border-radius:50%; background:#8ed1b6; border:4px solid #3b2a20; box-shadow: 0 4px 0 #3b2a20; font-weight:700; font-size:12px; }
+  .sel-vector { background: linear-gradient(170deg,#ffe8c8 0%,#ffd1c2 55%,#cbe9dc 100%); }
+  .sel-vector .sel-logo { font-weight:700; color:#ff8a5c; -webkit-text-stroke: 2px #3b2a20; paint-order: stroke fill; text-shadow:0 4px 0 #3b2a20; font-size:40px; }
+  .sel-vector .sel-title { font-weight:600; }
+  .sel-vector .card { background:#fff; border:4px solid #3b2a20; border-radius:22px; box-shadow:0 5px 0 #3b2a2033; }
+  .sel-vector .card.on { background:#fff5e0; box-shadow:0 5px 0 #3b2a20; transform: rotate(-1deg) scale(1.02); }
+  .sel-vector .card.on::after { content:'Valittu!'; position:absolute; right:-6px; top:-12px; background:#ff8a5c; color:#fff; border:3px solid #3b2a20; border-radius:999px; padding:0 10px; font-size:12px; font-weight:700; transform:rotate(6deg); }
+  .sel-vector .card-name { font-weight:700; }
+  .sel-vector .card-tag { color:#e8603c; font-weight:600; }
+  .sel-vector .card-ab b { background:#8ed1b6; border-radius:6px; padding:0 4px; }
+  .sel-vector .stats i { border-radius:4px; background:#f1e2cc; }
+  .sel-vector .stats i.on { background:#ff8a5c; }
+  .sel-vector .sel-btn { background:#ff8a5c; color:#fff; border:4px solid #3b2a20; border-radius:999px; box-shadow:0 6px 0 #3b2a20; font-weight:700; text-shadow:0 2px 0 #3b2a20; }
+
+  /* ===== PAPER ===== */
+  .p-label, .p-zzz, .p-q { font-family:'Patrick Hand', cursive; }
+  .p-label { font-size:15px; fill:#3a2a22; }
+  .p-zzz { font-size:22px; fill:#fff3c9; }
+  .p-q { font-size:22px; fill:#3a2a22; }
+  .hud-paper, .sel-paper { font-family:'Patrick Hand', cursive; color:#3a2a22; }
+  .hud-paper .mission { background:#fff8e6; transform:rotate(-1.2deg); box-shadow: 2px 4px 6px rgba(40,20,0,.35); }
+  .hud-paper .mission::before { content:''; position:absolute; left:50%; top:-10px; width:70px; height:20px; margin-left:-35px; background:#f2c14ecc; transform:rotate(3deg); }
+  .hud-paper .m-title { font-size:28px; }
+  .hud-paper .m-obj { font-size:16px; }
+  .hud-paper .m-kicker { font-size:14px; letter-spacing:0; color:#b4553f; }
+  .hud-paper .portrait { background:#e6cf9f; border-radius:50%; box-shadow: 2px 3px 5px rgba(40,20,0,.4); transform:rotate(-4deg); }
+  .hud-paper .meter { background:#fff8e6; padding:1px 8px; font-size:15px; box-shadow: 1px 2px 4px rgba(40,20,0,.3); }
+  .hud-paper .meter:nth-child(2) { transform:rotate(1.5deg); }
+  .hud-paper .m-icons i { width:9px; height:6px; border-radius:50%; background:#4a2e1c; }
+  .hud-paper .m-note { font-size:15px; }
+  .hud-paper .joy { border-radius:50%; background:#d6bf98; box-shadow: 2px 4px 8px rgba(0,0,0,.45); }
+  .hud-paper .joy::before { content:''; position:absolute; inset:14px; border-radius:50%; border:2px dashed #a8875a; }
+  .hud-paper .knob { border-radius:50%; background:#fff8e6; box-shadow: 2px 3px 5px rgba(0,0,0,.4); }
+  .hud-paper .act { border-radius:50%; background:#c94f3d; color:#fff8e6; font-size:19px; box-shadow: 3px 5px 8px rgba(0,0,0,.5); transform:rotate(-6deg); }
+  .hud-paper .act2 { border-radius:50%; background:#5f8f86; color:#fff8e6; font-size:15px; box-shadow: 2px 3px 6px rgba(0,0,0,.45); transform:rotate(5deg); }
+  .sel-paper { background:#d6bf98; }
+  .sel-paper .sel-logo { font-size:38px; color:#c94f3d; text-shadow: 2px 3px 0 #fff8e6; transform: rotate(-2deg); }
+  .sel-paper .sel-title { font-size:19px; margin:4px 0 8px; }
+  .sel-paper .card { background:#fff8e6; box-shadow: 2px 4px 7px rgba(40,20,0,.35); }
+  .sel-paper .card:nth-child(1) { transform:rotate(-1deg); }
+  .sel-paper .card:nth-child(2) { transform:rotate(.8deg); }
+  .sel-paper .card:nth-child(3) { transform:rotate(-.5deg); }
+  .sel-paper .card.on { outline: 3px dashed #c94f3d; outline-offset:-8px; }
+  .sel-paper .card.on::after { content:''; position:absolute; right:22px; top:-10px; width:56px; height:18px; background:#f2c14ecc; transform:rotate(-8deg); }
+  .sel-paper .card-name { font-size:21px; }
+  .sel-paper .card-tag { font-size:15px; color:#b4553f; margin-bottom:1px; }
+  .sel-paper .card-ab, .sel-paper .card-warn { font-size:13px; line-height:1.15; }
+  .sel-paper .stats { margin-top:3px; gap:0; }
+  .sel-paper .stats div { font-size:12px; line-height:1.25; }
+  .sel-paper .stats i { background:#e6d6b5; border-radius:2px; }
+  .sel-paper .stats i.on { background:#5f8f86; }
+  .sel-paper .sel-btn { background:#c94f3d; color:#fff8e6; font-size:22px; padding:10px; box-shadow: 3px 5px 8px rgba(40,20,0,.45); transform:rotate(-1deg); }
+
+  /* ===== LOW-POLY ===== */
+  .lp-tag { font-family:'Chakra Petch', sans-serif; font-size:12px; font-weight:600; fill:#e8f3ff; }
+  .hud-lowpoly, .sel-lowpoly { font-family:'Chakra Petch', sans-serif; color:#e8f3ff; }
+  .hud-lowpoly .mission { background:linear-gradient(120deg, #101a33ee, #1c1638ee); clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 18px 100%, 0 calc(100% - 18px)); border-left:4px solid #5ef2c0; }
+  .hud-lowpoly .m-kicker { color:#5ef2c0; font-weight:600; }
+  .hud-lowpoly .m-title { font-weight:700; text-transform:uppercase; letter-spacing:1px; }
+  .hud-lowpoly .portrait { background:linear-gradient(160deg,#2d3e66,#1b2440); clip-path: polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%); }
+  .hud-lowpoly .meter { font-weight:600; }
+  .hud-lowpoly .m-bar { background:#ffffff1f; transform:skewX(-20deg); }
+  .hud-lowpoly .m-note { color:#5ef2c0; }
+  .hud-lowpoly .joy { clip-path: polygon(25% 3%,75% 3%,100% 50%,75% 97%,25% 97%,0 50%); background:#ffffff1c; }
+  .hud-lowpoly .knob { clip-path: polygon(25% 3%,75% 3%,100% 50%,75% 97%,25% 97%,0 50%); background:linear-gradient(160deg,#5ef2c0,#2fc79a); }
+  .hud-lowpoly .act { clip-path: polygon(25% 3%,75% 3%,100% 50%,75% 97%,25% 97%,0 50%); background:linear-gradient(160deg,#ffb44d,#e8603c); font-weight:700; font-size:15px; color:#1b1630; }
+  .hud-lowpoly .act2 { clip-path: polygon(25% 3%,75% 3%,100% 50%,75% 97%,25% 97%,0 50%); background:linear-gradient(160deg,#7c8cff,#4f5bd6); font-weight:700; font-size:12px; }
+  .sel-lowpoly { background: linear-gradient(165deg,#1b2440,#2c2148 60%,#3a1f4a); }
+  .sel-lowpoly::before { content:''; position:absolute; inset:0; background:
+    linear-gradient(115deg, transparent 40%, #ffffff08 40% 60%, transparent 60%),
+    linear-gradient(35deg, transparent 55%, #ffffff06 55% 75%, transparent 75%); }
+  .sel-lowpoly > * { position:relative; }
+  .sel-lowpoly .sel-logo { font-weight:700; letter-spacing:4px; background:linear-gradient(90deg,#5ef2c0,#7c8cff); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .sel-lowpoly .sel-title { text-transform:uppercase; letter-spacing:3px; font-size:13px; color:#a9b6d6; }
+  .sel-lowpoly .card { background:#ffffff0d; clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 16px 100%, 0 calc(100% - 16px)); }
+  .sel-lowpoly .card.on { background:linear-gradient(100deg,#5ef2c033,#ffffff10); box-shadow: inset 4px 0 0 #5ef2c0; }
+  .sel-lowpoly .card-name { font-weight:700; text-transform:uppercase; letter-spacing:1px; font-size:19px; }
+  .sel-lowpoly .card-tag { color:#5ef2c0; }
+  .sel-lowpoly .card-ab b { color:#ffb44d; }
+  .sel-lowpoly .card-warn { color:#ff9a8a; }
+  .sel-lowpoly .stats i { background:#ffffff22; transform:skewX(-20deg); }
+  .sel-lowpoly .stats i.on { background:#5ef2c0; }
+  .sel-lowpoly .sel-btn { background:linear-gradient(90deg,#5ef2c0,#7c8cff); color:#101a33; font-weight:700; text-transform:uppercase; letter-spacing:2px; font-size:16px; clip-path: polygon(14px 0,100% 0,calc(100% - 14px) 100%,0 100%); }
+
+
+  .lede { max-width: 760px; margin: -6px 0 22px; color: var(--muted); }
+  .screen > img.pix { position:absolute; inset:0; width:360px; height:740px; image-rendering:pixelated; display:block; }
+  .row3, .notes3 { display:grid; grid-template-columns: repeat(3, 384px); gap:24px; justify-content:space-between; }
+  .notes3 { margin-top:18px; }
+  .row3 .cap { font-size:13px; text-align:center; margin-top:12px; color:var(--muted); }
+  .row3 .cap b { display:block; font-size:16px; color:var(--ink); margin-bottom:2px; }
+  .controls { display:grid; grid-template-columns: 384px 1fr; gap:36px; align-items:start; }
+  .controls .cap { font-size:12px; color:var(--muted); text-align:center; margin-top:10px; }
+  .legend { font-size:14px; }
+  .legend h4 { margin:22px 0 6px; font-size:12px; text-transform:uppercase; letter-spacing:1px; color:var(--muted); }
+  .legend ul { margin:0; padding-left:18px; } .legend li { margin-bottom:5px; }
+  .btnrow { display:grid; grid-template-columns: 76px 1fr; gap:16px; align-items:center; padding:12px 0; border-bottom:1px solid var(--line); }
+  .btnrow b { margin-right:4px; }
+  .sw { width:66px; height:66px; display:grid; place-items:center; align-content:center; text-align:center; font:400 11px/1.1 'Pixelify Sans', monospace; clip-path: polygon(30% 0,70% 0,100% 30%,100% 70%,70% 100%,30% 100%,0 70%,0 30%); }
+  .sw-joy { background:#1d1b33; } .sw-joy::after { content:''; width:28px; height:28px; background:#c9bfff; clip-path: inherit; box-shadow: inset -4px -4px 0 #8a74b3; }
+  .sw-act { background:#ffe14d; color:#1d1b33; font-size:13px; box-shadow: inset -5px -5px 0 #d9a300; }
+  .sw-pap { background:#8a5a34; color:#fff; box-shadow: inset -4px -4px 0 #5b3519; }
+  .sw-pap i, .act3 .pel { display:block; width:14px; height:8px; margin:0 auto 3px; border-radius:4px; background:#4a2e1c; box-shadow: inset 3px 2px 0 #7a5236, 0 0 0 2px #2a180c; }
+  .act3 { position:absolute; right:122px; bottom:62px; width:64px; height:64px; display:grid; place-items:center; align-content:center; text-align:center; line-height:1.05; }
+  .hud-pixel .act3 { clip-path: polygon(30% 0,70% 0,100% 30%,100% 70%,70% 100%,30% 100%,0 70%,0 30%); background:#8a5a34; color:#fff; font-weight:400; font-size:10px; box-shadow: inset -4px -4px 0 #5b3519; }
+  .act3 b, .act3 em { display:block; font-style:normal; }
+  .act3 em { color:#ffe14d; font-size:12px; }
+  .hud-pixel b, .sel-pixel b { font-weight:400; }
+  .hud-pixel .m-text { color:#ffe14d; }
+  .pet svg { image-rendering: pixelated; }
+  details { margin-top:56px; border-top:1px solid var(--line); padding-top:18px; }
+  details summary { cursor:pointer; font-weight:600; color:var(--muted); }
+  details h3 { margin:28px 0 12px; }
+  .v1row { display:flex; gap:24px; }
+
+  /* ===== v3 ===== */
+  .flow { display:grid; grid-template-columns: repeat(4, auto); justify-content:space-between; gap:12px; }
+  .flow .phone { zoom:.76; }
+  .flow .cap, .row3 .cap { font-size:13px; text-align:center; margin-top:10px; color:var(--muted); max-width:292px; }
+  .flow .cap b { display:block; font-size:15px; color:var(--ink); }
+  .flow .step { display:inline-grid; place-items:center; width:20px; height:20px; border-radius:50%; background:var(--ink); color:#fff; font-size:11px; font-weight:700; margin-right:6px; vertical-align:2px; }
+  .mlist .mrows { flex:1; display:flex; flex-direction:column; gap:6px; }
+  .mrow { display:grid; grid-template-columns: 18px 44px 1fr auto; gap:8px; align-items:center; padding:4px 10px 4px 6px; background:#1d1b33; border:3px solid #3e3158; }
+  .mrow .mn { color:#8a74b3; font-size:14px; text-align:center; }
+  .mrow .mi { width:44px; height:40px; display:grid; place-items:center; background:#0b0a14; overflow:hidden; }
+  .mrow .mi svg { width:40px; height:40px; image-rendering:pixelated; }
+  .mrow .mt b { display:block; color:#ffe14d; font-size:16px; line-height:1.1; }
+  .mrow .mt small { color:#c9bfff; font-size:11px; }
+  .mrow .mh { display:flex; gap:2px; }
+  .mrow .mh em { font-style:normal; color:#1d1b33; background:#7fe0ff; padding:1px 6px; font-size:12px; }
+  .mrow.now { border-color:#ffe14d; box-shadow: 0 0 0 3px #0b0a14, 0 0 0 6px #ffe14d44; }
+  .mrow.locked { opacity:.55; } .mrow.locked .mt b { color:#c9bfff; }
+  .all3 { color:#ffe14d; font-size:16px; }
+  .heart { display:block; }
+  .reward-box { position:absolute; left:16px; right:16px; bottom:22px; padding:14px 14px 14px; text-align:center; background:#1d1b33; border:4px solid #8a74b3; box-shadow: 0 0 0 4px #0b0a14; }
+  .rw-hearts { display:flex; justify-content:center; gap:8px; }
+  .rw-title { color:#ffe14d; font-size:28px; margin:6px 0 4px; }
+  .rw-list { display:flex; justify-content:center; gap:10px; color:#ff8fb1; font-size:13px; }
+  .reward-box .sel-btn { margin-top:12px; padding:10px; font-size:17px; }
+  .chosen { display:inline-block; background:#2f8a4f; color:#fff; border-radius:999px; padding:2px 10px; font-size:12px; font-weight:700; margin-left:8px; vertical-align:3px; }
+  .missions { display:grid; grid-template-columns: repeat(4, 1fr); gap:14px; }
+  .mc { background:#fff; border:1px solid var(--line); border-radius:12px; padding:12px 14px; font-size:13px; position:relative; }
+  .mc .num { position:absolute; right:12px; top:10px; font-size:28px; font-weight:800; color:var(--line); line-height:1; }
+  .mc h3 { margin:0; font-size:17px; padding-right:28px; }
+  .mc .en { color:var(--muted); font-size:12px; }
+  .mc .who { display:flex; gap:6px; align-items:center; margin:8px 0 6px; font-size:12px; font-weight:600; }
+  .mc .who .pp { width:30px; height:30px; flex:none; overflow:hidden; background:#1d1b33; border-radius:6px; }
+  .mc .who svg { width:30px; height:30px; image-rendering:pixelated; display:block; }
+  .mc .who .tag { color:var(--muted); font-weight:500; }
+  .mc .fi { font-style:italic; color:var(--accent); margin-bottom:4px; }
+  .mc p { margin:0; }
+  .legend2 { display:grid; grid-template-columns: 1fr 1fr; gap:36px; }
+
+  /* ===== v3.1: rewards, sounds, saving ===== */
+  .hat-ic { image-rendering:pixelated; display:block; }
+  .wardrobe { padding-top:48px; }
+  .wardrobe .sel-logo { font-size:30px; }
+  .tabs { display:flex; gap:6px; justify-content:center; }
+  .tab { padding:4px 12px; background:#1d1b33; border:3px solid #3e3158; color:#c9bfff; font-size:15px; }
+  .tab.on { border-color:#ffe14d; color:#ffe14d; }
+  .preview { position:relative; height:190px; display:grid; place-items:center; margin:8px 0 2px; background: radial-gradient(ellipse at 50% 85%, #3e3158 0 40%, transparent 41%); }
+  .preview svg { width:230px; height:auto; image-rendering:pixelated; }
+  .spk { position:absolute; color:#ffe14d; font-size:22px; } .spk.s1 { left:62px; top:22px; } .spk.s2 { right:58px; top:52px; }
+  .hatname { text-align:center; } .hatname b { display:block; color:#ffe14d; font-size:20px; } .hatname small { color:#c9bfff; font-size:12px; }
+  .hatgrid { display:grid; grid-template-columns: repeat(5, 1fr); gap:6px; margin-top:10px; }
+  .hs { height:56px; display:grid; place-items:center; align-content:center; background:#1d1b33; border:3px solid #3e3158; }
+  .hs svg { width:52px; height:29px; }
+  .hs.on { border-color:#ffe14d; box-shadow: 0 0 0 3px #0b0a14, 0 0 0 6px #ffe14d44; }
+  .hs.locked b { color:#5c4a7d; font-size:20px; line-height:1; } .hs.locked small { color:#5c4a7d; font-size:10px; }
+  .hatnote { margin-top:10px; text-align:center; color:#ff8fb1; font-size:13px; display:flex; gap:6px; justify-content:center; align-items:center; }
+  .wardrobe .sel-btn { margin-top:auto; }
+  .hud-pixel .sel-btn { text-align:center; background:#ffe14d; color:#1d1b33; font-weight:400; box-shadow: inset -6px -6px 0 #d9a300, 0 0 0 4px #0b0a14; }
+  .map-btn { position:absolute; left:16px; right:16px; bottom:22px; pointer-events:auto; }
+  .rw-unlocks { display:flex; gap:8px; margin-top:10px; }
+  .rw-unlocks .ul { flex:1; display:flex; gap:6px; align-items:center; background:#0b0a14; border:2px solid #3e3158; padding:4px 6px; text-align:left; font-size:13px; color:#fff; }
+  .rw-unlocks small { display:block; color:#7fe0ff; font-size:10px; }
+  .mc .rw { display:flex; align-items:center; gap:6px; margin-top:8px; padding-top:8px; border-top:1px dashed var(--line); font-size:12px; color:var(--muted); }
+  .mc .rw .hb { background:#1d1b33; border-radius:6px; padding:3px 4px; }
+  .mc .rw .hat-ic { width:36px; height:20px; }
+  .mc .rw b { color:var(--ink); font-weight:600; }
+  .sounds { display:grid; grid-template-columns: repeat(4, 1fr); gap:12px; }
+  .snd { display:flex; gap:12px; align-items:flex-start; background:#fff; border:1px solid var(--line); border-radius:12px; padding:10px 12px; font-size:12px; color:var(--muted); cursor:pointer; text-align:left; font-family:inherit; }
+  .snd:hover { border-color:var(--ink); }
+  .snd .pl { flex:none; width:34px; height:34px; display:grid; place-items:center; background:#ffe14d; color:#1d1b33; clip-path: polygon(30% 0,70% 0,100% 30%,100% 70%,70% 100%,30% 100%,0 70%,0 30%); font-size:14px; }
+  .snd.playing .pl { background:#ff8fb1; }
+  .snd b { display:block; color:var(--ink); font-size:14px; }
+  .snd i { display:block; font-style:normal; color:var(--ink); }
+  .save { display:grid; grid-template-columns: 1fr 1fr; gap:28px; align-items:start; }
+  .save pre { margin:0; background:#1d1b33; color:#e9e1f7; border-radius:12px; padding:16px 18px; font:12.5px/1.5 ui-monospace, Menlo, monospace; overflow:auto; }
+  .save pre .k { color:#7fe0ff; } .save pre .c { color:#8a74b3; }
+  footer .done li::marker { content:'✓  '; color:#2f8a4f; font-weight:800; }
+  .rtab { width:100%; border-collapse:collapse; font-size:13px; }
+  .rtab td { padding:3px 4px; border-bottom:1px solid var(--line); vertical-align:middle; }
+  .rtab td:first-child { color:var(--muted); width:16px; }
+  .rtab small { display:block; color:var(--muted); font-size:11.5px; }
+  .rtab .hc { width:40px; } .rtab .hc .hat-ic { width:36px; height:20px; background:#1d1b33; border-radius:4px; padding:1px 2px; }
+  .ptab td { padding:6px 4px; vertical-align:top; font-size:12.5px; } .ptab td:first-child { width:96px; color:var(--ink); } .ptab i { font-style:normal; font-weight:600; color:#2f8a4f; }
+  footer { margin-top:64px; padding-top:24px; border-top:2px solid var(--ink); display:grid; grid-template-columns: 1fr 1fr; gap:28px; font-size:14px; }
+  footer h4 { margin:0 0 8px; }
+  footer ul { margin:0; padding-left:18px; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <filter id="paper-lift" x="-20%" y="-20%" width="150%" height="160%"><feDropShadow dx="1.5" dy="3" stdDeviation="1.6" flood-color="#2a1808" flood-opacity=".38"/></filter>
+  <filter id="paper-lift-s" x="-20%" y="-20%" width="150%" height="160%"><feDropShadow dx=".8" dy="1.5" stdDeviation=".8" flood-color="#2a1808" flood-opacity=".32"/></filter>
+  <filter id="paper-tex" x="-10%" y="-10%" width="125%" height="130%">
+    <feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="3" seed="4"/>
+    <feColorMatrix type="saturate" values="0"/>
+    <feComponentTransfer><feFuncR type="linear" slope=".35" intercept=".76"/><feFuncG type="linear" slope=".35" intercept=".76"/><feFuncB type="linear" slope=".35" intercept=".76"/><feFuncA type="linear" slope="0" intercept="1"/></feComponentTransfer>
+    <feComposite operator="in" in2="SourceGraphic" result="tex"/>
+    <feBlend in="SourceGraphic" in2="tex" mode="multiply"/>
+  </filter>
+  <filter id="paper-tex-big" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="3" seed="9"/>
+    <feColorMatrix type="saturate" values="0"/>
+    <feComponentTransfer><feFuncR type="linear" slope=".3" intercept=".8"/><feFuncG type="linear" slope=".3" intercept=".8"/><feFuncB type="linear" slope=".3" intercept=".8"/><feFuncA type="linear" slope="0" intercept="1"/></feComponentTransfer>
+    <feComposite operator="in" in2="SourceGraphic" result="tex"/>
+    <feBlend in="SourceGraphic" in2="tex" mode="multiply"/>
+  </filter>
+</defs></svg>
+
+<div class="wrap">
+  <header class="top">
+    <h1>Marsupeli<small>Storyboard v3.2 · a Christmas present for the kids · angled top-down pixel art</small></h1>
+    <nav><a href="#flow">Flow</a><a href="#play">Gameplay</a><a href="#missions">Missions</a><a href="#pets-sec">Pets</a><a href="#rewards">Rewards</a><a href="#sounds">Sounds</a><a href="#save">Saving</a><a href="#controls">Buttons</a><a href="#cast">Cast</a></nav>
+  </header>
+
+  <h2 id="flow">The game in four screens</h2>
+  <p class="lede">Pick a guinea pig, pick a mission, sneak through the house, and end up in a kid’s lap for some petting. The more smoothly the mission went, the more hearts you get.</p>
+  <div class="flow">
+    <div><div class="phone"><div class="screen s-pixel" id="F1"></div></div><div class="cap"><b><span class="step">1</span>Pick a guinea pig</b>Toto now wears his adventurer’s hat.</div></div>
+    <div><div class="phone"><div class="screen s-pixel" id="F2"></div></div><div class="cap"><b><span class="step">2</span>Pick a mission</b>Hearts from finished missions. Later missions stay hidden.</div></div>
+    <div><div class="phone"><div class="screen s-pixel" id="F3"></div></div><div class="cap"><b><span class="step">3</span>Play</b>Toto goes for the golden carrot. Playful Pilli rolls a yarn ball after him.</div></div>
+    <div><div class="phone"><div class="screen s-pixel" id="F4"></div></div><div class="cap"><b><span class="step">4</span>Reward</b>Lap time and 1–3 hearts, plus a new hat and a new room.</div></div>
+  </div>
+
+  <h2 id="play">Gameplay: angled top-down view <span class="chosen">Chosen</span></h2>
+  <div class="row3">
+    <div><div class="phone"><div class="screen s-pixel" id="G1"></div></div><div class="cap"><b>Mission 1 · Heinävarkaus</b>Taco hides in the box. Tikva stops to sniff a papana.</div></div>
+    <div><div class="phone"><div class="screen s-pixel" id="G2"></div></div><div class="cap"><b>Mission 2 · Kurkkuryöstö</b>Pulla naps in front of the crate and won’t move. Chico uses POMOTA on her.</div></div>
+    <div class="notes">
+      <h4>Why this view</h4><ul class="pro"><li>Rooms look like rooms: you see walls, windows and fronts of furniture.</li><li>Characters are drawn from the side, so markings, faces and Toto’s hat read well.</li><li>The joystick maps directly: up is up.</li><li>The least art per room, so we can make more rooms.</li></ul>
+      <h4>Watch out</h4><ul class="con"><li>Tall furniture can hide things behind it, so it should turn see-through when a guinea pig walks behind it.</li></ul>
+      <h4>The cats</h4><ul><li><b>Pulla</b> is passive. She naps in doorways and in front of things and won’t move. Go around her or POMOTA her.</li><li><b>Pilli</b> is active and playful. She chases anything that moves and sends toys rolling. Keep her busy with a yarn ball.</li></ul>
+      <h4>Build effort</h4><div class="effort"><i class="on"></i><i class="on"></i><i></i><i></i><i></i>&nbsp; Low</div>
+    </div>
+  </div>
+
+  <h2 id="missions">The eight missions</h2>
+  <p class="lede">All eight go into the game. Each takes 2–4 minutes in one room and teaches one new thing. They start easy, and the last one uses everything. Each finished mission gives a hat and opens the room for the next one.</p>
+  <div class="missions" id="mcards"></div>
+
+  <h2 id="pets-sec">The other pets: how they get in the way</h2>
+  <p class="lede">None of the pets are dangerous. They cost time and make missions funnier, and each one has a trick that beats it.</p>
+  <div class="row3">
+    <div><div class="phone"><div class="screen s-pixel" id="B1"></div></div><div class="cap"><b>Mission 7 · Voikukkajahti</b>Taika licks Chico, who already ate too much. Wet and with a stomach ache, he’s slow, and papanat pop out by themselves.</div></div>
+    <div><div class="phone"><div class="screen s-pixel" id="B2"></div></div><div class="cap"><b>Mission 8 · Kotiin ennen lapsia</b>Toto is already in the cage. Tikva herds Taco along a curved path. Switch guinea pigs with the VAIHDA button.</div></div>
+    <div class="notes">
+      <h4>Pet behaviours (all in the game)</h4>
+      <table class="rtab ptab">
+        <tr><td><b>Tikva herds</b></td><td>When she sees a guinea pig, she circles it and pushes it back toward the cage, so you lose time. <i>Beat it:</i> drop a PAPANA and she stops to sniff. In the finale she helps instead.</td></tr>
+        <tr><td><b>Taika licks</b></td><td>If she catches you, you get a slobbery lick: MÄRKÄ, slow for 3 seconds. <i>Beat it:</i> one VINGU! makes her back off.</td></tr>
+        <tr><td><b>Chico’s stomach ache</b></td><td>Each snack fills the MAHA meter. When it’s full, Chico slows down, his stomach rumbles, and papanat pop out by themselves, which the dogs then follow. It calms down after a short rest. <i>Beat it:</i> carry food home instead of eating it.</td></tr>
+        <tr><td><b>Pulla blocks</b></td><td>Naps in doorways and won’t move. <i>Beat it:</i> go around her, or POMOTA.</td></tr>
+        <tr><td><b>Pilli plays</b></td><td>Chases anything that moves and sends toys rolling. <i>Beat it:</i> keep her busy with a yarn ball.</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <h2 id="rewards">Rewards: hearts, lap time, hats and rooms</h2>
+  <p class="lede">Every finished mission ends in a kid’s lap and gives 1–3 hearts (♥ lap, ♥♥ petting, ♥♥♥ a treat too). It also unlocks a hat and a new part of the house. Collecting all 24 hearts unlocks the golden hat.</p>
+  <div class="row3">
+    <div><div class="phone"><div class="screen s-pixel" id="R1"></div></div><div class="cap"><b>Hat wardrobe</b>Any guinea pig can wear any unlocked hat. Chico in Herkkukokin myssy, because of course.</div></div>
+    <div><div class="phone"><div class="screen s-pixel" id="R2"></div></div><div class="cap"><b>House map</b>Locked rooms stay dark. The secret spot under the sofa is marked with a dotted line.</div></div>
+    <div class="notes">
+      <h4>What each mission unlocks</h4>
+      <table class="rtab" id="rtab"></table>
+      <h4 style="margin-top:16px">Rules</h4>
+      <ul><li>Hearts count your best try, so replaying a mission can raise them.</li><li>Unlocked rooms stay open for free roaming. Toto’s adventurer’s hat is there from the start.</li><li>Hats are just for fun. They never change how the game plays.</li></ul>
+    </div>
+  </div>
+
+  <h2 id="sounds">Sounds <span class="chosen">Retro synth</span></h2>
+  <p class="lede">Every sound is made in code with the browser’s Web Audio, like an old game console. That means no audio files, a tiny download, and sounds that fit the pixel art. Click to listen.</p>
+  <div class="sounds" id="sounds-grid"></div>
+
+  <h2 id="save">Saving progress</h2>
+  <div class="save">
+    <div class="legend">
+      <ul>
+        <li>Progress is saved in the browser on the phone (<code>localStorage</code>). No accounts, logins or servers.</li>
+        <li>It saves automatically after every mission and every hat change, so you can close the game at any time.</li>
+        <li>Each phone has its own save, so each kid has their own progress.</li>
+        <li>The settings menu has <b>Äänet päälle/pois</b> (sound on/off) and <b>Aloita alusta</b> (start over, asks twice).</li>
+        <li>Clearing the browser’s data also deletes the save. That’s fine for a family game, but worth knowing.</li>
+      </ul>
+    </div>
+<pre><span class="c">// localStorage["marsupeli-save"]</span>
+{
+  <span class="k">"version"</span>: 1,
+  <span class="k">"hearts"</span>: { <span class="k">"heinavarkaus"</span>: 3, <span class="k">"kurkkuryosto"</span>: 2 },
+  <span class="k">"hats"</span>: [<span class="k">"fedora"</span>, <span class="k">"pipo"</span>, <span class="k">"kokki"</span>],
+  <span class="k">"wearing"</span>: { <span class="k">"toto"</span>: <span class="k">"fedora"</span>, <span class="k">"chico"</span>: <span class="k">"kokki"</span>, <span class="k">"taco"</span>: null },
+  <span class="k">"rooms"</span>: [<span class="k">"olohuone"</span>, <span class="k">"keittio"</span>, <span class="k">"lastenhuone"</span>],
+  <span class="k">"lastPig"</span>: <span class="k">"toto"</span>,
+  <span class="k">"sound"</span>: true
+}</pre>
+  </div>
+
+  <h2 id="controls">Buttons and fun</h2>
+  <div class="legend legend2">
+    <div>
+      <div class="btnrow"><span class="sw sw-joy"></span><div><b>Joystick</b>Move around. Bottom left, in reach of your thumb.</div></div>
+      <div class="btnrow"><span class="sw sw-act">VINGU!</span><div><b>Special power</b> (big button)<br><b>VINGU!</b> Toto squeaks so loudly the dogs get distracted, but Pilli gets excited.<br><b>POMOTA</b> Chico stares in silence until the others move out of the way. Even Pulla.<br><b>PIILOUDU</b> Taco disappears into a shadow, a box or under the sofa.</div></div>
+      <div class="btnrow"><span class="sw sw-pap"><i></i>PAPANA</span><div><b>PAPANA</b> Drop a papana. The dogs stop to sniff it (<i>nuuh nuuh</i>), and the cats step carefully around it. It also marks the way back. Taco never runs out. Chico drops them automatically when his stomach hurts.</div></div>
+    </div>
+    <div>
+      <h4 style="margin-top:0">More fun ideas (maybe later)</h4>
+      <ul>
+        <li><b>Hat falls off:</b> when a guinea pig gets startled, its hat flies off and it has to go back for it.</li>
+        <li><b>Christmas morning:</b> after the finale, the whole house is decorated, and every guinea pig wears Joulumarsun lakki.</li>
+        <li><b>Photo mode:</b> pose all three guinea pigs in their hats and save a picture.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2 id="cast">The cast</h2>
+  <div class="cast">
+    <figure>
+      <img src="../photos/tortilla-taco-chico.jpg" alt="Tortilla, Taco and Chico on a wooden floor">
+      <figcaption>Reference: Tortilla, Taco, Chico (left to right)</figcaption>
+    </figure>
+    <div class="cast-cards">
+      <div class="cc"><h3>Tortilla “Toto”</h3><div class="role">Loud, brave explorer</div><dl>
+        <dt>Markings</dt><dd>Ginger head and rump, white saddle in the middle, ginger ears. Brown adventurer’s hat.</dd>
+        <dt>Power: VINGU!</dt><dd>A loud squeak that distracts the dogs. Fastest and bravest.</dd>
+        <dt>Weakness</dt><dd>Noisy. The noise meter fills and wakes animals up.</dd></dl></div>
+      <div class="cc"><h3>Chico</h3><div class="role">Silent boss</div><dl>
+        <dt>Markings</dt><dd>Rough rosette coat. Black, with a white blaze and collar, one ginger cheek and a ginger patch on the back. One pinkish ear.</dd>
+        <dt>Power: POMOTA</dt><dd>A silent, bossy stare that moves others out of the way. The quietest walker.</dd>
+        <dt>Weakness</dt><dd>Snacks fill his stomach meter. When it’s full, his stomach hurts and papanat start popping out.</dd></dl></div>
+      <div class="cc"><h3>Taco</h3><div class="role">Shy hider</div><dl>
+        <dt>Markings</dt><dd>Black head and front half with a white blaze down the nose. White back half. Black ears.</dd>
+        <dt>Power: PIILOUDU</dt><dd>Hides in shadows, under furniture and in boxes.</dd>
+        <dt>Bonus and weakness</dt><dd>Endless papanat to distract the dogs with, but the trail they leave is easy to follow.</dd></dl></div>
+    </div>
+    <div class="pets" id="pets"></div>
+  </div>
+
+  <footer>
+    <div><h4>Decided</h4><ul class="done"><li>Pixel art with the angled top-down camera.</li><li>All eight missions.</li><li>Rewards: hearts, lap time, hats and new rooms. The hat names are set.</li><li>Pet behaviours: Tikva herds, Taika licks, Chico’s stomach ache, Pulla blocks, Pilli plays.</li><li>Retro synth sounds made in code.</li><li>Progress saved in the browser.</li></ul></div>
+    <div><h4>Next</h4><ul><li>Build the game: first the movement, HUD and mission 1, then the other rooms one at a time.</li><li>It’s a Christmas present, so the kids shouldn’t see anything before then.</li></ul></div>
+  </footer>
+
+  <details id="earlier"><summary>Earlier explorations: v2 camera options and v1 art styles</summary>
+    <h3>v2 · Other pixel art cameras</h3>
+    <div class="v1row">
+      <div><div class="phone"><div class="screen s-pixel" id="P2"></div></div><div class="cap">Isometric pixel art</div></div>
+      <div><div class="phone"><div class="screen s-pixel" id="P3"></div></div><div class="cap">Guinea pig’s-eye view</div></div>
+    </div>
+    <div id="v1grid"></div>
+  </details>
+</div>
+
+<script src="art.js"></script>
+<script src="scenes.js"></script>
+<script src="pixel.js"></script>
+<script src="angled.js"></script>
+<script src="sounds.js"></script>
+<script>
+  const $ = (id) => document.getElementById(id);
+  $('F1').innerHTML = selectScreen('pixel');
+  $('F2').innerHTML = missionListScreen();
+  $('F3').innerHTML = sceneTotoCarrot();
+  $('F4').innerHTML = rewardScreen();
+  $('G1').innerHTML = scenePixOblique();
+  $('B1').innerHTML = sceneGardenLick();
+  $('B2').innerHTML = sceneFinaleHerd();
+  $('R1').innerHTML = wardrobeScreen();
+  $('R2').innerHTML = houseMapScreen();
+  $('G2').innerHTML = sceneChicoKitchen();
+  $('P2').innerHTML = scenePixIso();
+  $('P3').innerHTML = scenePixFloor();
+  const PIGNAME = { toto: 'Toto', chico: 'Chico', taco: 'Taco', any: 'Any guinea pig', all: 'All three' };
+  $('mcards').innerHTML = MISSIONS.map((m, i) => `<div class="mc"><span class="num">${i + 1}</span><h3>${m.t}</h3><div class="en">${m.en}</div>
+    <div class="who">${CAST[m.pig] ? `<span class="pp">${pixPortrait(m.pig)}</span>` : ''}${PIGNAME[m.pig]}<span class="tag">· ${m.pets}</span></div>
+    <div class="fi">${m.fi}</div><p>${m.desc}</p>
+    <div class="rw"><span class="hb">${hatIcon(m.hat)}</span><span><b>${HATS[m.hat].fi}</b> · opens ${m.opens}</span></div></div>`).join('');
+  $('rtab').innerHTML = MISSIONS.map((m, i) => `<tr><td>${i + 1}</td><td>${m.t}</td><td class="hc">${hatIcon(m.hat)}</td><td>${HATS[m.hat].fi}<small>→ ${m.opens}</small></td></tr>`).join('') +
+    `<tr><td>♥</td><td>All 24 hearts</td><td class="hc">${hatIcon('kulta')}</td><td>Kultainen hattu</td></tr>`;
+  $('sounds-grid').innerHTML = SOUNDS.map((x, i) => `<button class="snd" data-i="${i}"><span class="pl">▶</span><span><b>${x.fi}</b><i>${x.en}</i>${x.note}</span></button>`).join('');
+  document.querySelectorAll('.snd').forEach((el) => el.addEventListener('click', () => { SOUNDS[+el.dataset.i].play(); el.classList.add('playing'); setTimeout(() => el.classList.remove('playing'), 600); }));
+  const pets = [
+    ['Taika', 'White golden retriever. Friendly, wants to lick you.', renderPixel(taikaSide(), PAL.pixel, 34)],
+    ['Tikva', 'Brown Finnish Lapphund. Sniffs papanat and herds.', renderPixel(tikvaSide(), PAL.pixel, 30)],
+    ['Pulla', 'Fluffy orange cat. Passive: naps in the way.', renderPixel(pullaLying({ open: true }), PAL.pixel, 28)],
+    ['Pilli', 'Calico cat. Active and playful: chases everything.', renderPixel(pilliSitting(), PAL.pixel, 18)],
+  ];
+  $('pets').innerHTML = pets.map(([n, d, r]) => `<div class="pet">${svgOf(r)}<div><b>${n}</b><span>${d}</span></div></div>`).join('');
+  const v1 = [['A', 'Pixel art · straight top-down', 'pixel', sceneA], ['B', 'Flat vector · side view', 'vector', sceneB], ['C', 'Paper cut-out · dollhouse', 'paper', sceneC], ['D', 'Low-poly · isometric', 'lowpoly', sceneD]];
+  $('v1grid').innerHTML = v1.map(([k, t, st, fn]) => `<h3>v1 ${k} · ${t}</h3><div class="v1row"><div class="phone"><div class="screen">${selectScreen(st)}</div></div><div class="phone"><div class="screen${st === 'pixel' ? ' s-pixel' : ''}">${fn()}</div></div></div>`).join('');
+</script>
+</body>
+</html>
