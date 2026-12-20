@@ -31,19 +31,10 @@ in `game/src/app.js`).
 
 1. Make the repository public: Settings → General → Danger zone → Change
    visibility. (Pages on a private repo needs a paid plan.)
-2. Copy the workflow into place. It lives in `deploy/` because the token
-   used to build the game could not push workflow files:
-
-   ```sh
-   mkdir -p .github/workflows
-   git mv deploy/pages.yml .github/workflows/pages.yml
-   git commit -m "Deploy to GitHub Pages" && git push
-   ```
-
-3. Settings → Pages → Build and deployment → Source: **GitHub Actions**.
-4. Merge the game to `main` (the workflow runs on pushes to `main`, or by
+2. Settings → Pages → Build and deployment → Source: **GitHub Actions**.
+3. Merge the game to `main` (the workflow runs on pushes to `main`, or by
    hand from the Actions tab). It runs the unit tests, builds and deploys.
-5. The game is then at `https://kpuputti.github.io/marsupeli/`.
+4. The game is then at `https://kpuputti.github.io/marsupeli/`.
 
 The build uses the base path `/marsupeli/`. For another repo name, build with
 `VITE_BASE=/other-name/ npm run build`.

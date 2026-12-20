@@ -21,8 +21,7 @@ things. See the "Bug hunt" lines in `DECISIONS.md`. A new `fuzz.test.js` keeps
 running random play in every mission and room.
 
 **To put it online:** follow "Put it online" in `README.md` (make the repo
-public, move `deploy/pages.yml` to `.github/workflows/`, set Pages to GitHub
-Actions, merge to `main`).
+public, set Pages to GitHub Actions, merge to `main`).
 
 **Cut or reduced:** per-room music became 4 loops shared between rooms. Nothing
 else from the cut list was cut.
@@ -40,7 +39,7 @@ else from the cut list was cut.
 
 | Milestone | Status | Notes |
 |---|---|---|
-| M0 Setup | done | Draft PR #2. Workflow in `deploy/` (token lacks workflow scope). |
+| M0 Setup | done | Draft PR #2. Workflow in `.github/workflows/pages.yml`. |
 | M1 Engine and movement | done | Living room, joystick + keys, y-sorted props, corner sliding, path finding for bots. |
 | M2 Game flow, saving and the reward | done | Select, mission list, intro, reward lap scene, pause, settings, save v1. Wardrobe/map stubs until M8. |
 | M3 Mission 1 Heinävarkaus | done | Tikva patrol/notice/herd/sniff, hiding, papana, tutorial hints. Bonuses: not herded, under 1:15. |
