@@ -13,7 +13,7 @@ export default {
     taco: 'Pilli ei näe sinua piilossa.',
   },
   bonuses: [
-    { id: 'fast', fi: 'Kaikki kotona alle 1:15', check: (w) => w.t < 75 },
+    { id: 'fast', fi: 'Kaikki kotona, kun kello näyttää vielä yli 0:45', check: (w) => w.t < 75 },
     { id: 'clean', fi: 'Kukaan ei kastu eikä jää kiinni', check: (w) => w.stats.licked === 0 && w.stats.caught === 0 },
   ],
 
@@ -73,8 +73,8 @@ export default {
   },
 
   hud(w) {
-    const left = Math.max(0, TIME - w.t);
-    const m = Math.floor(left / 60), s = Math.floor(left % 60);
+    const left = Math.max(0, TIME - w.t), secs = Math.ceil(left);
+    const m = Math.floor(secs / 60), s = secs % 60;
     const names = { toto: 'Toto', chico: 'Chico', taco: 'Taco' };
     return {
       obj: 'Kaikki kolme häkkiin! Vaihda marsua napista.',

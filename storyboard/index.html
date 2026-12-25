@@ -360,6 +360,66 @@
   .rtab small { display:block; color:var(--muted); font-size:11.5px; }
   .rtab .hc { width:40px; } .rtab .hc .hat-ic { width:36px; height:20px; background:#1d1b33; border-radius:4px; padding:1px 2px; }
   .ptab td { padding:6px 4px; vertical-align:top; font-size:12.5px; } .ptab td:first-child { width:96px; color:var(--ink); } .ptab i { font-style:normal; font-weight:600; color:#2f8a4f; }
+  /* ===== v4 proposal: Luku 2 ===== */
+  .v4 { margin-top:40px; padding:6px 28px 36px; background:#fff; border:2px solid var(--ink); border-radius:18px; }
+  .v4 > h2:first-child { margin-top:28px; }
+  .v4 .proposal { display:inline-block; background:var(--accent); color:#fff; border-radius:999px; padding:2px 10px; font-size:12px; font-weight:700; margin-left:8px; vertical-align:3px; letter-spacing:0; text-transform:none; }
+  .newcast { display:grid; grid-template-columns: 1fr 1fr; gap:20px; }
+  .nc { display:grid; grid-template-columns: 220px 1fr; gap:18px; background:var(--paper); border:1px solid var(--line); border-radius:14px; padding:16px; }
+  .nc .art { display:flex; flex-direction:column; gap:10px; align-items:center; justify-content:center; background:#1d1b33; border-radius:10px; padding:12px; }
+  .nc .art img { width:100%; border-radius:8px; background:#fff; }
+  .nc .art .poses { display:flex; flex-wrap:wrap; justify-content:center; gap:10px; align-items:flex-end; }
+  .nc h3 { margin:0; font-size:22px; } .nc .role { color:var(--accent); font-weight:600; font-size:13px; margin-bottom:6px; }
+  .nc dl { margin:0; font-size:13px; } .nc dt { font-weight:700; margin-top:8px; font-size:11px; text-transform:uppercase; letter-spacing:.8px; color:var(--muted); } .nc dd { margin:0; }
+  .nc dd i { font-style:normal; font-weight:600; color:#2f8a4f; }
+  .mc .diff { position:absolute; right:12px; top:40px; font-size:11px; letter-spacing:1px; color:var(--accent); }
+  .mc .teach { display:inline-block; margin-top:6px; background:#f1ece2; border-radius:6px; padding:1px 6px; font-size:11.5px; color:var(--ink); }
+  .curve { display:grid; grid-template-columns: repeat(16, 1fr); gap:4px; align-items:end; height:120px; margin:10px 0 4px; }
+  .curve div { background:#d9cfbf; border-radius:4px 4px 0 0; position:relative; }
+  .curve div.c2 { background:var(--accent); }
+  .curve div span { position:absolute; bottom:-18px; left:0; right:0; text-align:center; font-size:11px; color:var(--muted); }
+  .curve-note { font-size:12px; color:var(--muted); margin-top:24px; }
+  .row4 { display:grid; grid-template-columns: repeat(4, auto); justify-content:space-between; gap:12px; }
+  .row4 .phone, .row3s .phone { zoom:.76; }
+  .row3s { display:grid; grid-template-columns: repeat(3, auto) 1fr; gap:22px; align-items:start; }
+  .row4 .cap, .row3s .cap { font-size:13px; text-align:center; margin-top:10px; color:var(--muted); max-width:292px; }
+  .row4 .cap b, .row3s .cap b { display:block; font-size:15px; color:var(--ink); }
+  .places { width:100%; border-collapse:collapse; font-size:13px; }
+  .places td, .places th { padding:5px 6px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; }
+  .places th { font-size:11px; text-transform:uppercase; letter-spacing:.8px; color:var(--muted); }
+  .places .k { color:var(--muted); white-space:nowrap; }
+  .qs li { margin-bottom:8px; }
+  /* in-phone screens */
+  .hud-pixel .mission.mini { padding:6px 12px; } .hud-pixel .mission.mini .m-title { font-size:18px; }
+  .mrow .mt small.dif { display:inline; color:#ff9d3c; letter-spacing:1px; margin-left:4px; font-size:9px; }
+  .chars { padding-top:44px; } .chars .sel-title { margin-bottom:4px; }
+  .chsec { color:#8a74b3; font-size:11px; letter-spacing:1px; margin:8px 0 4px; }
+  .chgrid { display:grid; grid-template-columns: repeat(3, 1fr); gap:6px; }
+  .chc { position:relative; background:#1d1b33; border:3px solid #3e3158; height:124px; padding:4px 2px 5px; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; text-align:center; }
+  .chc .cha { flex:1; display:grid; place-items:center; width:100%; overflow:hidden; }
+  .chc .cha svg { max-width:94px; height:auto; }
+  .chc b { color:#ffe14d; font-size:14px; line-height:1.1; } .chc small { color:#c9bfff; font-size:10px; line-height:1.15; }
+  .chc.locked b, .chc.locked small { color:#5c4a7d; }
+  .chc.on { border-color:#ffe14d; box-shadow: 0 0 0 3px #0b0a14, 0 0 0 6px #ffe14d44; }
+  .chc.new::after { content:'UUSI!'; position:absolute; top:-7px; right:-5px; background:#7fe0ff; color:#1d1b33; font-size:10px; padding:0 4px; }
+  .chars .sel-btn { margin-top:auto; }
+  .chd { padding-top:44px; } .chd .preview { height:170px; } .chd .preview svg { width:auto; }
+  .chd .spk { font-size:16px; } .chd .spk.s1 { left:auto; right:46px; top:58px; color:#ffe14d; }
+  .chdl { margin:8px 0 0; background:#1d1b33; border:3px solid #3e3158; padding:6px 10px 8px; font-size:13px; line-height:1.3; }
+  .chdl dt { color:#7fe0ff; font-size:11px; letter-spacing:1px; margin-top:6px; } .chdl dt:first-child { margin-top:0; } .chdl dd { margin:0; color:#f4efe4; }
+  .chnav { display:flex; justify-content:space-between; color:#c9bfff; font-size:13px; margin:10px 2px 0; }
+  .chd .sel-btn { margin-top:auto; }
+  .dim { position:absolute; inset:0; background:#0b0a14b3; z-index:4; }
+  .friend-pop { position:absolute; left:22px; right:22px; top:120px; padding:14px 14px 10px; text-align:center; background:#1d1b33; border:4px solid #7fe0ff; box-shadow: 0 0 0 4px #0b0a14, 8px 8px 0 4px rgba(0,0,0,.5); pointer-events:auto; }
+  .friend-pop .m-kicker { color:#7fe0ff; font-size:13px; }
+  .friend-pop .fp-art { display:grid; place-items:center; margin:10px 0 2px; }
+  .friend-pop .rw-title { margin:2px 0 0; }
+  .friend-pop .fp-sp { color:#c9bfff; font-size:13px; }
+  .friend-pop .fp-txt { color:#f4efe4; font-size:14px; line-height:1.3; margin-top:10px; }
+  .friend-pop .fp-tip { color:#8fd16f; font-size:13px; line-height:1.3; margin-top:6px; }
+  .friend-pop .sel-btn { margin-top:12px; padding:10px; font-size:17px; }
+  .friend-pop .fp-foot { color:#8a74b3; font-size:11px; margin-top:8px; }
+
   footer { margin-top:64px; padding-top:24px; border-top:2px solid var(--ink); display:grid; grid-template-columns: 1fr 1fr; gap:28px; font-size:14px; }
   footer h4 { margin:0 0 8px; }
   footer ul { margin:0; padding-left:18px; }
@@ -387,9 +447,122 @@
 
 <div class="wrap">
   <header class="top">
-    <h1>Puipulat<small>Storyboard v3.2 · a Christmas present for the kids · angled top-down pixel art</small></h1>
-    <nav><a href="#flow">Flow</a><a href="#play">Gameplay</a><a href="#missions">Missions</a><a href="#pets-sec">Pets</a><a href="#rewards">Rewards</a><a href="#sounds">Sounds</a><a href="#save">Saving</a><a href="#controls">Buttons</a><a href="#cast">Cast</a></nav>
+    <h1>Puipulat<small>Storyboard v4 (Luku 2) on top of v3.2 · a Christmas present for the kids · angled top-down pixel art</small></h1>
+    <nav><a href="#luku2">Luku 2</a><a href="#flow">Flow</a><a href="#play">Gameplay</a><a href="#missions">Missions</a><a href="#pets-sec">Pets</a><a href="#rewards">Rewards</a><a href="#sounds">Sounds</a><a href="#save">Saving</a><a href="#controls">Buttons</a><a href="#cast">Cast</a></nav>
   </header>
+
+  <section class="v4" id="luku2">
+  <h2>Luku 2 · Talvi ja uudet tuttavuudet <span class="chosen">Decided</span></h2>
+  <p class="lede">The first eight missions take about 15 minutes. Chapter 2 adds eight more, harder ones, with two new characters and eight new places, indoors and outside. Chapter 1 happens in summer and autumn; chapter 2 is winter, and it ends on Christmas morning. It opens when mission 8 is done.</p>
+
+  <h2 id="newcast">New cast</h2>
+  <div class="newcast">
+    <div class="nc">
+      <div class="art"><img src="../photos/simo.png" alt="Simo, a white Brazilian terrier with a black saddle and a dark head"><div class="poses" id="simo-poses"></div></div>
+      <div><h3>Simo</h3><div class="role">Brazilian terrier · curious but shy · first met in mission 10</div><dl>
+        <dt>Looks</dt><dd>White with grey ticking, a big black saddle and a small black patch by the tail. Dark head with tan cheeks and muzzle, folded ears, a grey collar.</dd>
+        <dt>Sniffs everyone</dt><dd>He walks up to the nearest animal he hasn’t sniffed yet. Papanat don’t interest him (that’s Tikva’s thing): he wants to meet animals.</dd>
+        <dt>Sniffing a guinea pig</dt><dd>You freeze for 2 seconds (<i>nuuh nuuh</i>), then he trails you for a bit.</dd>
+        <dt>Sniffing another pet</dt><dd>Keeps that pet busy: Tikva and Taika stop to sniff him back, Pilli plays with him. Pulla hisses.</dd>
+        <dt>Shy</dt><dd>VINGU!, POMOTA or Pulla’s hiss sends him to hide under furniture for ~5 seconds, peeking out. Hiding in a box makes him lose interest.</dd>
+        <dt>Beat it, use it</dt><dd><i>Lead him to another pet.</i> Simo is the first pet who is a tool as much as an obstacle.</dd></dl></div>
+    </div>
+    <div class="nc">
+      <div class="art"><div class="poses" id="toop-poses"></div></div>
+      <div><h3>Toopertti</h3><div class="role">Eurasian blue tit · curious · first met in mission 9</div><dl>
+        <dt>Looks</dt><dd>Blue cap, white cheeks, a black eye stripe and bib, a green back, blue wings and tail, a yellow belly.</dd>
+        <dt>Knocks on windows</dt><dd>He hops from window to window outside and knocks: <i>kop kop kop</i>. A small chirp (♪) by a window shows where he’ll knock next.</dd>
+        <dt>Every knock</dt><dd>Pulls the indoor pets to that window for ~4 seconds: the dogs bark at the glass, Pilli leaps onto the sill, and shy Simo hides. That’s your chance.</dd>
+        <dt>Outdoors</dt><dd>Pecks at food and steals things left on the snow (the snowman’s carrot nose!).</dd>
+        <dt>With Toto</dt><dd>Toto’s VINGU! makes Toopertti answer (<i>ti-ti-tyy!</i>) and fly to the nearest window, so Toto can choose where the knock happens.</dd>
+        <dt>Finale</dt><dd>Someone leaves a window open on Christmas morning and he gets in. Every pet chases him around the house.</dd></dl></div>
+    </div>
+  </div>
+
+  <h2 id="missions2">Eight new missions <span class="chosen" style="background:#7a6f66">9–16</span></h2>
+  <p class="lede">Each one teaches one new thing and then mixes it with old ones. They’re longer (3–5 minutes), have 2–3 pets at once, and bring new ground: slippery tiles, darkness and snow. 3♥ still means a lap, petting and a treat, but the bonus goals are stricter.</p>
+  <div class="missions" id="mcards2"></div>
+  <div class="curve" id="curve"></div>
+  <div class="curve-note">Difficulty by mission, 1–5 (grey: chapter 1, orange: chapter 2). The first two in chapter 2 are gentle on purpose, to introduce the new pets.</div>
+
+  <h2 id="places">New places and the map</h2>
+  <div class="row3s">
+    <div><div class="phone"><div class="screen s-pixel" id="V_MAP"></div></div><div class="cap"><b>House map, chapter 2</b>The attic is in the roof and the cellar under the house. Outside: garage, front yard and the back garden, now in snow.</div></div>
+    <div><div class="phone"><div class="screen s-pixel" id="V_LIST"></div></div><div class="cap"><b>Mission list with chapters</b>Two tabs, so 16 missions still fit on a phone. Rows show difficulty.</div></div>
+    <div></div>
+    <div class="notes">
+      <h4>Eight new places</h4>
+      <table class="places">
+        <tr><th>Place</th><th>Mission</th><th>What’s special</th></tr>
+        <tr><td>Lasikuisti</td><td class="k">9</td><td>Glass veranda: windows all round, so Toopertti can knock anywhere.</td></tr>
+        <tr><td>Työhuone</td><td class="k">10</td><td>Study: desk to hide under, bookshelf, a cushion for Pulla.</td></tr>
+        <tr><td>Kylpyhuone</td><td class="k">11</td><td>Bathroom: wet tiles slide, bath mats grip, the laundry basket is the nest.</td></tr>
+        <tr><td>Ullakko</td><td class="k">12</td><td>Attic: dark (like under the sofa), boxes Pilli jumps out of, moonlight beams.</td></tr>
+        <tr><td>Etupiha</td><td class="k">13</td><td>Front yard <b>outside</b>: deep snow, paths, the snowman and the bird feeder.</td></tr>
+        <tr><td>Autotalli</td><td class="k">14</td><td>Garage <b>outside</b>: a maze of boxes, bikes and the car.</td></tr>
+        <tr><td>Kellari</td><td class="k">15</td><td>Cellar: carrots in sand boxes, warm pipes, a tiny window at ground level.</td></tr>
+        <tr><td>Joulutalo</td><td class="k">16</td><td>The whole house, decorated for Christmas.</td></tr>
+      </table>
+      <h4 style="margin-top:14px">Rules</h4>
+      <ul><li>Mission 8 opens Sauna and Lasikuisti (chapter 2 starts). After that, each mission opens the next place, as before.</li><li>After the finale the house stays decorated in free roaming, and Toopertti visits the windows.</li><li>The back garden shows snow once chapter 2 starts. Replaying mission 7 is still summer.</li></ul>
+    </div>
+  </div>
+
+  <h2 id="scenes2">New pets in action</h2>
+  <div class="row4">
+    <div><div class="phone"><div class="screen s-pixel" id="V_M9"></div></div><div class="cap"><b>9 · Kuka koputtaa?</b>Toopertti knocks, Pilli leaps to the glass, and Toto goes for the seeds.</div></div>
+    <div><div class="phone"><div class="screen s-pixel" id="V_M10"></div></div><div class="cap"><b>10 · Nuuskija</b>Simo sniffs Taco, who freezes. Lead him to Pulla, she hisses, and he hides.</div></div>
+    <div><div class="phone"><div class="screen s-pixel" id="V_M13"></div></div><div class="cap"><b>13 · Lumiukon nenä</b>Paths are fast, deep snow is slow. Toopertti dives for the carrot nose. Taika bounds around.</div></div>
+    <div><div class="phone"><div class="screen s-pixel" id="V_M16"></div></div><div class="cap"><b>16 · Jouluaamu</b>Toopertti got in. Pilli and Simo chase him while Chico carries his present to the tree.</div></div>
+  </div>
+
+  <h2 id="chars">Character screen: HAHMOT</h2>
+  <div class="row3s">
+    <div><div class="phone"><div class="screen s-pixel" id="V_CHARS"></div></div><div class="cap"><b>All characters</b>A new button on the main menu, next to the wardrobe and the map. Characters you haven’t met yet are shadows, with the mission where you’ll meet them.</div></div>
+    <div><div class="phone"><div class="screen s-pixel" id="V_CHAR"></div></div><div class="cap"><b>One character</b>Tap a card: big art, personality, what they do in the game and how to handle them. Swipe or tap ◀ ▶ to browse.</div></div>
+    <div><div class="phone"><div class="screen s-pixel" id="V_FRIEND"></div></div><div class="cap"><b>Meeting someone new</b>Before the first mission with a new pet, a card introduces them. Then they show up on the HAHMOT page.</div></div>
+    <div class="notes">
+      <h4>Who unlocks when</h4>
+      <ul><li>Toto, Chico and Taco: from the start.</li><li>Tikva and Pulla: mission 1. Pilli: mission 3. Taika: mission 4.</li><li>Toopertti: mission 9. Simo: mission 10.</li><li>Existing saves: everyone you already met unlocks at once, with no pop-ups for old friends.</li></ul>
+      <h4>On each card</h4>
+      <ul><li><b>Luonne</b>: personality, in a sentence.</li><li><b>Pelissä</b>: what they do in the game.</li><li><b>Näin pärjäät</b>: the trick that beats them.</li><li><b>Tavattu</b>: the mission where you met them.</li></ul>
+    </div>
+  </div>
+
+  <h2 id="rewards2">Rewards and saving</h2>
+  <div class="save">
+    <div class="notes">
+      <h4>New hats</h4>
+      <table class="rtab" id="rtab2"></table>
+      <h4 style="margin-top:14px">Hearts</h4>
+      <ul><li>The golden hat stays at 24♥ (chapter 1), so nobody loses it.</li><li>All 48♥ unlocks the golden Christmas star.</li></ul>
+    </div>
+<pre><span class="c">// localStorage["marsupeli-save"], version 2</span>
+{
+  <span class="k">"version"</span>: 2,
+  <span class="k">"hearts"</span>: { <span class="k">"heinavarkaus"</span>: 3, …, <span class="k">"koputus"</span>: 2 },
+  <span class="k">"hats"</span>: [<span class="k">"fedora"</span>, …, <span class="k">"tintti"</span>],
+  <span class="k">"wearing"</span>: { … },
+  <span class="k">"rooms"</span>: [<span class="k">"olohuone"</span>, …, <span class="k">"lasikuisti"</span>],
+  <span class="k">"met"</span>: [<span class="k">"tikva"</span>, <span class="k">"pulla"</span>, <span class="k">"pilli"</span>, <span class="k">"taika"</span>, <span class="k">"toopertti"</span>],
+  <span class="k">"lastPig"</span>: <span class="k">"toto"</span>,
+  <span class="k">"sound"</span>: true
+}
+<span class="c">// v1 saves load as-is: "met" is filled in
+// from the missions already played.</span></pre>
+  </div>
+
+  <h2 id="questions">Decided (Dec 25)</h2>
+  <div class="notes"><ul class="qs done">
+    <li><b>Seasons:</b> chapter 1 is summer and autumn, chapter 2 is winter, ending on Christmas morning.</li>
+    <li><b>Simo’s sniff</b> freezes a guinea pig for 2 seconds.</li>
+    <li><b>Snow mission:</b> with the KYLMÄ meter. Warm up on the doormat; full means shivering and slow, never a loss.</li>
+    <li><b>Missions and places:</b> all as above.</li>
+    <li><b>Simo and Toopertti</b> visit chapter 1 rooms in free roaming once you’ve met them.</li>
+    <li><b>Papana fun</b> (the kids love filling rooms with Taco’s papanat): a papana counter in free roaming, a record per room on the map, a total on Taco’s card, and a secret hat, <b>Papanakruunu</b>, at 1000 papanat.</li>
+    <li><b>Hearts:</b> the kids got all 24♥ in chapter 1, so chapter 2’s 3♥ takes real skill. 1♥ stays easy.</li>
+  </ul></div>
+  </section>
 
   <h2 id="flow">The game in four screens</h2>
   <p class="lede">Pick a guinea pig, pick a mission, sneak through the house, and end up in a kid’s lap for some petting. The more smoothly the mission went, the more hearts you get.</p>
@@ -533,8 +706,32 @@
 <script src="pixel.js"></script>
 <script src="angled.js"></script>
 <script src="sounds.js"></script>
+<script src="chapter2.js"></script>
 <script>
   const $ = (id) => document.getElementById(id);
+  // ---- v4 proposal: Luku 2 ----
+  $('simo-poses').innerHTML = charSvg('simo', 3) + charSvg('simo', 3, null, { sniff: true });
+  $('toop-poses').innerHTML = charSvg('toopertti', 5.5) + charSvg('toopertti', 5.5, null, { fly: true });
+  $('V_MAP').innerHTML = houseMap2();
+  $('V_LIST').innerHTML = missionListScreen2();
+  $('V_M9').innerHTML = sceneVerandaKnock();
+  $('V_M10').innerHTML = sceneSimoStudy();
+  $('V_M13').innerHTML = sceneSnowman();
+  $('V_M16').innerHTML = sceneChristmas();
+  $('V_CHARS').innerHTML = charactersScreen();
+  $('V_CHAR').innerHTML = characterDetail('simo');
+  $('V_FRIEND').innerHTML = newFriendScreen();
+  {
+    const NAME = { toto: 'Toto', chico: 'Chico', taco: 'Taco', any: 'Any guinea pig', all: 'All three' };
+    $('mcards2').innerHTML = MISSIONS2.map((m, i) => `<div class="mc"><span class="num">${i + 9}</span><span class="diff">${pips5(m.diff)}</span><h3>${m.t}</h3><div class="en">${m.en}</div>
+      <div class="who">${CAST[m.pig] ? `<span class="pp">${pixPortrait(m.pig)}</span>` : ''}${NAME[m.pig]}<span class="tag">· ${m.pets}</span></div>
+      <div class="fi">${m.fi}</div><p>${m.desc}</p><span class="teach">New: ${m.teach}</span>
+      <div class="rw"><span class="hb">${hatIcon(m.hat)}</span><span><b>${HATS[m.hat].fi}</b> · opens ${m.opens}</span></div></div>`).join('');
+    const d1 = [1, 1, 2, 2, 2, 3, 2, 3];
+    $('curve').innerHTML = [...d1, ...MISSIONS2.map((m) => m.diff)].map((d, i) => `<div class="${i > 7 ? 'c2' : ''}" style="height:${d * 20}%"><span>${i + 1}</span></div>`).join('');
+    $('rtab2').innerHTML = MISSIONS2.map((m, i) => `<tr><td>${i + 9}</td><td>${m.t}</td><td class="hc">${hatIcon(m.hat)}</td><td>${HATS[m.hat].fi}<small>→ ${m.opens}</small></td></tr>`).join('') +
+      `<tr><td>♥</td><td>All 48 hearts</td><td class="hc">${hatIcon('tahti')}</td><td>${HATS.tahti.fi}</td></tr>`;
+  }
   $('F1').innerHTML = selectScreen('pixel');
   $('F2').innerHTML = missionListScreen();
   $('F3').innerHTML = sceneTotoCarrot();

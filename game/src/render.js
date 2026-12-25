@@ -9,7 +9,8 @@ const FONT = "'Pixelify Sans', monospace";
 
 const roomCache = new Map();
 function roomArt(room) {
-  let a = roomCache.get(room.id);
+  const key = room.artKey || room.id;
+  let a = roomCache.get(key);
   if (a) return a;
   const h = room.bottom - room.top;
   const P = new Pix(GW, h, '#1b1630', 0, room.top);
@@ -20,7 +21,7 @@ function roomArt(room) {
     return { ...p, canvas: Q.toCanvas() };
   });
   a = { bg: P.toCanvas(), props };
-  roomCache.set(room.id, a);
+  roomCache.set(key, a);
   return a;
 }
 export function preloadRoom(room) { roomArt(room); }
@@ -72,7 +73,7 @@ export class Renderer {
     g.setTransform(1, 0, 0, 1, -cx, -cy);
     g.drawImage(art.bg, 0, room.top);
 
-    world.mission?.drawFloor?.(g, world, this);
+    (world.mission?.drawFloor ? world.mission : world.room).drawFloor?.(g, world, this);
 
     // papanat lie flat on the floor
     const pap = itemSprite('papana');
@@ -103,7 +104,7 @@ export class Renderer {
     }
 
     this.drawFx(g, world);
-    world.mission?.drawOver?.(g, world, this);
+    (world.mission?.drawOver ? world.mission : world.room).drawOver?.(g, world, this);
 
     // scale up
     const ctx = this.ctx, S = this.scale * this.dpr;
@@ -253,12 +254,12 @@ const PET_DRAW = {
   tikva(g, p) {
     const s = petSprite('tikva', p.face < 0);
     const bob = p.moving ? Math.floor(this.time * 10) % 2 : 0;
-    const sniff = p.state === 'sniff' && p.sniffT > 0 ? Math.floor(this.time * 8) % 2 : 0;
+    const sniff = (p.state === 'sniff' && p.sniffT > 0) || p.busy > 0 ? Math.floor(this.time * 8) % 2 : 0;
     this.shadow(g, p.x, p.y, s.width - 6);
     g.drawImage(s, Math.round(p.x - s.width / 2), Math.round(p.y - s.height + 1 - bob + sniff));
   },
   pulla(g, p) {
-    const s = petSprite(p.state === 'sleep' ? 'pulla' : 'pullaAwake', p.face < 0);
+    const s = petSprite(p.state === 'sleep' && !(p.lookT > 0) && !(p.hissT > 0) ? 'pulla' : 'pullaAwake', p.face < 0);
     const bob = p.moving ? Math.floor(this.time * 6) % 2 : 0;
     if (!p.noShadow) this.shadow(g, p.x, p.y, s.width - 4);
     g.drawImage(s, Math.round(p.x - s.width / 2), Math.round(p.y - s.height + 1 - bob));
@@ -288,9 +289,18 @@ const PET_DRAW = {
     if (Math.floor(this.time * 8) % 2) { g.fillStyle = '#ffffff'; g.fillRect(x - 7, tip - 4, 1, 1); g.fillRect(x + 6, tip - 5, 1, 1); }
   },
   pilli(g, p) {
+    if (p.lurking) {
+      // in a box: only the ear tips wiggle when the box rustles
+      if (p.state === 'rustle') {
+        const k = Math.floor(this.time * 14) % 2, x = Math.round(p.x) + k, y = Math.round(p.y) - 16;
+        g.fillStyle = '#2c2a31'; g.fillRect(x - 4, y, 2, 2); g.fillRect(x + 2, y, 2, 2);
+        g.fillStyle = '#e2bd8e'; g.fillRect(x - 6 - k, y + 6, 1, 1); g.fillRect(x + 6 + k, y + 5, 1, 1);
+      }
+      return;
+    }
     const s = petSprite('pilli', p.face < 0);
     const bob = p.moving ? Math.floor(this.time * 12) % 2 : 0;
-    const hop = p.state === 'pounce' ? Math.round(Math.abs(Math.sin(this.time * 14)) * 3) : p.state === 'startled' ? 3 : 0;
+    const hop = p.state === 'pounce' ? Math.round(Math.abs(Math.sin(this.time * 14)) * 3) : p.state === 'startled' ? 3 : p.busyKind === 'play' && p.busy > 0 ? Math.round(Math.abs(Math.sin(this.time * 9)) * 3) : Math.round(p.hop || 0);
     if (!p.noShadow) this.shadow(g, p.x, p.y, s.width - 2);
     g.drawImage(s, Math.round(p.x - s.width / 2), Math.round(p.y - s.height + 1 - bob - hop));
     if (p.state === 'play' || p.state === 'chase') {
@@ -300,6 +310,38 @@ const PET_DRAW = {
       g.fillRect(Math.round(p.x - p.face * 9), Math.round(p.y - 6 - k * 2), 2, 4);
     }
   },
+};
+PET_DRAW.simo = function (g, p) {
+  if (p.state === 'shy' && p.hiding) {
+    // hiding: only his dark head peeks out now and then
+    if (!p.peek) return;
+    const x = Math.round(p.x), y = Math.round(p.y);
+    g.fillStyle = '#2a2830'; g.fillRect(x - 4, y - 7, 8, 6);
+    g.fillStyle = '#ffffff'; g.fillRect(x - 3, y - 5, 2, 2); g.fillRect(x + 1, y - 5, 2, 2);
+    g.fillStyle = '#1b1a1f'; g.fillRect(x - 2, y - 4, 1, 1); g.fillRect(x + 2, y - 4, 1, 1);
+    return;
+  }
+  const sniffing = p.state === 'sniff' || (p.state === 'trail' && !p.moving);
+  const kind = sniffing ? 'simoSniff' : p.moving && Math.floor(this.time * 8) % 2 ? 'simoWalk' : 'simo';
+  const s = petSprite(kind, p.face < 0);
+  const bob = p.moving ? Math.floor(this.time * 10) % 2 : sniffing ? Math.floor(this.time * 8) % 2 : 0;
+  this.shadow(g, p.x, p.y, s.width - 6);
+  g.drawImage(s, Math.round(p.x - s.width / 2), Math.round(p.y - s.height + 1 - bob - (p.hop || 0)));
+};
+PET_DRAW.toopertti = function (g, p) {
+  if (p.gone || p.hidden) return;
+  const flying = p.state === 'fly' || p.flying;
+  const s = petSprite(flying ? (Math.floor(this.time * 14) % 2 ? 'tooFlap' : 'tooFly') : 'toopertti', p.face < 0);
+  // knocking: the head bobs at the glass
+  const peck = p.state === 'knock' ? Math.floor(this.time * 9) % 2 : p.pecking ? Math.floor(this.time * 6) % 2 : 0;
+  g.drawImage(s, Math.round(p.x - s.width / 2 + peck * (p.face < 0 ? -1 : 1)), Math.round(p.y - s.height + 1));
+  if (p.state === 'chirp') {
+    // the note that shows where the next knock comes
+    const k = Math.floor(this.time * 3) % 2;
+    g.fillStyle = '#7fe0ff';
+    const nx = Math.round(p.x + 6), ny = Math.round(p.y - s.height - 5 - k * 2);
+    g.fillRect(nx, ny, 1, 5); g.fillRect(nx + 1, ny, 2, 1); g.fillRect(nx - 2, ny + 4, 2, 2);
+  }
 };
 // filled in by modules that add pets later (keeps this file small)
 export const PET_EXTRA = {};

@@ -20,7 +20,8 @@ export const POWERS = {
     w.ring(pig.x + pig.face * 8, pig.y - 8, '#ffe14d', 34);
     w.noise = Math.min(1, w.noise + (w.ms.noisePerVingu ?? 0.34));
     w.emit('power', { kind: 'vingu' });
-    tell(w, pig, 'vingu', (p) => Math.hypot(p.x - pig.x, p.y - pig.y) < 70);
+    // Toopertti hears it from outside, wherever Toto is
+    tell(w, pig, 'vingu', (p) => p.kind === 'toopertti' || Math.hypot(p.x - pig.x, p.y - pig.y) < 70);
   },
   pomota(w, pig) {
     pig.powerCd = 1.2;

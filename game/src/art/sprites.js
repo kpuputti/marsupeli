@@ -1,5 +1,5 @@
 // Sprite cache: figures are rasterised once into small canvases.
-import { pixelCells, PAL, pigFig, tikvaSide, taikaSide, pullaLying, pilliSitting, hatFig } from './figures.js';
+import { pixelCells, PAL, pigFig, tikvaSide, taikaSide, pullaLying, pilliSitting, simoSide, tooperttiSide, hatFig } from './figures.js';
 import { Pix, makeCanvas, rgbOf, spark } from './pix.js';
 
 const cache = new Map();
@@ -48,10 +48,29 @@ const PETFIG = {
   pulla: () => pullaLying(),
   pullaAwake: () => pullaLying({ open: true }),
   pilli: () => pilliSitting(),
+  simo: () => simoSide(),
+  simoWalk: () => legStep(simoSide()),
+  simoSniff: () => simoSide({ sniff: true }),
+  toopertti: () => tooperttiSide(),
+  tooFly: () => tooperttiSide({ fly: true }),
+  tooFlap: () => tooperttiSide({ fly: true, flap: true }),
 };
-const PETCOLS = { tikva: 29, taika: 34, pulla: 21, pullaAwake: 21, pilli: 15 };
+// Simo's walk frame: front and back legs swap a little.
+function legStep(fig) {
+  return { ...fig, sil: fig.sil.map((p, i) => (i < 4 && p.t === 'p' ? { ...p, pts: p.pts.map(([x, y], k) => [x + (k >= 2 ? (i % 2 ? -10 : 10) : 0), y]) } : p)) };
+}
+const PETCOLS = { tikva: 29, taika: 34, pulla: 21, pullaAwake: 21, pilli: 15, simo: 24, simoWalk: 24, simoSniff: 24, toopertti: 10, tooFly: 10, tooFlap: 10 };
 export function petSprite(kind, flip = false, cols = PETCOLS[kind]) {
   return cached(`pet:${kind}:${flip}:${cols}`, () => cellsToCanvas(pixelCells(PETFIG[kind](), PAL.pixel, cols, { flip })));
+}
+
+// Character art for the HAHMOT screens, at any size.
+const CHARFIG = { tikva: tikvaSide, taika: taikaSide, pulla: pullaLying, pilli: pilliSitting, simo: simoSide, toopertti: tooperttiSide };
+const CHARCOLS = { tikva: 30, taika: 34, pulla: 28, pilli: 18, simo: 26, toopertti: 14 };
+export function charArt(id, scale = 1, opts = {}) {
+  const fig = CHARFIG[id] ? CHARFIG[id](opts) : pigFig(id, null);
+  const cols = Math.round((CHARCOLS[id] || 30) * scale);
+  return cellsToCanvas(pixelCells(fig, PAL.pixel, cols));
 }
 
 // Bigger art (select screen, wardrobe, reward): a canvas at any column count.
@@ -78,6 +97,15 @@ const ITEMS = {
   yarnBlue: [11, 11, (P) => { P.ellipse(5.5, 5.5, 5.5, 5.5, '#2f4f86'); P.ellipse(5.5, 5, 4.6, 4.6, '#4f78b8'); P.line([1, 3], [9, 8], '#8fb0e6'); P.line([2, 8], [8, 2], '#8fb0e6'); P.line([4, 1], [5, 10], '#8fb0e6'); }],
   yarnYellow: [11, 11, (P) => { P.ellipse(5.5, 5.5, 5.5, 5.5, '#c99a1a'); P.ellipse(5.5, 5, 4.6, 4.6, '#ffd23f'); P.line([1, 3], [9, 8], '#fff5b0'); P.line([2, 8], [8, 2], '#fff5b0'); P.line([4, 1], [5, 10], '#fff5b0'); }],
   dust: [14, 10, (P) => { P.ellipse(7, 5.5, 7, 4.5, '#6d6684'); P.ellipse(7, 4.5, 6, 3.6, '#8d86a3'); [[3, 3], [8, 2], [11, 5], [2, 6], [6, 6]].forEach(([x, y]) => P.set(x, y, '#b3adc7')); }],
+  seed: [4, 3, (P) => { P.rect(0, 0, 4, 3, '#2c2a31'); P.rect(1, 0, 2, 1, '#e9e1f7'); P.set(3, 2, '#1b1a1f'); }],
+  hayCube: [8, 7, (P) => { P.rect(0, 1, 8, 6, '#c7cf5a'); P.rect(0, 1, 8, 1, '#e6ec8f'); P.rect(3, 2, 1, 5, '#9aa83c'); P.rect(6, 2, 1, 5, '#9aa83c'); P.set(1, 0, '#e6ec8f'); P.set(5, 0, '#e6ec8f'); }],
+  giftRed: [9, 8, (P) => { P.rect(0, 2, 9, 6, '#d9584a'); P.rect(0, 2, 9, 1, '#ff8a7a'); P.rect(4, 2, 1, 6, '#ffe14d'); P.rect(0, 4, 9, 1, '#ffe14d'); P.rect(2, 0, 2, 2, '#ffe14d'); P.rect(5, 0, 2, 2, '#ffe14d'); }],
+  giftGreen: [9, 8, (P) => { P.rect(0, 2, 9, 6, '#4f9a3c'); P.rect(0, 2, 9, 1, '#8fd16f'); P.rect(4, 2, 1, 6, '#d9372b'); P.rect(0, 4, 9, 1, '#d9372b'); P.rect(2, 0, 2, 2, '#d9372b'); P.rect(5, 0, 2, 2, '#d9372b'); }],
+  giftBlue: [9, 8, (P) => { P.rect(0, 2, 9, 6, '#4f78b8'); P.rect(0, 2, 9, 1, '#8fb0e6'); P.rect(4, 2, 1, 6, '#f1ece2'); P.rect(0, 4, 9, 1, '#f1ece2'); P.rect(2, 0, 2, 2, '#f1ece2'); P.rect(5, 0, 2, 2, '#f1ece2'); }],
+  mound: [14, 7, (P) => { P.ellipse(7, 4.5, 7, 2.5, '#c8d6e6'); P.ellipse(7, 3.5, 6, 3, '#ffffff'); P.rect(4, 2, 3, 1, '#f4f8fc'); P.set(10, 5, '#b9c8da'); }],
+  ornRed: [7, 9, (P) => { P.rect(2, 0, 3, 2, '#c9bfe9'); P.ellipse(3.5, 5.5, 3.5, 3.5, '#d9584a'); P.rect(1, 4, 2, 2, '#ff9a8a'); P.rect(0, 6, 7, 1, '#ffd23f'); }],
+  ornGold: [7, 9, (P) => { P.rect(2, 0, 3, 2, '#c9bfe9'); P.ellipse(3.5, 5.5, 3.5, 3.5, '#e0a920'); P.rect(1, 4, 2, 2, '#fff5b0'); P.rect(0, 6, 7, 1, '#d9584a'); }],
+  ornBlue: [7, 9, (P) => { P.rect(2, 0, 3, 2, '#c9bfe9'); P.ellipse(3.5, 5.5, 3.5, 3.5, '#4f78b8'); P.rect(1, 4, 2, 2, '#bfe3ff'); P.rect(0, 6, 7, 1, '#f1ece2'); }],
   papana: [3, 2, (P) => { P.rect(0, 0, 3, 2, '#4a2e1c'); P.set(0, 0, '#7a5236'); P.set(2, 1, '#2a180c'); }],
   bag: [16, 14, (P) => { P.rect(1, 4, 14, 10, '#7a4a2a'); P.rect(1, 4, 14, 2, '#a8693d'); P.rect(5, 0, 6, 1, '#5b3519'); P.rect(4, 1, 1, 4, '#5b3519'); P.rect(11, 1, 1, 4, '#5b3519'); P.rect(6, 8, 4, 2, '#e9c46a'); }],
 };

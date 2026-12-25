@@ -89,3 +89,101 @@ last.
 - Bug hunt, saves: unknown hats, rooms and mission ids from old or hand-edited saves are dropped.
 - Not changed: button presses while being herded or knocked back are ignored. That is by design (you can't escape a herd with VINGU).
 - Rename to Puipulat: the game name changed from Marsupeli to Puipulat everywhere players and readers see it. The repo name and the `/marsupeli/` URL path stay (GitHub Pages doesn't redirect after a repo rename), and so does the `marsupeli-save` localStorage key, so existing saves still load.
+
+## Chapter 2 (decided with the user, 2026-12-25)
+
+- Seasons: chapter 1 is summer and autumn, chapter 2 is winter and ends on Christmas morning.
+- Simo's sniff freezes a guinea pig for 2 s. Mission 13 gets a KYLMÄ (cold) meter. Simo and Toopertti visit chapter 1 rooms in free roam once met.
+- All storyboarded missions 9–16 and places stay as they are. Draft PR approved; push after each milestone.
+- Playtest: the kids got all 24♥ in chapter 1, so chapter 2's 3♥ is stricter. They love filling rooms with papanat as Taco: added papana counter, records and a secret Papanakruunu hat (M19).
+
+## Chapter 2 build (M12–M22)
+
+- M12 mission ids: koputus, nuuskija, liukas, aarre, lumiukko, sokkelo, porkkanat, jouluaamu (the storyboard's save example uses "koputus"). New room ids: lasikuisti, tyohuone, kylpyhuone, ullakko, etupiha, autotalli, kellari, joulutalo. `opens` can be a list: mission 8 opens the sauna and the glass veranda.
+- M12 save v2: `met` (pets met) and `papanat: { total, rooms: { roomId: best visit } }`. Migration keeps everything and also fills in the hats and rooms that the played missions give, so a v1 save with mission 8 done gets the veranda (chapter 2 open) without replaying. `met` is filled from the furthest mission with hearts.
+- M12 golden hats: the golden hat stays at 24 total hearts (from any chapter, so nobody can lose it), the golden star at all 48. The secret Papanakruunu (1000 papanat) is my own design: a brown crown with papana "gems"; its wardrobe slot only appears once it is won.
+- M12 "new friend" card: shown before the first mission with any pet not met yet, chapter 1 pets included (a fresh save sees Tikva and Pulla before mission 1). Saves with those missions played never see them. Several new pets get one card each.
+- M12 HAHMOT: browsing (◀ ▶ and swipe) goes through met characters only, so locked ones stay a surprise. A "UUSI" badge marks Simo/Toopertti until their card is opened. Taco's card shows the papana total once there is one.
+- M12 map v2: storyboard layout plus a "Koko talo" button on the roof (chapter 1 finale room) and a Christmas tree next to the house for the Joulutalo (lit after the finale). The yards and roof turn snowy once chapter 2 opens. Rooms not built yet answer "Tämä paikka on vielä tekeillä!" (only until their milestone). On short screens the map keeps a 250 px minimum width and the screen scrolls.
+- M12 mission list: chapter 1 rows also show difficulty pips, using the storyboard's curve values (1,1,2,2,2,3,2,3).
+- M13 Simo: frozen pigs can still use VINGU!/POMOTA (that scares Simo off and unfreezes them), but Taco can't hide while frozen. Simo doesn't sniff a pig that is being herded, is home or is frozen. Sniffing a pet only happens when it is calm (Tikva patrolling, Taika asleep or wandering home, Pilli idle, Pulla asleep). When Pulla hisses he remembers her for 8 s, so he doesn't come straight back.
+- M13 shy Simo hides at the room's `simoHides` spots, or the nearest shadow hiding spot, or a back corner; he shows only his peeking head there. VINGU! while he is shy starts the 5 s again (a kid mashing VINGU! keeps him hiding; the fuzz test leaves 'shy' out of its stuck check for that reason).
+- M13 Toopertti hears VINGU! from anywhere in the room (he is outside). A call near the window he already sits at just brings the knock sooner. Knocks make every pet shy Simo hide, not only nearby ones (the storyboard says "shy Simo hides").
+- M13 knocks: Tikva drops a herd (the pig is free at once) and leaves a papana she was sniffing (she can come back for it). Lured pets walk to the window for at most 3 s, then bark or jump where they are. Afterwards Tikva rests briefly, Taika walks back to sleep, Pilli rests.
+- M13 free roaming: Simo visits every room once met, Toopertti every room with a window (living room, kids' room, bedroom, sauna). Windows are room data `windows: [{x, wy, fy}]`.
+- M13 sounds added early (the full M19 pass comes later): kop, titityy, piip (the chirp), vinku (Simo's whine), sahina (Pulla's hiss).
+- M14 mission 9: Toto carries one seed at a time to the door stash (4 seeds). If Pilli pounces, the carried seed drops where Toto stands. Fast bonus under 0:50. After a knock Pilli rests a moment and then goes straight back to her idle watch (with a longer rest the bot won in under 10 s).
+- M14 mission 10: Taco carries 3 hay cubes from under the desk to the door mat. The "Simo ei pysäytä sinua kertaakaan" bonus means no sniffs at all. Fast bonus under 0:45. Simo forgets a pig that hides within 50 px of him (otherwise hiding next to him never helped). The box hiding zone is wider, and Simo sniffs pets from 26 px (he got stuck just out of reach of Pulla).
+- M14 one commit for both missions instead of one per mission: they share the registry, sprite, sound and Simo changes, and splitting the hunks by hand would leave a broken middle commit.
+- M15 sliding is generic room data: `slippery: true` plus `grip` rects (bath mats). On wet tiles the pig speeds up and turns slowly (rate 3/s) and coasts after letting go (rate 1.1/s, about 30 px from full speed); it bounces a little off walls ("bonk!"). Mats stop you at once. Pets don't slide. Bots steer the velocity on slippery floors (brake before goals).
+- M15 mission 11: 3 slices from the face-mask bowl on the tub edge to the laundry basket, one at a time; 8 loose slices on the floor get eaten when you slide over them (0.36 MAHA each). Bonuses: no stomach ache and no Taika lick (no time bonus, the sliding is the challenge). Simo starts by Taika so he sniffs her first.
+- M15 mission 12: any guinea pig; 3 ornaments at random spots (mostly right next to the 5 boxes), then back down the hatch. Pilli's new ambush mode: a box rustles ("rapina...") when you come within 36 px; still within 30 px after 0.65 s and she leaps; back off and she only peeks, then sneaks to another box near you (also after 7 s of waiting). A pounce drops your last ornament nearby. Lurking Pilli's eyes glint in the dark now and then. Bonuses: not pounced, under 1:20.
+- M15 the attic is dark in free roaming too (rooms can have `drawOver`; the dark layer is shared in `art/dark.js`), at 0.92 darkness, with light around the pigs and the two moonlight pools.
+- M16 snow is generic room data (`snow: {deep, path}`): deep snow 55% speed, the trodden path 100%, and your own tracks (a 4 px grid, the cell and its neighbours across your way) count as path after two passes. Tracks are drawn by the room's `drawFloor`.
+- M16 mission 13 got a search, because "fetch the nose" alone took the bot 3–7 s: the nose is buried under one of 6 snow mounds (never the 2 nearest the door), you dig by standing still on one for 0.8 s, and Toopertti digs mounds too between feeder trips (2.5 s each). If he finds it he starts pecking it loose at once (4 s) and flies it to the feeder. He notices when you pick it up and dives 1.5 s later; he snatches it unless you VINGU!.
+- M16 Toopertti outdoors: VINGU! makes him answer "ti-ti-tyy!" and flutter back to the feeder (dropping what he carries), instead of flying to Toto as at the windows: outdoors there's no window to come to, and it gives Toto a defence.
+- M16 KYLMÄ: +0.075/s in deep snow, +0.03/s on the path or tracks, −0.3/s on the porch mat; full = shivering at half speed until it's below 0.4. Bonuses: Toopertti doesn't take the nose, and never shivering (no time bonus).
+- M16 Taika outdoors bounds between random spots and bumps pigs in her way ("HYPPY!", 2.5 s gap); a bump makes Toto drop the carrot.
+- M16 mission 14: the garage is a serpentine maze (4 walls, gaps on alternating sides, 344 px tall, scrolls), one dog per lane: Tikva patrols lane 1, Taika naps by the lane 2 gap (speed 32 so she can catch you), Simo wanders lane 3. Being herded drops the sack where you were, and Tikva no longer herds a pig that is already in the home zone (it looped forever at the start). Bonuses: not herded, not licked.
+- M16 the `__marsu.bot()` hook now forwards papana/swap inputs too (the mission 14 bot drops papanat).
+- M17 mission 15: 6 carrots stick out of the fronts of two sand crates; pulling one takes 2 s standing still (a ring fills), and moving or being herded cancels it. "Älä syö niitä!": standing still for 1.2 s with a carrot makes Chico nibble it (MAHA); 2.5 s more and it's eaten, and a new carrot appears in the sand, so the mission can always be finished. Being herded drops the carrot back into the sand. Toopertti knocks every ~6 s; Chico's POMOTA also backs Tikva off. Bonuses: not herded, no carrot eaten.
+- M17 the cellar's crates and basket sit higher in the room than first drawn: in rooms about 200 px tall the bottom ~40 px is behind the joystick and the buttons.
+- M18 finale: each pig carries its own present (others say "Toton lahja!"); Toopertti flies between 6 perches (3.5 s each) and Tikva, Taika, Pilli and Simo chase him, bumping pigs on the way; a bump drops the present where the pig stands. Taika starts asleep and joins when woken. Toto's VINGU! calls the bird (and so the pack) to Toto, Chico's POMOTA backs pets off, Taco can hide.
+- M18 finale timer 3:00 (the careful bot needs ~33 s, a kid switching pigs maybe 1.5–2 min); bonuses: all presents under 2:00, and no present dropped. A pig that has delivered sits under the tree and the game switches to the next pig.
+- M18 the lose text no longer says "Yritä uudelleen" itself: the button below says it.
+- M18 the reward lap for the finale is a Christmas variant: a narrow snowy window and the edge of the lit tree in the side strips (the middle is the kid), and a red Christmas sweater.
+- M18 the random-play fuzz counts a new bird perch as a new job, since the chasing pets stay in 'chase' for the whole finale by design.
+- M19 a papana counts toward the total everywhere (missions too), but a room's record only counts papanat dropped in one free-roam visit; the HUD shows "PAPANAT n" and "ennätys m" (★ when beaten).
+- M19 a world keeps at most 600 papanat on the floor (the oldest get swept away): going for the 1000-papana crown in one visit would otherwise grow every pet's papana search without end. 2000 frames with 1000 drops stay well under the frame budget in the unit test.
+- M19 the crown unlock shows a toast and plays the hat sound right away, even in a mission (it isn't a mission reward).
+- M19 the winter garden is a separate room object (`pihaWinter`, same id and layout) so its art caches separately; no dandelions in winter, Taika keeps her blanket. Mission 7 still uses the summer garden.
+- M19 "the house stays decorated" after the finale = a twinkling garland along the top of every free-roam room (the Christmas room has its own lights).
+- M19 the papana record on the house map sits in the room's top-right corner (top-left hid under the "Sohvan alus" label).
+- M19 Etupiha now plays the winter loop, the Christmas room (and the finale) the Christmas loop; both melodies are original.
+- M20 difficulty: "careful kid" = a mission bot's plan run through `test/unit/kid.js` (stick pushed 85 % with ±0.4 rad wobble, a 20–70-frame stop about every 4 s, buttons 6–18 frames late). Bot and kid over seeds 1–12; time in seconds (min–mean–max); kid hearts as count of 1♥/2♥/3♥:
+
+  | Mission | Bonuses (limit) | Bot time | Kid time | Kid 1♥/2♥/3♥ |
+  |---|---|---|---|---|
+  | 9 Kuka koputtaa? | not caught, under 0:55 | 30 | 42–53–80 | 4/2/6 |
+  | 10 Nuuskija | no Simo stop, under 0:40 | 27–28–29 | 36–40–49 | 2/5/5 |
+  | 11 Liukas lattia | not licked, under 0:32 | 23 | 29–32–37 | 0/7/5 |
+  | 12 Ullakon aarre | not pounced, under 0:30 | 5–7–8 (knows the spots); a searching kid 14–21 | 6–11–18 | 0/0/12 |
+  | 13 Lumiukon nenä | nose not taken, under 0:22 | 8–13–19 | 9–21–39 | 0/2/10 |
+  | 14 Sokkelo | not herded, under 0:45 | 28 | 40–44–53 | 2/3/7 |
+  | 15 Kellarin porkkanat | no carrot eaten, under 0:38 | 29 | 37–40–47 | 0/8/4 |
+  | 16 Jouluaamu | under 1:00, no present dropped | 25–35–42 | 46–54–79 | 2/3/7 |
+
+- M20 every chapter 2 mission now has a time bonus plus one skill bonus (as in chapter 1). Dropped as bonuses (the mechanics stay and cost time): mission 11 "no tummy ache", mission 13 "never shivering", mission 14 "not licked", mission 15 "not herded". Mission 11 keeps "not licked" over "no tummy ache" because a straight sloppy run never crossed a loose slice and got 3♥.
+- M20 time limits are ~1.4× the bot except: mission 9 (55 s, ~1.8×: it opens chapter 2 and the bot's timing at the windows is perfect), mission 12 (30 s from a searching kid, not the all-knowing bot), mission 13 (22 s, just above the bot's unluckiest seed: the time depends on which mound hides the carrot) and the finale (1:00, the old 2:00 was never missed).
+- M20 mission 9: Pilli now stays at the glass 5 s (was 4) and the knocks come every 8 s: with 4 s the kid model got caught 25–35 times at the seed under the windows and never finished 4 runs out of 6.
+- M20 Toopertti's VINGU! call at the windows now waits until the lure is over (lure + 1 s, was 2.5 s): mashing VINGU! kept Pilli at the glass for good (found by the random-play fuzz).
+- M20 missions 12 and 13 stay easy for the kid model (it walks the bot's route, which knows where things are). Real kids must search in the dark/under the mounds, so the limits come from searching times instead.
+
+## Bug hunt 2 (M21)
+
+Found by the fuzz, the four fresh-eyes reviews (simulation and pets; missions 9–16; screens and saves; audio, offline and Safari) and on-purpose checks. Each was verified before fixing.
+
+- Fixed: a pig's stun timer went negative (harmless today, but `stun > 0` checks are everywhere); now clamped at 0. (fuzz)
+- Fixed: the service worker's install and page loads could use the browser's HTTP-cached `index.html` (GitHub Pages max-age 600) after a deploy had removed its JS, leaving a blank screen. Install uses `cache: 'reload'`, page loads `cache: 'no-cache'`, and on a weak connection the cached page answers after 4 s. (audio/offline review)
+- Fixed: muting the game now hands the phone's audio session back (`audioSession.type = 'auto'`), and a refused suspend/resume no longer logs an unhandled rejection. (audio/offline review)
+- Fixed: the reward unlock row overflowed sideways with 3–4 unlocks (mission 8 now gives a hat and two rooms); it wraps into two columns now. Checked at 375×667 and 375×550. (saves review, confirmed in Chrome)
+- Fixed: the mission list kept the last tab forever, so after winning mission 8 it could open on a finished chapter 1, and after "Aloita alusta" on a locked chapter 2. The tab is remembered only while the next mission stays the same. (saves review)
+- Fixed: a worn golden hat was taken off on load if the hat list had lost it; the gold hats are now given back before the worn hats are checked. (saves review, hand-edited saves only)
+- Fixed: tapping locked rooms quickly stacked toasts on top of each other; a new toast replaces the old. (saves review)
+- Fixed: in the finale a pig couldn't pick up its own present when another pig's present lay on top of it; your own is looked for first. (missions review)
+- Fixed: Pulla's "moved by POMOTA" spot in the finale covered Taco's present; she now naps at (30, 262). (missions review)
+- Fixed: the finale's power tips were never shown (the intro only showed one pig's tip) and had a typo; the intro now lists all three. (missions review)
+- Fixed: the time bonuses of the two countdown finales said "alle 1:00"/"alle 1:15" while the clock counts down; they now say "kun kello näyttää vielä yli 2:00 / 0:45". The clocks round up, so 0:00 shows only when time is out. (missions review)
+- Fixed: Tikva camped next to a pig sitting in the basket/nest (in 'herd' without herding) and herded it the moment it stepped out; she now leaves a pig in the home zone alone. (simulation review; regression test in `edge.test.js`)
+- Fixed: Simo going shy in the middle of playing with Pilli left Pilli busy for up to 3 s. (simulation review)
+- Fixed: Simo could stand frozen for seconds when his random wander point was inside furniture; he now picks a free spot and gives up on one after 4 s. (simulation review)
+- Fixed (hardening): Taika's bounding has a fallback when no free spot is found; pets don't chase the bird before he has a floor point; a VINGU! on the very first frame of mission 9 no longer leaves Toopertti's window index wrong. (simulation review, unconfirmed but cheap)
+- Fixed: two follow-ups to the service worker fix, from `/code-review high`: when the 4 s fallback answered first, the late network page couldn't update the cache (its `waitUntil` came too late); and the new page fetch followed redirects itself, which WebKit refuses for page loads. The cache update is now registered right away, and redirects stay 'manual'.
+- Already fixed when `/code-review high` reported it: Taika's first bounding leg could crash if no free spot was found.
+- Fixed in M20: mashing VINGU! kept Pilli at the windows for good. (fuzz)
+- Open, by design: in mission 15 pushing the stick into a wall counts as standing still, so Chico nibbles. He isn't going anywhere, so it matches the rule.
+- Open, by design: pets busy with Simo react to POMOTA/VINGU! only when the 3 s "both stop" ends.
+- Open, minor: a character-card swipe that starts with a little vertical movement becomes a scroll and is ignored; the ◀ ▶ buttons always work.
+- Open, cosmetic: in the glass veranda Pilli's lure point for the left window is inside the plant, so she stops short and barks after 3 s.
+- Checked, fine: v1 saves (the real chapter-1-complete save) keep all hearts, hats, worn hats and rooms; broken and hand-edited saves don't crash any screen; no save data reaches innerHTML unescaped; every new sound and track is safe (no ramps to 0, every node stopped); all build files are precached and the cache name changes with every deploy; no APIs newer than iOS 15–16 Safari.
+- Checked, fine: recovery runs (20 seeds × 8 missions of random play, then the bot wins), a 10-minute papana kid in every room (2000+ drops, at most 600 on the floor, save 540 bytes), frame time with 600 papanat at 4× CPU throttling (median 8.3 ms, p95 9.3 ms), and 60 minutes of simulated free roam (heap stays 10–15 MB).

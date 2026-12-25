@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { trackErrors, open } from './helpers.js';
+import { trackErrors, open, startFromIntro } from './helpers.js';
 
 test('sound starts only after the first touch, plays without errors, and mute is saved', async ({ page }) => {
   const errors = trackErrors(page);
@@ -11,7 +11,7 @@ test('sound starts only after the first touch, plays without errors, and mute is
   expect(a.ctx).toBe(true);
   // play a little of mission 1 with music and effects
   await page.locator('.mrow.now').click();
-  await page.getByText('Aloita ▸').click();
+  await startFromIntro(page);
   await expect(page.locator('.hud .m-title')).toContainText('Heinävarkaus');
   expect((await page.evaluate(() => __marsu.audio())).wanted).toBe('olohuone');
   await page.evaluate(() => { __marsu.walkTo(60, 200); __marsu.input({ papana: true }); __marsu.step(2); __marsu.auto(); });

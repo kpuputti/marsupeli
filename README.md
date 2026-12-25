@@ -1,9 +1,19 @@
 # Puipulat
 
 A Christmas present: a small mobile web game starring three guinea pigs,
-Toto, Chico and Taco, and the family pets Tikva, Taika, Pulla and Pilli.
-There are eight missions around the house, hearts, hats, a house map and a
-finale. The game text is Finnish.
+Toto, Chico and Taco, and the family pets Tikva, Taika, Pulla, Pilli, Simo
+and the great tit Toopertti. There are 16 missions in two chapters, hearts
+(48 in all), 19 hats, a house map with 17 places to roam, two finales and a
+character gallery (HAHMOT). The game text is Finnish.
+
+- **Chapter 1** (missions 1–8): summer around the house, ending with "Kotiin
+  ennen lapsia".
+- **Chapter 2** (missions 9–16): winter. It opens after mission 8. Simo and
+  Toopertti join, and the new places are the glass veranda, the study, the
+  bathroom (slippery floor), the dark attic, the snowy front yard (a cold
+  meter), the garage maze, the cellar, and the Christmas finale "Jouluaamu",
+  where all three carry their presents under the tree before the kids wake.
+  An old chapter 1 save keeps everything and opens chapter 2 directly.
 
 It is made for Mobile Safari on an iPhone SE (375×667), but it works in any
 modern browser. Plain JavaScript and a `<canvas>`, built with Vite. All
@@ -70,10 +80,21 @@ the first screen until it is closed.
 - Progress is saved in the browser only (`localStorage`). Safari can clear
   it if the site is not used for weeks, unless the game is added to the
   home screen. There is no sync between phones.
-- Music is four short loops shared between the rooms, not one per room.
+- Music is six short loops shared between the rooms, not one per room.
 - Made for portrait phones. On a big screen it shows a phone-sized column.
 - iOS: sound starts after the first tap. The game asks iOS to play sound even
   with the silent switch on, but older iOS versions (before 16.4) follow the
   switch.
 - The house map shows the rooms as places to roam freely; the rooms
   themselves are separate screens, not one connected house.
+
+## For the parent: the secret (spoiler)
+
+Every papana (guinea pig dropping) counts, in missions and in free roaming.
+Free roaming shows a counter ("PAPANAT") and each room's record, and the
+house map shows the records. Taco's HAHMOT card shows the total. At **1000
+papanat** the secret hat **Papanakruunu** unlocks (it is not part of the 48
+hearts). Taco has endless papanat, so that's the way to go. After the
+finale, every room in free roaming has Christmas lights, and the back garden
+is snowy once chapter 2 is open.
+

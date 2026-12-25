@@ -3,29 +3,42 @@
 import { Pix, pHeart } from '../art/pix.js';
 import { pigSprite, heartSprite } from '../art/sprites.js';
 
-let bgCache = null;
-function background() {
-  if (bgCache) return bgCache;
-  const P = new Pix(120, 247, '#47956c');
-  for (let y = 6; y < 247; y += 12) P.rect(0, y, 120, 1, '#3d8560');
-  P.rect(0, 0, 10, 247, '#2f6b4f'); P.rect(110, 0, 10, 247, '#2f6b4f');
-  // the kid, seen from the front, cropped at the chest: striped shirt, jeans lap
-  P.rect(24, 0, 72, 118, '#e9c46a');
-  for (let y = 4; y < 118; y += 8) P.rect(24, y, 72, 3, '#d9584a');
-  P.rect(24, 0, 2, 118, '#c9952a'); P.rect(94, 0, 2, 118, '#c9952a');
-  P.rect(10, 20, 15, 80, '#e9c46a'); P.rect(95, 20, 15, 62, '#e9c46a');
-  for (let y = 24; y < 100; y += 8) { P.rect(10, y, 15, 3, '#d9584a'); if (y < 82) P.rect(95, y, 15, 3, '#d9584a'); }
+const bgCache = {};
+function background(xmas = false) {
+  if (bgCache[xmas]) return bgCache[xmas];
+  const P = new Pix(120, 247, xmas ? '#3e3158' : '#47956c');
+  if (xmas) {
+    for (let y = 6; y < 247; y += 12) P.rect(0, y, 120, 1, '#463a64');
+    // only the side strips show beside the kid: a narrow snowy window on the
+    // left, the edge of the decorated tree on the right
+    P.rect(0, 52, 10, 50, '#e9e1f7'); P.rect(0, 54, 8, 46, '#1f2f57'); P.rect(0, 90, 8, 10, '#dfe9f3'); P.rect(0, 76, 10, 2, '#e9e1f7');
+    [[1, 58], [5, 63], [2, 70], [6, 82], [3, 86], [5, 72]].forEach(([x, y]) => P.set(x, y, '#ffffff'));
+    [[48, 72], [64, 94], [82, 118]].forEach(([top, base]) => P.poly([[118, top], [104, base], [132, base]], '#2f6b3a'));
+    P.rect(114, 118, 6, 10, '#5b3519');
+    [[115, 60], [112, 70], [117, 80], [111, 90], [116, 100], [113, 110], [118, 114]].forEach(([x, y], i) => P.rect(x, y, 2, 2, ['#ff5d5d', '#ffe14d', '#7fe0ff', '#ff8fb1'][i % 4]));
+  } else {
+    for (let y = 6; y < 247; y += 12) P.rect(0, y, 120, 1, '#3d8560');
+    P.rect(0, 0, 10, 247, '#2f6b4f'); P.rect(110, 0, 10, 247, '#2f6b4f');
+  }
+  // the kid, seen from the front, cropped at the chest: striped shirt (a
+  // Christmas sweater on Christmas morning), jeans lap
+  const [shirt, stripe, edge] = xmas ? ['#c9372b', '#f1ece2', '#9a2a20'] : ['#e9c46a', '#d9584a', '#c9952a'];
+  P.rect(24, 0, 72, 118, shirt);
+  for (let y = 4; y < 118; y += 8) { if (xmas) { for (let x = 26; x < 94; x += 6) P.rect(x, y + ((x / 6) % 2), 2, 2, stripe); } else P.rect(24, y, 72, 3, stripe); }
+  P.rect(24, 0, 2, 118, edge); P.rect(94, 0, 2, 118, edge);
+  P.rect(10, 20, 15, 80, shirt); P.rect(95, 20, 15, 62, shirt);
+  for (let y = 24; y < 100; y += 8) { P.rect(10, y, 15, 3, stripe); if (y < 82) P.rect(95, y, 15, 3, stripe); }
   P.rect(12, 112, 96, 30, '#3f6fb5'); P.rect(12, 112, 96, 3, '#5585cc'); P.rect(59, 112, 2, 30, '#2f5590');
   P.ellipse(30, 141, 18, 4, '#3f6fb5'); P.ellipse(90, 141, 18, 4, '#3f6fb5');
   P.rect(16, 142, 34, 105, '#35619f'); P.rect(70, 142, 34, 105, '#35619f'); P.rect(16, 142, 3, 105, '#4a7cc0'); P.rect(70, 142, 3, 105, '#4a7cc0');
   P.rect(50, 142, 20, 105, '#2f6b4f');
   P.rect(24, 110, 72, 3, '#2f5590'); P.rect(57, 109, 6, 5, '#c9952a');
   // left hand resting on the lap
-  P.ellipse(24, 112, 8, 5, '#e8b48c'); P.rect(18, 113, 12, 2, '#c98f66'); P.rect(10, 100, 15, 8, '#e9c46a');
+  P.ellipse(24, 112, 8, 5, '#e8b48c'); P.rect(18, 113, 12, 2, '#c98f66'); P.rect(10, 100, 15, 8, shirt);
   // right sleeve
-  P.rect(95, 82, 15, 10, '#e9c46a');
-  bgCache = P.toCanvas();
-  return bgCache;
+  P.rect(95, 82, 15, 10, shirt);
+  bgCache[xmas] = P.toCanvas();
+  return bgCache[xmas];
 }
 
 let handCache = null;
@@ -39,11 +52,11 @@ function hand() {
 }
 
 // pigs: [{name, hat}]; t: seconds since the scene started; offY: scene y offset
-export function drawReward(g, viewH, pigs, t, offY, hearts = 3) {
+export function drawReward(g, viewH, pigs, t, offY, hearts = 3, xmas = false) {
   g.setTransform(1, 0, 0, 1, 0, 0);
-  g.fillStyle = '#47956c';
+  g.fillStyle = xmas ? '#3e3158' : '#47956c';
   g.fillRect(0, 0, 120, viewH);
-  g.drawImage(background(), 0, offY);
+  g.drawImage(background(xmas), 0, offY);
   const pet = Math.sin(t * 4);
   const breathe = Math.round((Math.sin(t * 2.2) + 1) / 2);
   if (pigs.length === 1) {

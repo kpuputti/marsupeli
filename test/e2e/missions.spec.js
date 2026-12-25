@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { trackErrors, open } from './helpers.js';
+import { trackErrors, open, startFromIntro } from './helpers.js';
 
 // Bot routes through the debug hook. Each returns after the mission is won.
 const ROUTES = {
@@ -49,6 +49,8 @@ const ROUTES = {
   voikukkajahti: () => window.__marsu.bot('voikukkajahti'),
   kotiin: () => window.__marsu.bot('kotiin'),
 };
+// chapter 2 has a bot per mission
+const CH2 = ['koputus', 'nuuskija', 'liukas', 'aarre', 'lumiukko', 'sokkelo', 'porkkanat', 'jouluaamu'];
 
 async function playMission(page, id, { hearts = 3, hat, room, pig } = {}) {
   const errors = trackErrors(page);
@@ -78,7 +80,7 @@ test('mission 1 can be started from the intro with a real tap, and the goal is n
   await open(page);
   await page.getByText('Aloita seikkailu').click();
   await page.locator('.mrow.now').click();
-  await page.getByText('Aloita ▸').click();
+  await startFromIntro(page);
   await expect(page.locator('.hud .m-title')).toContainText('Heinävarkaus');
   // the hay (goal) is visible above the controls when you walk near it
   await page.evaluate(() => { __marsu.walkTo(40, 150); });
@@ -133,30 +135,40 @@ test('mission 8 finale bot playthrough: all three home, the tonttu hat and the s
   await expect(page.locator('.swap')).toHaveCount(0);
 });
 
-test('all 8 missions in order from a fresh save, through the menus', async ({ page }) => {
-  test.setTimeout(120000);
+test('all 16 missions in order from a fresh save, through the menus', async ({ page }) => {
+  test.setTimeout(240000);
   const errors = trackErrors(page);
   await open(page);
   await page.getByText('Aloita seikkailu').click();
   await page.locator('.mrow.now').click();
-  const ids = await page.evaluate(() => __marsu.missions());
+  const ids = (await page.evaluate(() => __marsu.missions())).filter((id) => ROUTES[id] || CH2.includes(id));
+  expect(ids.length).toBe(16);
   for (const [i, id] of ids.entries()) {
-    await page.getByText('Aloita ▸').click();
+    await startFromIntro(page);
     await expect(page.locator('.hud')).toBeVisible();
     expect(await page.evaluate(() => __marsu.app.world.mission.id)).toBe(id);
     await page.evaluate(() => __marsu.setSeed(1));
-    await page.evaluate(`(${ROUTES[id].toString()})()`);
+    if (ROUTES[id]) await page.evaluate(`(${ROUTES[id].toString()})()`);
+    else await page.evaluate((x) => __marsu.bot(x), id);
     await expect(page.locator('.reward-box')).toBeVisible();
     const st = await page.evaluate(() => __marsu.state());
+    if (id === 'kotiin') {
+      // halfway: chapter 1 done
+      const s1 = st.save;
+      expect(Object.keys(s1.hearts).length).toBe(8);
+      expect(s1.rooms.length).toBe(10);
+      expect(s1.met.length).toBe(4);
+    }
     // the bot gets caught once by Pilli with Toto, and in the finale
     expect(st.reward.hearts, id).toBeGreaterThanOrEqual(['kotiin', 'leikkitunti'].includes(id) ? 2 : 3);
     if (i < ids.length - 1) await page.locator('[data-next]').click();
   }
   const save = await page.evaluate(() => __marsu.state().save);
-  expect(Object.keys(save.hearts).length).toBe(8);
-  expect(save.rooms.length).toBe(9);
-  expect(save.hats.length).toBe(9);
-  await page.getByText('Talo ▸').click();
-  await expect(page.locator('.map-room.open')).toHaveCount(9);
+  expect(Object.keys(save.hearts).length).toBe(16);
+  expect(save.rooms.length).toBe(17);
+  expect(save.met.length).toBe(6);
+  expect(save.hats).toContain('poro');
+  await page.evaluate(() => __marsu.goto('map'));
+  await expect(page.locator('.map-room.open')).toHaveCount(17);
   expect(errors).toEqual([]);
 });

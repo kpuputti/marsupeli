@@ -10,6 +10,8 @@ export default {
   top: 60,
   bottom: BOTTOM,
   bounds: { x: 6, y: 104, w: 108, h: BOTTOM - 4 - 104 },
+  // Toopertti's window: x, his sill height on the wall, and where pets gather below
+  windows: [{ x: 94, wy: 90, fy: 110 }],
   music: 'lastenhuone',
   solids: [
     { x: 4, y: 104, w: 38, h: 27 }, // bed

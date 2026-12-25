@@ -248,3 +248,207 @@ commit, `gh stack push`.
 
 Never cut: any of the 8 missions, lap time with hearts, hats, saving, sound
 effects, the pet behaviours, and working on an iPhone SE in Safari.
+
+---
+
+# Chapter 2 (Luku 2) build plan
+
+Added 2026-12-25. The spec is the "Luku 2" section at the top of
+`storyboard/index.html` (`storyboard/chapter2.js` holds the mission data,
+the character facts, the scenes and the screens; `storyboard/art.js` holds
+`simoSide`, `tooperttiSide` and the new hats). Milestones M12–M22 continue
+the numbering above. Work on branch `kpuputti/chapter-2`.
+
+## Decided with the user (2026-12-25)
+
+- Chapter 1 is summer and autumn, chapter 2 is winter and ends on Christmas
+  morning. Chapter 2 opens when mission 8 has at least 1♥.
+- Simo's sniff **freezes** a guinea pig for 2 s.
+- Mission 13 has a **KYLMÄ** (cold) meter.
+- All 8 missions and places as storyboarded.
+- Simo and Toopertti also visit chapter 1 rooms in free roaming once met.
+- The kids already have **all 24♥** in chapter 1. So chapter 2's 3♥ must
+  take real skill (but 1♥ stays easy), and their existing saves must load
+  with everything intact.
+- The kids love roaming with Taco and filling a room with papanat. Lean into
+  it: see "Papana fun" in M19.
+
+## Chapter 2 rules (from the storyboard)
+
+- **Simo** (`world/pets/simo.js`): walks to the nearest animal he hasn't
+  sniffed in the last ~8 s (guinea pigs and pets; papanat don't interest
+  him). Sniffing a guinea pig freezes it 2 s ("nuuh nuuh"), then he trails it
+  ~3 s. Sniffing a dog makes both stop ~3 s; Pilli plays with him ~3 s;
+  Pulla hisses ("SSSH!") and he goes shy. Shy (VINGU!, POMOTA, Pulla's hiss,
+  a Toopertti knock nearby): runs to the nearest hide spot, peeks out, ~5 s.
+  Loses interest in a hidden guinea pig. Never freezes a pig twice in a row
+  without a 4 s gap (no freeze-lock).
+- **Toopertti** (`world/pets/toopertti.js`): outside a room's windows. A ♪
+  chirp shows the next window ~2 s ahead, then "KOP KOP KOP". Each knock
+  draws indoor pets to that window ~4 s (dogs bark at it, Pilli jumps onto
+  the sill, Simo hides). Toto's VINGU! makes him answer "ti-ti-tyy!" and fly
+  to the window nearest Toto. Outdoors he flies, lands, pecks food and can
+  take an item left on the ground. Indoors (finale) he flies a loop through
+  the room and every pet chases him.
+- **Sliding** (kylpyhuone): on wet tiles velocity carries on with low
+  friction; bath mats are normal ground. Must never let a pig get stuck in a
+  wall or corner.
+- **Darkness** (ullakko): reuse the under-the-sofa light circle, plus
+  moonlight beams. The objective sparkle stays visible through the dark.
+- **Snow** (etupiha): deep snow 55% speed, trodden paths 100%, the pig's own
+  tracks become path after 2 passes. **KYLMÄ** fills outside (faster in deep
+  snow) and drains on the doormat/porch. Full = shivering: slow like MÄRKÄ
+  and a hint "Lämmittele ovimatolla!". Never a loss on its own.
+- **Pulling carrots** (kellari): stand still next to a carrot for 2 s with a
+  progress ring; moving or being herded cancels it.
+- **Hearts:** same rule (1♥ finish, +1 per bonus), but chapter 2 bonuses are
+  stricter. Set each time bonus at about 1.4× the bot's time, and check that
+  a careful human can still make it.
+
+## Chapter 2 milestones
+
+Each one ends as before: `npm test` and `npm run test:e2e` green, phone-size
+screenshots compared with the storyboard, no console errors, `PROGRESS.md`
+updated, commit, `git push`.
+
+### M12 · Groundwork: save v2, 16 missions, new screens
+- Save v2: add `met` (pets met) and `papanat` stats. Migrate v1 saves: keep
+  everything, fill `met` from the missions already played. Keep the
+  `marsupeli-save` key. Unit-test the migration with a real chapter-1-complete
+  save (all 24♥, all hats, all rooms) and with odd and broken saves.
+- `meta.js`: missions 9–16, chapters, new room ids, the new hats, the golden
+  star at 48♥ (golden hat stays at 24♥), the character facts (CHARS).
+- Art: port `simoSide` (walk and sniff poses), `tooperttiSide` (perched and
+  flying), the new hats. 2-frame walk/flap animation.
+- Screens:
+  - mission list with Luku 1 / Luku 2 tabs (opens on the chapter with the
+    next mission)
+  - house map v2 (attic, cellar, garage, yards; scrolls if short)
+  - HAHMOT grid + detail (browse ◀ ▶), button on the main menu
+  - "UUSI TUTTAVUUS!" card before the first mission with a new pet
+  - wardrobe with 19 hats
+- First push: `git push -u origin kpuputti/chapter-2`, then one draft PR
+  (`gh pr create --draft`) with title and description per the user's
+  template.
+- **Done when:** unit tests for save v2 pass, E2E opens every new screen
+  from a fresh save and from a chapter-1-complete save, chapter 2 is locked
+  until mission 8 is done, and the draft PR exists.
+
+### M13 · Simo and Toopertti behaviours
+- `simo.js` and `toopertti.js` with state machines as in "Chapter 2 rules".
+  Window positions per room (`windows: [...]` in room data).
+- Hook into the other pets: dogs stop for Simo, Pilli plays, Pulla hisses;
+  knocks pull Tikva, Taika, Pilli and Pulla (Pulla only lifts her head).
+- **Done when:** unit tests for every state and transition pass (including
+  freeze cooldown, shy, knock attraction, VINGU calling Toopertti), and a
+  test room shows both behaving in free roam.
+
+### M14 · Missions 9–10
+- **9 Kuka koputtaa?** (Toto, lasikuisti): 4 seeds, Pilli, Toopertti.
+- **10 Nuuskija** (Taco, työhuone): heinäkuutiot under the desk, Simo, Pulla.
+- New rooms: lasikuisti, työhuone. One commit per mission.
+- **Done when:** a bot wins each with 3♥, a sloppy bot still gets 1♥, and the
+  fun checklist passes.
+
+### M15 · Missions 11–12
+- **11 Liukas lattia** (Chico, kylpyhuone): sliding, bath mats, 3 cucumber
+  slices to the laundry basket, MAHA, Taika, Simo.
+- **12 Ullakon aarre** (any, ullakko): darkness, 3 ornaments, Pilli ambushes
+  from boxes, Simo trailing.
+- **Done when:** as M14, plus a unit test that sliding never ends inside a
+  solid and a fuzz run that never gets stuck in a corner.
+
+### M16 · Missions 13–14
+- **13 Lumiukon nenä** (Toto, etupiha): snow speeds, tracks, KYLMÄ, the
+  race with Toopertti for the carrot nose, Taika bumps.
+- **14 Autotallin sokkelo** (Taco, autotalli): maze, all three dogs, there
+  and back.
+- **Done when:** as M14.
+
+### M17 · Mission 15, Kellarin porkkanat
+- Chico, kellari: pull 5 carrots (2 s still each), Tikva patrol, Toopertti
+  knocks at the cellar window, Pulla on the pipes, MAHA.
+- **Done when:** as M14.
+
+### M18 · Mission 16, Jouluaamu (finale 2)
+- All three pigs, VAIHDA, 3:00 timer and lose screen, 3 presents under the
+  tree, Toopertti loose indoors, every pet chasing him.
+- Reward: Christmas lap for all three (tree in the background, snow outside),
+  confetti and snow.
+- **Done when:** the bot wins, losing at 0:00 shows the retry screen, and it
+  feels like a finale.
+
+### M19 · Free roaming, sound and papana fun
+- Free roam in all new places. Simo and Toopertti visit old rooms once met
+  (Toopertti at windows). Back garden in winter once chapter 2 is open
+  (mission 7 replay stays summer). After the finale the house stays decorated.
+- **Papana fun:** a papana counter in free roam ("PAPANAT 137"), a per-room
+  record shown on the house map, a total on Taco's HAHMOT card, and a secret
+  hat **Papanakruunu** at 1000 papanat total (counted everywhere; not in the
+  48♥). Make sure a room full of papanat stays fast (see M21).
+- Sounds: kop kop, ti-ti-tyy, Simo's sniff and shy whine, Pulla's hiss,
+  sliding, snow crunch, shivering, carrot pull pop, Christmas jingle. A
+  winter music loop and a Christmas loop.
+- **Done when:** unit tests map the new events to sounds; E2E checks the
+  papana counter, the record on the map and the secret hat unlock.
+
+### M20 · Difficulty and fun pass
+- For each of missions 9–16: bot time, then set the time bonus (~1.4×) and
+  the other bonus so 3♥ takes skill. Check with a "careful kid" bot (slower,
+  some mistakes) that 2♥ is common and 3♥ reachable.
+- Fun checklist again for all 16 missions. Hints for each new mechanic the
+  first time it appears.
+- **Done when:** a table of bot times, bonus limits and results for every
+  mission is in `DECISIONS.md`.
+
+### M21 · Verification and bug hunt (extensive)
+Do all of these. Log each finding and fix in `DECISIONS.md` ("Bug hunt 2:").
+- **Fresh-eyes reviews:** spawn separate review agents (not anchored on your
+  own reading) for: (1) simulation and pets, (2) missions 9–16 win/lose and
+  hearts, (3) screens, saving and migration, (4) audio, offline and Safari
+  details. Verify each finding before fixing. Also run `/code-review high`
+  on the branch diff.
+- **Fuzz:** extend `fuzz.test.js` to every new mission and room: long random
+  play must never throw, never put a character inside a solid, never freeze
+  forever, and every timer and meter stays in range.
+- **Recovery runs:** for each new mission, 20+ seeds of random play followed
+  by the bot; the bot must still win (find soft-locks).
+- **Edge cases to test on purpose:** Simo freezes you while Tikva herds;
+  a knock while Tikva sniffs a papana; VINGU while Simo is shy; sliding into
+  a corner at full speed; KYLMÄ full while MÄRKÄ; pulling a carrot when the
+  timer or a herd interrupts; switching pig mid-carry in the finale;
+  Toopertti taking the last item; pausing, reloading and backgrounding
+  mid-mission; finishing at exactly 0:00.
+- **Saves:** a real chapter-1-complete v1 save loads with all hearts, hats,
+  rooms and the worn hats; chapter 2 is open; no "new friend" pop-ups for
+  old pets; hand-edited and broken saves don't crash.
+- **Kid play:** a "kid" bot per room that drops papanat non-stop with Taco
+  for 10 minutes. 2000+ papanat in one room: frame time stays fine on 4×
+  CPU throttling (Chrome performance trace), saving stays small.
+- **Full playthroughs:** all 16 missions in order through the menus from a
+  fresh save, and missions 9–16 from a chapter-1-complete save, on WebKit
+  iPhone SE.
+- **Device details:** layouts at 375×550 and 375×667 for every new screen,
+  landscape message, mute, the service worker caching all new assets
+  (offline E2E), no console errors anywhere, a 30-minute soak in free roam
+  without memory growth.
+- **Done when:** every item above is done, all tests green, and the bug list
+  in `DECISIONS.md` has no open items (or each open one has a reason).
+
+### M22 · Final check and hand-off
+- README: chapter 2, the papana secret (as a spoiler note for the parent).
+- Update the draft PR description (only the `## 🤖` section).
+- Morning summary at the top of `PROGRESS.md`: what's done, what was cut,
+  what to playtest. Then stop the `/loop` (ScheduleWakeup with `stop: true`).
+
+## Chapter 2 cut list (cut from the top)
+
+1. The Christmas music loop (reuse the winter loop).
+2. Per-room papana records on the map (keep the counter and the secret hat).
+3. Toopertti visiting chapter 1 rooms (Simo still visits).
+4. Winter look for the back garden in free roam.
+5. The "careful kid" bot (keep the fast bot plus manual timing).
+
+Never cut: any of missions 9–16, Simo, Toopertti, the HAHMOT screen, the
+"new friend" card, the cold meter, existing saves loading intact, and the
+M21 bug hunt.

@@ -18,6 +18,17 @@ export function walkTo(world, x, y, step, maxSteps = 1800, near = 2.5, avoid = n
     const d = Math.hypot(dx, dy) || 1;
     const sp = Math.min(1, d / 3 + 0.25);
     dx = (dx / d) * sp; dy = (dy / d) * sp;
+    if (world.room.slippery) {
+      // on wet tiles steer the velocity: brake before the goal and corners
+      const full = pig.speed * (pig.wet > 0 ? 0.5 : 1) * (pig.ache ? 0.55 : 1);
+      const left = path.length > 1 ? Math.min(Math.hypot(x - pig.x, y - pig.y), d + 6) : d;
+      const want = Math.min(full, left * 2.4 + 3);
+      const vx = (dx / sp) * want, vy = (dy / sp) * want;
+      dx = (vx + (vx - pig.vx) * 1.2) / full; dy = (vy + (vy - pig.vy) * 1.2) / full;
+      const m = Math.hypot(dx, dy);
+      if (m > 1) { dx /= m; dy /= m; }
+      if (m < 0.16) { dx *= 0.16 / (m || 1); dy *= 0.16 / (m || 1); }
+    }
     // wiggle when stuck
     if (still > 20) { dx += Math.sin(steps) * 0.8; dy += Math.cos(steps) * 0.8; if (still > 40) { path = null; still = 0; } }
     step({ x: dx, y: dy });

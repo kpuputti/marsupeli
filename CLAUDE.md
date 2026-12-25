@@ -23,14 +23,14 @@ their guinea pigs Toto, Chico and Taco. It must be done by Christmas Eve
 - Never stop to ask the user a question. The user is asleep. Make the most
   reasonable call, write it down in `DECISIONS.md` (one line: what, why), and
   carry on. Only stop for something truly destructive or outside this repo.
-- Work through `PLAN.md` milestones in order. A milestone is done only when
+- Work through `PLAN.md` milestones in order (chapter 2: M12–M22). A milestone is done only when
   its "done when" list passes, including the tests.
 - After each milestone:
   1. Run `npm test` (unit) and `npm run test:e2e` (Playwright WebKit as
      iPhone SE). Both must pass.
   2. Take phone-size screenshots of the new screens with the chrome-devtools
      MCP, compare them with the storyboard, and check the console for errors.
-  3. Update `PROGRESS.md`, commit, and push with `gh stack push`.
+  3. Update `PROGRESS.md`, commit, and `git push`.
 - Commit often, at least once per milestone. End commit messages with the
   `Co-Authored-By` line from the harness.
 - If something is stuck for more than ~30 minutes, write the problem in
@@ -44,14 +44,16 @@ their guinea pigs Toto, Chico and Taco. It must be done by Christmas Eve
 
 ## Git and GitHub
 
-- Work on branch `kpuputti/game`. It is stacked on `kpuputti/storyboard`
-  (PR #1) with `gh stack`.
-- The user has approved creating one draft PR for `kpuputti/game`: run
-  `gh stack submit --auto` (never `--open`), then set the title and
-  description with `gh pr edit`, following the template in the user's global
-  CLAUDE.md. Never mark it ready and never merge.
-- Don't make the repo public and don't enable GitHub Pages; the user does
-  that. Do prepare everything so it works once they do.
+- Chapter 1 (M0–M11) is merged to `main`. Chapter 2 (M12–M22 in `PLAN.md`)
+  is on branch `kpuputti/chapter-2`, branched from `main` (not stacked).
+- After each milestone, `git push` the branch (`git push -u origin
+  kpuputti/chapter-2` the first time).
+- The user has approved one draft PR for `kpuputti/chapter-2`: create it
+  with `gh pr create --draft`, then set the title and description following
+  the template in the user's global CLAUDE.md. Never mark it ready and never
+  merge. When updating the description, only change the `## 🤖` section.
+- Don't make the repo public and don't change GitHub Pages settings; the
+  user does that.
 
 ## Tech
 
