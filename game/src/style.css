@@ -218,12 +218,15 @@ html.zoomed, html.zoomed * { touch-action: manipulation !important; }
 @keyframes shake { 25% { transform: translateX(-3px); } 75% { transform: translateX(3px); } }
 .hatnote { margin-top: 10px; text-align: center; color: #ff8fb1; font-size: 13px; display: flex; gap: 6px; justify-content: center; align-items: center; flex-wrap: wrap; }
 .wardrobe .sel-btn { margin-top: auto; }
+.wardrobe .preview { height: 124px; } .wardrobe .preview .big-pig canvas { width: 170px; }
+.hatnote + .hatnote { margin-top: 2px; }
 
 /* ---------- house map ---------- */
 .map-screen { display: flex; flex-direction: column; }
 .map-head { margin-bottom: 8px; background: #1d1b33; border: 3px solid #8a74b3; box-shadow: 0 0 0 3px #0b0a14; padding: 4px 10px; }
 /* sized from the width and the height left over, so the map never gets squashed */
-.map-wrap { position: relative; width: min(100%, 330px, calc((100dvh - 250px) * 120 / 212)); margin: 0 auto; aspect-ratio: 120 / 212; flex: none; }
+/* v2 map is taller; on short screens it keeps a readable size and the screen scrolls */
+.map-wrap { position: relative; width: max(250px, min(100%, 330px, calc((100dvh - 250px) * 120 / 210))); max-width: 100%; margin: 0 auto; aspect-ratio: 120 / 210; flex: none; }
 .map-wrap .map-cv, .map-wrap .map-cv canvas { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; display: block; }
 .map-room { position: absolute; background: transparent; border: 0 !important; padding: 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; padding-bottom: 2px; }
 .map-room .mr-name { font-size: 11px; color: #8a74b3; text-shadow: 1px 1px 0 #0b0a14; }
@@ -243,3 +246,39 @@ html.zoomed, html.zoomed * { touch-action: manipulation !important; }
   #rotate { display: flex; position: fixed; inset: 0; z-index: 100; flex-direction: column; align-items: center; justify-content: center; gap: 12px; background: #1b1630; color: #ffe14d; font-size: 20px; text-align: center; padding: 16px; }
   #rotate .rot-ic { font-size: 44px; }
 }
+
+/* ---------- chapter 2 screens ---------- */
+.row-btns.three .small-btn { padding: 8px 4px; font-size: 14px; }
+.chapter-tabs { margin: 6px 0 10px; }
+.chapter-tabs .tab { font-size: 14px; padding: 4px 8px; }
+.ch-note { text-align: center; color: #c9bfff; font-size: 13px; margin: -4px 0 8px; }
+.mrow .mt small.dif { display: block; color: #ff9d3c; font-size: 9px; letter-spacing: 1px; line-height: 1; }
+.chsec { color: #8a74b3; font-size: 12px; letter-spacing: 1px; margin: 10px 0 4px; }
+.chgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.chc { position: relative; display: flex; flex-direction: column; align-items: center; padding: 4px 2px 5px; background: #1d1b33; border: 3px solid #3e3158 !important; color: #c9bfff; }
+.chc .cha { height: 52px; display: grid; place-items: end center; }
+.chc .cha canvas { zoom: 2; image-rendering: pixelated; display: block; }
+.chc b { color: #ffe14d; font-weight: 400; font-size: 14px; line-height: 1.1; margin-top: 2px; }
+.chc small { font-size: 10px; color: #c9bfff; }
+.chc.locked b { color: #5c4a7d; } .chc.locked small { color: #8a74b3; }
+.chc.new::after { content: 'UUSI'; position: absolute; top: 2px; right: 3px; font-size: 9px; background: #7fe0ff; color: #1d1b33; padding: 0 3px; }
+.chc.shake { animation: shake .3s; }
+.chars .sel-btn { margin-top: auto; }
+.char-preview { height: 130px; }
+.char-preview canvas { zoom: 3; image-rendering: pixelated; display: block; }
+.chdl { margin: 8px 0 0; font-size: 13px; line-height: 1.25; }
+.chdl dt { color: #7fe0ff; font-size: 11px; letter-spacing: 1px; margin-top: 6px; }
+.chdl dd { margin: 0; color: #f1ece2; }
+.chnav { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-top: 10px; color: #8a74b3; font-size: 13px; }
+.chnav .small-btn { padding: 6px 8px; font-size: 13px; }
+.chd .sel-btn { margin-top: auto; }
+.friend { justify-content: center; }
+.friend-pop { background: #1d1b33; border: 4px solid #7fe0ff; box-shadow: 0 0 0 4px #0b0a14; padding: 12px 14px; text-align: center; }
+.friend-pop .m-kicker { color: #7fe0ff; font-size: 16px; letter-spacing: 1px; }
+.fp-art { height: 150px; display: grid; place-items: center; }
+.fp-art canvas { zoom: 3; image-rendering: pixelated; display: block; }
+.fp-sp { color: #c9bfff; font-size: 13px; }
+.fp-txt { margin-top: 8px; font-size: 14px; color: #f1ece2; line-height: 1.25; }
+.fp-tip { margin-top: 6px; font-size: 13px; color: #ffe14d; line-height: 1.25; }
+.fp-foot { margin-top: 6px; font-size: 11px; color: #8a74b3; }
+@media (max-height: 600px) { .hs { height: 44px; } .preview { height: 120px; } .char-preview { height: 104px; } .fp-art { height: 96px; } }

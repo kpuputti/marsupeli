@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { trackErrors, open } from './helpers.js';
+import { trackErrors, open, startFromIntro } from './helpers.js';
 
 // Bot routes through the debug hook. Each returns after the mission is won.
 const ROUTES = {
@@ -78,7 +78,7 @@ test('mission 1 can be started from the intro with a real tap, and the goal is n
   await open(page);
   await page.getByText('Aloita seikkailu').click();
   await page.locator('.mrow.now').click();
-  await page.getByText('Aloita ▸').click();
+  await startFromIntro(page);
   await expect(page.locator('.hud .m-title')).toContainText('Heinävarkaus');
   // the hay (goal) is visible above the controls when you walk near it
   await page.evaluate(() => { __marsu.walkTo(40, 150); });
@@ -133,15 +133,15 @@ test('mission 8 finale bot playthrough: all three home, the tonttu hat and the s
   await expect(page.locator('.swap')).toHaveCount(0);
 });
 
-test('all 8 missions in order from a fresh save, through the menus', async ({ page }) => {
+test('chapter 1 missions in order from a fresh save, through the menus', async ({ page }) => {
   test.setTimeout(120000);
   const errors = trackErrors(page);
   await open(page);
   await page.getByText('Aloita seikkailu').click();
   await page.locator('.mrow.now').click();
-  const ids = await page.evaluate(() => __marsu.missions());
+  const ids = (await page.evaluate(() => __marsu.missions())).filter((id) => ROUTES[id]);
   for (const [i, id] of ids.entries()) {
-    await page.getByText('Aloita ▸').click();
+    await startFromIntro(page);
     await expect(page.locator('.hud')).toBeVisible();
     expect(await page.evaluate(() => __marsu.app.world.mission.id)).toBe(id);
     await page.evaluate(() => __marsu.setSeed(1));
@@ -154,9 +154,11 @@ test('all 8 missions in order from a fresh save, through the menus', async ({ pa
   }
   const save = await page.evaluate(() => __marsu.state().save);
   expect(Object.keys(save.hearts).length).toBe(8);
-  expect(save.rooms.length).toBe(9);
+  // chapter 1's 8 rooms + the sauna and the glass veranda (chapter 2 opens)
+  expect(save.rooms.length).toBe(10);
   expect(save.hats.length).toBe(9);
-  await page.getByText('Talo ▸').click();
-  await expect(page.locator('.map-room.open')).toHaveCount(9);
+  expect(save.met.length).toBe(4);
+  await page.evaluate(() => __marsu.goto('map'));
+  await expect(page.locator('.map-room.open')).toHaveCount(10);
   expect(errors).toEqual([]);
 });

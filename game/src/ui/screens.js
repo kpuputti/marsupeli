@@ -1,13 +1,14 @@
 // Menu screens (DOM over the canvas), styled like the storyboard's pixel screens.
 import { MISSIONS } from '../missions/index.js';
-import { CAST, STATS, ROOM_NAMES } from '../missions/meta.js';
+import { CAST, STATS, ROOM_NAMES, CHAPTERS } from '../missions/meta.js';
 import { HATS } from '../art/figures.js';
 import { pigPortrait, pigHead, hatSprite, heartSprite } from '../art/sprites.js';
-import { isUnlocked, totalHearts, ALL_HEARTS, reset as resetSave } from '../save.js';
+import { isUnlocked, totalHearts, ALL_HEARTS, reset as resetSave, newFriends } from '../save.js';
 import { drawReward, rewardTexts } from './rewardScene.js';
 import { fmt } from './hud.js';
 import { audio } from '../audio/audio.js';
 import { HAT_ORDER, wardrobeScreen, mapScreen } from './extra.js';
+import { charsScreen, charScreen, friendScreen } from './chars.js';
 
 const PIGS = ['toto', 'chico', 'taco'];
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -98,7 +99,7 @@ export class Screens {
       <div class="sel-logo">PUIPULAT</div>
       <div class="sel-title">Valitse marsu</div>
       <div class="cards">${cards}</div>
-      <div class="row-btns"><button class="small-btn" data-go="wardrobe">Hattukaappi</button><button class="small-btn" data-go="map">Talo</button></div>
+      <div class="row-btns three"><button class="small-btn" data-go="wardrobe">Hattukaappi</button><button class="small-btn" data-go="map">Talo</button><button class="small-btn" data-go="chars">Hahmot</button></div>
       <button class="sel-btn" data-go="missions">Aloita seikkailu ▸</button>
       ${showA2hs ? `<div class="a2hs"><button class="x" aria-label="Sulje">×</button><b>Vinkki:</b> Lisää peli Koti-valikkoon, niin edistyminen säilyy varmasti. Paina <span class="share">⎙</span> Jaa ja valitse <b>Lisää Koti-valikkoon</b>.</div>` : ''}
     `, 'sel select-screen');
@@ -113,30 +114,38 @@ export class Screens {
   }
 
   // ---------- mission list ----------
-  show_missions() {
+  // Two chapter tabs. Opens on the chapter with the next mission to play.
+  show_missions({ ch } = {}) {
     const app = this.app, s = app.save;
-    let firstOpen = -1;
+    const nextI = MISSIONS.findIndex((m, i) => isUnlocked(s, MISSIONS, i) && !s.hearts[m.id]);
+    const ch2open = isUnlocked(s, MISSIONS, CHAPTERS[1].first - 1);
+    if (!ch) ch = this.missionTab || (nextI >= 0 ? MISSIONS[nextI].ch : ch2open ? 2 : 1);
+    this.missionTab = ch;
+    const pips = (d) => `<small class="dif">${'●'.repeat(d)}${'○'.repeat(5 - d)}</small>`;
     const rows = MISSIONS.map((m, i) => {
+      if (m.ch !== ch) return '';
       const open = isUnlocked(s, MISSIONS, i);
       const h = s.hearts[m.id] || 0;
       const st = h > 0 ? 'done' : open ? 'now' : 'locked';
-      if (st === 'now' && firstOpen < 0) firstOpen = i;
       const hidden = st === 'locked' && !isUnlocked(s, MISSIONS, Math.max(0, i - 1));
       const icon = m.pig === 'all' ? '<span class="all3">×3</span>' : m.pig === 'any' ? '<span class="all3">?</span>' : canvasSlot(() => pigHead(m.pig, s.wearing[m.pig]), 'head');
       return `<button class="mrow ${st}" data-m="${i}" ${st === 'locked' ? 'disabled' : ''}>
         <span class="mn">${m.n}</span>
         <span class="mi">${hidden ? '<span class="all3">?</span>' : icon}</span>
-        <span class="mt"><b>${hidden ? '? ? ?' : m.title}</b><small>${hidden ? 'lukittu' : st === 'locked' ? 'lukittu · ' + m.pets : m.pets}</small></span>
+        <span class="mt"><b>${hidden ? '? ? ?' : m.title}</b><small>${hidden ? 'lukittu' : st === 'locked' ? 'lukittu · ' + m.pets : m.pets}</small>${hidden ? '' : pips(m.diff)}</span>
         <span class="mh">${st === 'done' ? heartsHtml(h, 13) : st === 'now' ? '<em>UUSI!</em>' : '<span class="lock">🔒︎</span>'}</span>
       </button>`;
     }).join('');
+    const tabs = CHAPTERS.map((c) => `<button class="tab${c.n === ch ? ' on' : ''}" data-ch="${c.n}">${c.name}${c.n === 2 && !ch2open ? ' 🔒︎' : ''}</button>`).join('');
     this.render(`
       <div class="topnav"><button class="back" data-go="select">◂</button><span class="total">${canvasSlot(() => heartSprite())} ${totalHearts(s)}/${ALL_HEARTS}</span></div>
       <div class="sel-logo">TEHTÄVÄT</div>
-      <div class="sel-title">Talon seikkailut</div>
+      <div class="tabs chapter-tabs">${tabs}</div>
+      ${ch === 2 && !ch2open ? '<div class="ch-note">Talvi alkaa, kun tehtävä 8 on tehty.</div>' : ''}
       <div class="mrows">${rows}</div>
     `, 'sel mlist');
     this.on('[data-go]', (el) => app.goto(el.dataset.go));
+    this.on('[data-ch]', (el) => this.show('missions', { ch: +el.dataset.ch }));
     this.on('[data-m]', (el) => app.goto('intro', { i: +el.dataset.m }));
     const now = this.root.querySelector('.mrow.now');
     now?.scrollIntoView?.({ block: 'nearest' });
@@ -170,7 +179,13 @@ export class Screens {
     `, 'sel intro');
     this.on('[data-go]', (el) => app.goto(el.dataset.go));
     this.on('[data-pig]', (el) => { s.lastPig = el.dataset.pig; app.persist(); this.show('intro', { i, pig: el.dataset.pig }); });
-    this.on('[data-start]', () => { if (!m.notReady) app.play(m.id, pigName); });
+    this.on('[data-start]', () => {
+      if (m.notReady) return;
+      // first time with a new pet: a card introduces them first
+      const ids = newFriends(s, m);
+      if (ids.length) app.goto('friend', { ids, then: () => app.play(m.id, pigName) });
+      else app.play(m.id, pigName);
+    });
   }
 
   // ---------- reward ----------
@@ -179,6 +194,7 @@ export class Screens {
     if (!r) return app.goto('missions');
     const { mission: m, result } = r;
     const i = MISSIONS.findIndex((x) => x.id === m.id);
+    const finale = m.pig === 'all';
     const next = MISSIONS[i + 1];
     const s = app.save;
     const pigs = r.pig.map((n) => ({ name: n, hat: s.wearing[n] }));
@@ -191,7 +207,7 @@ export class Screens {
     ].join('');
     const title = result.hearts === 3 ? 'Täydet sydämet!' : result.hearts === 2 ? 'Pääsit syliin!' : 'Syliin!';
     this.render(`
-      <div class="mission reward-top"><div class="m-kicker">${m.n === 8 ? 'FINAALI SUORITETTU!' : 'TEHTÄVÄ SUORITETTU!'}</div><div class="m-title">${m.title}</div><div class="m-obj">${m.n === 8 ? `Kaikki kolme ehtivät kotiin ennen lapsia! Hyvää joulua! Aika ${fmt(result.time)}.` : `${who} pääsi syliin rapsuteltavaksi. Aika ${fmt(result.time)}.`}</div></div>
+      <div class="mission reward-top"><div class="m-kicker">${finale ? 'FINAALI SUORITETTU!' : 'TEHTÄVÄ SUORITETTU!'}</div><div class="m-title">${m.title}</div><div class="m-obj">${m.rewardText ? `${m.rewardText} Aika ${fmt(result.time)}.` : finale ? `Kaikki kolme ehtivät kotiin ennen lapsia! Hyvää joulua! Aika ${fmt(result.time)}.` : `${who} pääsi syliin rapsuteltavaksi. Aika ${fmt(result.time)}.`}</div></div>
       <div class="reward-box">
         <div class="rw-hearts">${[0, 1, 2].map((k) => `<span class="rh" data-k="${k}">${canvasSlot(() => heartSprite('#3a3358'), 'heart h34')}</span>`).join('')}</div>
         <div class="rw-title">${title}</div>
@@ -299,6 +315,9 @@ export class Screens {
 
   show_wardrobe(p) { wardrobeScreen(this, p); }
   show_map(p) { mapScreen(this, p); }
+  show_chars(p) { charsScreen(this, p); }
+  show_char(p) { charScreen(this, p); }
+  show_friend(p) { friendScreen(this, p); }
 }
 
 export { HAT_ORDER, PIGS };

@@ -51,7 +51,7 @@ function problemsIn(w, secs, seed) {
 }
 
 describe('random play', () => {
-  for (const m of MISSIONS) {
+  for (const m of MISSIONS.filter((x) => !x.notReady)) {
     const pigsets = m.pig === 'all' ? [['toto', 'chico', 'taco']] : m.pig === 'any' ? [['toto'], ['chico'], ['taco']] : [[m.pig]];
     for (const names of pigsets) {
       it(`${m.id} with ${names.join('+')}`, () => {

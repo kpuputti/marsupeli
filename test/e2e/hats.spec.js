@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { trackErrors, open } from './helpers.js';
+import { trackErrors, open, startFromIntro } from './helpers.js';
 
 test('a hat picked in the wardrobe is saved and worn in play', async ({ page }) => {
   const errors = trackErrors(page);
@@ -21,7 +21,7 @@ test('a hat picked in the wardrobe is saved and worn in play', async ({ page }) 
   await page.evaluate(() => __marsu.goto('select'));
   await page.getByText('Aloita seikkailu').click();
   await page.locator('.mrow.now').click();
-  await page.getByText('Aloita ▸').click();
+  await startFromIntro(page);
   await expect(page.locator('.hud .m-title')).toContainText('Heinävarkaus');
   expect(await page.evaluate(() => __marsu.state().world.pigs[0].hat)).toBe('pipo');
   // tapping the worn hat again takes it off
@@ -40,7 +40,7 @@ test('the house map shows unlocked rooms, roams them, and the unlocks survive a 
   await page.evaluate(() => __marsu.goto('select'));
   await page.locator('[data-go=map]').click();
   await expect(page.locator('.map-room.open')).toHaveCount(2);
-  await expect(page.locator('.map-head .m-title')).toHaveText('2 / 9 aluetta auki');
+  await expect(page.locator('.map-head .m-title')).toHaveText('2 / 17 aluetta auki');
   // a locked room says which mission opens it
   await page.locator('.map-room[data-room=sauna]').click();
   await expect(page.locator('.toast')).toContainText('tehtävästä 8');

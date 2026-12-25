@@ -1,5 +1,5 @@
 // Sprite cache: figures are rasterised once into small canvases.
-import { pixelCells, PAL, pigFig, tikvaSide, taikaSide, pullaLying, pilliSitting, hatFig } from './figures.js';
+import { pixelCells, PAL, pigFig, tikvaSide, taikaSide, pullaLying, pilliSitting, simoSide, tooperttiSide, hatFig } from './figures.js';
 import { Pix, makeCanvas, rgbOf, spark } from './pix.js';
 
 const cache = new Map();
@@ -48,10 +48,29 @@ const PETFIG = {
   pulla: () => pullaLying(),
   pullaAwake: () => pullaLying({ open: true }),
   pilli: () => pilliSitting(),
+  simo: () => simoSide(),
+  simoWalk: () => legStep(simoSide()),
+  simoSniff: () => simoSide({ sniff: true }),
+  toopertti: () => tooperttiSide(),
+  tooFly: () => tooperttiSide({ fly: true }),
+  tooFlap: () => tooperttiSide({ fly: true, flap: true }),
 };
-const PETCOLS = { tikva: 29, taika: 34, pulla: 21, pullaAwake: 21, pilli: 15 };
+// Simo's walk frame: front and back legs swap a little.
+function legStep(fig) {
+  return { ...fig, sil: fig.sil.map((p, i) => (i < 4 && p.t === 'p' ? { ...p, pts: p.pts.map(([x, y], k) => [x + (k >= 2 ? (i % 2 ? -10 : 10) : 0), y]) } : p)) };
+}
+const PETCOLS = { tikva: 29, taika: 34, pulla: 21, pullaAwake: 21, pilli: 15, simo: 24, simoWalk: 24, simoSniff: 24, toopertti: 10, tooFly: 10, tooFlap: 10 };
 export function petSprite(kind, flip = false, cols = PETCOLS[kind]) {
   return cached(`pet:${kind}:${flip}:${cols}`, () => cellsToCanvas(pixelCells(PETFIG[kind](), PAL.pixel, cols, { flip })));
+}
+
+// Character art for the HAHMOT screens, at any size.
+const CHARFIG = { tikva: tikvaSide, taika: taikaSide, pulla: pullaLying, pilli: pilliSitting, simo: simoSide, toopertti: tooperttiSide };
+const CHARCOLS = { tikva: 30, taika: 34, pulla: 28, pilli: 18, simo: 26, toopertti: 14 };
+export function charArt(id, scale = 1, opts = {}) {
+  const fig = CHARFIG[id] ? CHARFIG[id](opts) : pigFig(id, null);
+  const cols = Math.round((CHARCOLS[id] || 30) * scale);
+  return cellsToCanvas(pixelCells(fig, PAL.pixel, cols));
 }
 
 // Bigger art (select screen, wardrobe, reward): a canvas at any column count.

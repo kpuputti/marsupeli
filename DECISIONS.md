@@ -96,3 +96,13 @@ last.
 - Simo's sniff freezes a guinea pig for 2 s. Mission 13 gets a KYLMÄ (cold) meter. Simo and Toopertti visit chapter 1 rooms in free roam once met.
 - All storyboarded missions 9–16 and places stay as they are. Draft PR approved; push after each milestone.
 - Playtest: the kids got all 24♥ in chapter 1, so chapter 2's 3♥ is stricter. They love filling rooms with papanat as Taco: added papana counter, records and a secret Papanakruunu hat (M19).
+
+## Chapter 2 build (M12–M22)
+
+- M12 mission ids: koputus, nuuskija, liukas, aarre, lumiukko, sokkelo, porkkanat, jouluaamu (the storyboard's save example uses "koputus"). New room ids: lasikuisti, tyohuone, kylpyhuone, ullakko, etupiha, autotalli, kellari, joulutalo. `opens` can be a list: mission 8 opens the sauna and the glass veranda.
+- M12 save v2: `met` (pets met) and `papanat: { total, rooms: { roomId: best visit } }`. Migration keeps everything and also fills in the hats and rooms that the played missions give, so a v1 save with mission 8 done gets the veranda (chapter 2 open) without replaying. `met` is filled from the furthest mission with hearts.
+- M12 golden hats: the golden hat stays at 24 total hearts (from any chapter, so nobody can lose it), the golden star at all 48. The secret Papanakruunu (1000 papanat) is my own design: a brown crown with papana "gems"; its wardrobe slot only appears once it is won.
+- M12 "new friend" card: shown before the first mission with any pet not met yet, chapter 1 pets included (a fresh save sees Tikva and Pulla before mission 1). Saves with those missions played never see them. Several new pets get one card each.
+- M12 HAHMOT: browsing (◀ ▶ and swipe) goes through met characters only, so locked ones stay a surprise. A "UUSI" badge marks Simo/Toopertti until their card is opened. Taco's card shows the papana total once there is one.
+- M12 map v2: storyboard layout plus a "Koko talo" button on the roof (chapter 1 finale room) and a Christmas tree next to the house for the Joulutalo (lit after the finale). The yards and roof turn snowy once chapter 2 opens. Rooms not built yet answer "Tämä paikka on vielä tekeillä!" (only until their milestone). On short screens the map keeps a 250 px minimum width and the screen scrolls.
+- M12 mission list: chapter 1 rows also show difficulty pips, using the storyboard's curve values (1,1,2,2,2,3,2,3).

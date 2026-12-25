@@ -13,7 +13,7 @@ import m8 from './m8-kotiin.js';
 const LOGIC = Object.fromEntries([m1, m2, m3, m4, m5, m6, m7, m8].map((m) => [m.id, m]));
 export const MISSIONS = META.map((m) => ({
   ...m,
-  kicker: m.n === 8 ? 'TEHTÄVÄ 8 · FINAALI' : `TEHTÄVÄ ${m.n}`,
+  kicker: m.pig === 'all' ? `TEHTÄVÄ ${m.n} · FINAALI` : m.n === 9 ? 'TEHTÄVÄ 9 · LUKU 2' : `TEHTÄVÄ ${m.n}`,
   bonuses: [],
   ...(LOGIC[m.id] || { notReady: true }),
 }));
