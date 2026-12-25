@@ -41,6 +41,7 @@ export default {
 
   update(w, dt) {
     const ms = w.ms;
+    if (!ms.jingled) { ms.jingled = true; w.sfx('kulkunen'); }
     if (ms.hintT > 0) { ms.hintT -= dt; if (ms.hintT <= 0) w.hint = null; }
     const tip = (n, text, secs = 4) => { if (ms.tips < n) { ms.tips = n; w.hint = text; ms.hintT = secs; } };
     for (const e of w.events) {
@@ -76,7 +77,7 @@ export default {
         ms.done.push(pig.name);
         const [gx, gy] = UNDER_TREE[ms.done.length - 1];
         it.taken = false; it.placed = true; it.x = gx; it.y = gy;
-        w.sfx('sydan'); w.sparkle(gx, gy - 8); w.sparkle(gx, gy - 8, '#ff8fb1');
+        w.sfx('sydan'); w.sfx('kulkunen'); w.sparkle(gx, gy - 8); w.sparkle(gx, gy - 8, '#ff8fb1');
         w.say(gx, gy - 22, `lahjat ${ms.done.length}/3`, '#ffe14d', 12, 1.4);
         if (ms.done.length >= 3) { w.win(); return; }
         if (pig === w.pig) ms.swapT = 0.7;

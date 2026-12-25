@@ -197,6 +197,7 @@ export function mapScreen(screens) {
       <span class="mr-name">${name}</span>
       ${mission && unlocked && hearts ? `<span class="mr-hearts">${'♥'.repeat(hearts)}<i>${'♥'.repeat(3 - hearts)}</i></span>` : ''}
       ${next?.room === id ? '<span class="mr-next">!</span>' : ''}
+      ${unlocked && s.papanat.rooms[id] ? `<span class="mr-pap" title="papanaennätys">${s.papanat.rooms[id]}</span>` : ''}
     </button>`;
   };
   const buttons = all.map((r) => roomBtn(r.id, r.x, r.y, r.w, r.h)).join('');

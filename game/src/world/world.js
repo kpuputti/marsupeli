@@ -7,6 +7,7 @@ import { usePower } from './powers.js';
 
 export const DT = 1 / 60;
 export const PIG_BOX = [10, 4];
+export const PAPANA_MAX = 600;
 export const PIG_INFO = {
   toto: { name: 'Toto', full: 'Tortilla', speed: 44, power: 'vingu', powerFi: 'VINGU!' },
   chico: { name: 'Chico', full: 'Chico', speed: 38, power: 'pomota', powerFi: 'POMOTA' },
@@ -132,6 +133,9 @@ export class World {
     const px = Math.min(Math.max(ox - pig.face * 7, b.x + 2), b.x + b.w - 2);
     const p = { id: this.id(), x: px, y: oy, t: 0, sniffed: false, by: pig.name };
     this.papanat.push(p);
+    // a kid going for the papana crown can drop thousands: the oldest ones
+    // get swept away, so a room full of papanat stays fast
+    if (this.papanat.length > PAPANA_MAX) this.papanat.shift();
     this.stats.papanat++;
     this.sfx('papana');
     if (!auto || this.fxRng() < 0.5) this.say(p.x, p.y - 6, this.fxRng() < 0.5 ? 'PLOP!' : 'plop', '#e2bd8e', 11, 0.9);
@@ -327,6 +331,7 @@ export class World {
     }
 
     if (pig.freeze > 0) pig.freeze = Math.max(0, pig.freeze - dt);
+    pig.wasSliding = pig.sliding;
     pig.sliding = false;
     if (pig.herd || pig.stun > 0 || pig.freeze > 0 || pig.hidden || pig.home) { pig.vx = 0; pig.vy = 0; }
     if (pig.herd) {
@@ -397,6 +402,7 @@ export class World {
     if (slip && !want) {
       // sliding with the legs still: a little spray of water
       pig.sliding = true;
+      if (pig === this.pig && !pig.wasSliding && Math.hypot(pig.vx, pig.vy) > 18) this.sfx('liuku');
       if (this.fxRng() < 0.12) this.fx.parts.push({ x: pig.x - pig.face * 5, y: pig.y - 1, vx: -pig.vx * 0.3, vy: -12, c: '#9fd8ff', t: 0, life: 0.35, g: 50 });
       return;
     }
@@ -404,7 +410,7 @@ export class World {
     const step0 = Math.floor(pig.walkT * 4);
     pig.walkT += dt * (speed / 40);
     // tiny footsteps for the pig you control (quieter when sneaking)
-    if (pig === this.pig && Math.floor(pig.walkT * 4) !== step0) this.sfx('askel', mag < 0.7 ? 0.4 : 1);
+    if (pig === this.pig && Math.floor(pig.walkT * 4) !== step0) this.sfx(this.room.snow && this.onSnow(pig) ? 'narske' : 'askel', mag < 0.7 ? 0.4 : 1);
     if (pig.trailEvery && !(pig.sneakSafe && mag < 0.7)) {
       pig.trail += moved;
       if (pig.trail >= pig.trailEvery) { pig.trail = 0; this.dropPapana(pig, true); }

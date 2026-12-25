@@ -235,6 +235,7 @@ html.zoomed, html.zoomed * { touch-action: manipulation !important; }
 .map-room .mr-next { position: absolute; right: 4px; top: 0; color: #ffe14d; font-size: 18px; text-shadow: 2px 2px 0 #0b0a14; animation: bob 0.8s infinite alternate; }
 .reward-box .row-btns.waking button { pointer-events: none; opacity: 0.6; }
 .reward-box .row-btns button { transition: opacity 0.2s; }
+.map-room .mr-pap { position: absolute; right: 3px; top: 2px; font-size: 9px; color: #e2bd8e; text-shadow: 1px 1px 0 #0b0a14; } .map-room .mr-pap::before { content: ''; display: inline-block; width: 4px; height: 3px; margin-right: 2px; border-radius: 2px; background: #7a4f2e; vertical-align: 1px; }
 .map-room.open:active { background: #ffe14d33; }
 @keyframes bob { to { transform: translateY(-3px); } }
 .toast { position: absolute; left: 16px; right: 16px; bottom: 90px; padding: 10px 12px; background: #1d1b33; border: 3px solid #ffe14d; color: #fff; text-align: center; font-size: 14px; box-shadow: 0 0 0 3px #0b0a14; z-index: 5; }

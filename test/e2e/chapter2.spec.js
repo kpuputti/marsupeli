@@ -197,3 +197,34 @@ test('the finale: Christmas morning with all three, and losing at 0:00', async (
   expect(st.save.hats).toContain('poro');
   expect(errors).toEqual([]);
 });
+
+test('papana fun: the counter, the room record on the map and the secret crown', async ({ page }) => {
+  const errors = trackErrors(page);
+  await loadRawSave(page, { ...CH1_DONE, version: 2, papanat: { total: 997, rooms: { olohuone: 2 } } });
+  await page.evaluate(() => __marsu.goto('map'));
+  await expect(page.locator('.map-room[data-room=olohuone] .mr-pap')).toHaveText('2');
+  await page.locator('.map-room[data-room=olohuone]').click();
+  await expect(page.locator('.hud')).toBeVisible();
+  expect(await page.evaluate(() => __marsu.app.world.pig.name)).toBe('taco');
+  await expect(page.locator('.hud .meter')).toContainText('PAPANAT');
+  await expect(page.locator('.hud .meter')).toContainText('ennätys 2');
+  for (let i = 0; i < 3; i++) await page.evaluate(() => { __marsu.input({ papana: true }); __marsu.step(20); });
+  await expect(page.locator('.hud .meter .m-text')).toHaveText('3');
+  await expect(page.locator('.hud .meter')).toContainText('ennätys 3');
+  await expect(page.locator('.toast')).toContainText('Papanakruunu');
+  const s = await page.evaluate(() => __marsu.save());
+  expect(s.papanat.total).toBe(1000);
+  expect(s.papanat.rooms.olohuone).toBe(3);
+  expect(s.hats).toContain('papanakruunu');
+  await page.evaluate(() => __marsu.goto('map'));
+  await expect(page.locator('.map-room[data-room=olohuone] .mr-pap')).toHaveText('3');
+  await page.evaluate(() => __marsu.goto('chars'));
+  await page.locator('.chc[data-char=taco]').click();
+  await expect(page.locator('.chd')).toContainText('1000 papanaa');
+  await page.evaluate(() => __marsu.goto('wardrobe'));
+  await expect(page.locator('.hs')).toHaveCount(20);
+  // the back garden is snowy in free roaming now
+  await page.evaluate(() => __marsu.roam('piha'));
+  expect(await page.evaluate(() => __marsu.app.world.room.winter)).toBe(true);
+  expect(errors).toEqual([]);
+});

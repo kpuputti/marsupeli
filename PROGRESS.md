@@ -64,14 +64,14 @@ else from the cut list was cut.
 | M16 Missions 13–14 | done | Snow floors with tracks, KYLMÄ, Toopertti's outdoor mode (feeder, digging, snatching), Taika's bounding mode; the garage serpentine maze. Careful bots 3♥ (m13 8–15 s, m14 28 s, 30 seeds each); sloppy runs 1–2♥. |
 | M17 Mission 15 | done | Cellar with two sand crates, a knock window, Pulla on the warm pipe. Pull (2 s still, ring) and nibble mechanics. Bot 3♥ in 31 s; sloppy 2♥ (herded 3×). |
 | M18 Mission 16 finale | done | `joulutalo` room (tree, shelf wall with a gap, 6 perches), Toopertti's indoor mode, every pet chasing him (`World.chaseStep`, bumps drop presents), 3:00 timer, Christmas reward lap (snowy window, tree, sweater). Bot 3♥ in ~33 s on 29/30 seeds; sloppy runs win with fewer hearts. E2E: lose at 0:00 → retry, then the bot wins and gets Poronsarvet. |
-| M19 Free roam, sound, papana fun | todo | |
+| M19 Free roam, sound, papana fun | done | Papana counter in free roam (PAPANAT n · ennätys m), per-room record on the map, total on Taco's card, Papanakruunu toast at 1000; the world keeps at most 600 papanat. Winter back garden (`pihaWinter`) once chapter 2 is open, a garland of lights in every free-roam room after the finale. Sounds: nuuski, liuku, narske, vapina, pops, kulkunen; music loops talvi and joulu. |
 | M20 Difficulty and fun pass | todo | |
 | M21 Verification and bug hunt | todo | |
 | M22 Final check and hand-off | todo | |
 
 ## Now working on
 
-Chapter 2 on branch `kpuputti/chapter-2`. Next: M19 (free roam, sound and papana fun). The chapter 1 morning
+Chapter 2 on branch `kpuputti/chapter-2`. Next: M20 (difficulty and fun pass). The chapter 1 morning
 summary above is history; write a new one for chapter 2 at the end.
 
 ## Blocked

@@ -133,3 +133,10 @@ last.
 - M18 the lose text no longer says "Yritä uudelleen" itself: the button below says it.
 - M18 the reward lap for the finale is a Christmas variant: a narrow snowy window and the edge of the lit tree in the side strips (the middle is the kid), and a red Christmas sweater.
 - M18 the random-play fuzz counts a new bird perch as a new job, since the chasing pets stay in 'chase' for the whole finale by design.
+- M19 a papana counts toward the total everywhere (missions too), but a room's record only counts papanat dropped in one free-roam visit; the HUD shows "PAPANAT n" and "ennätys m" (★ when beaten).
+- M19 a world keeps at most 600 papanat on the floor (the oldest get swept away): going for the 1000-papana crown in one visit would otherwise grow every pet's papana search without end. 2000 frames with 1000 drops stay well under the frame budget in the unit test.
+- M19 the crown unlock shows a toast and plays the hat sound right away, even in a mission (it isn't a mission reward).
+- M19 the winter garden is a separate room object (`pihaWinter`, same id and layout) so its art caches separately; no dandelions in winter, Taika keeps her blanket. Mission 7 still uses the summer garden.
+- M19 "the house stays decorated" after the finale = a twinkling garland along the top of every free-roam room (the Christmas room has its own lights).
+- M19 the papana record on the house map sits in the room's top-right corner (top-left hid under the "Sohvan alus" label).
+- M19 Etupiha now plays the winter loop, the Christmas room (and the finale) the Christmas loop; both melodies are original.

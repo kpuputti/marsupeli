@@ -81,6 +81,14 @@ export const SOUNDS = {
   vinku: () => tone({ type: 'triangle', f: [900, 1300, 700], t: 0.45, vib: 30, vibHz: 12, vol: 0.12 }),
   rapina: () => [0, 0.09, 0.2, 0.27, 0.4].forEach((at) => noise({ t: 0.06, type: 'bandpass', f: 2600, q: 1.5, vol: 0.2, at })),
   sahina: () => noise({ t: 0.6, type: 'highpass', f: 3000, vol: 0.3 }),
+  // chapter 2 extras: Simo's short sniff, sliding, snow steps, shivering,
+  // a carrot popping out of the sand, sleigh bells
+  nuuski: () => breath({ t: 0.5, vol: 0.28, f: 2200, f2: 3400, pulse: 12, attack: 0.04 }),
+  liuku: () => { noise({ t: 0.5, f: 1800, f2: 700, q: 3, vol: 0.2 }); tone({ type: 'sine', f: [620, 320], t: 0.4, vol: 0.05 }); },
+  narske: (v = 1) => noise({ t: 0.06, type: 'bandpass', f: 1400 + Math.random() * 700, q: 0.8, vol: 0.12 * v }),
+  vapina: () => { tone({ type: 'triangle', f: [480, 500], t: 0.6, vib: 40, vibHz: 22, vol: 0.1 }); [0, 0.07, 0.14, 0.21, 0.28, 0.35].forEach((at) => tone({ type: 'square', f: [1600], t: 0.02, at, vol: 0.05 })); },
+  pops: () => { tone({ type: 'sine', f: [260, 1300], t: 0.08, vol: 0.35 }); noise({ t: 0.05, type: 'highpass', f: 3000, vol: 0.15 }); },
+  kulkunen: () => [0, 0.06, 0.12, 0.3, 0.36, 0.42, 0.6].forEach((at, i) => { tone({ type: 'sine', f: [i % 2 ? N.G6 : N.E6], t: 0.1, at, vol: 0.05 }); noise({ t: 0.08, type: 'highpass', f: 7000, vol: 0.12, at }); }),
   ovi: () => { tone({ type: 'sawtooth', f: [180, 240, 160], t: 0.5, vib: 20, vibHz: 14, vol: 0.06 }); noise({ t: 0.15, type: 'lowpass', f: 300, vol: 0.3, at: 0.45 }); },
 };
 
@@ -100,11 +108,17 @@ export const TRACKS = {
   // finale: fast, driving
   finaali: { step: 0.11, mel: [N.C5, N.E5, N.G5, N.C6, N.B5, N.G5, N.E5, N.G5, N.A5, N.F5, N.C5, N.F5, N.G5, N.D5, N.B4, N.D5],
     bass: [N.C4 / 2, N.C4 / 2, _, N.C4 / 2, N.E4 / 2, _, N.G4 / 4, _, N.F4 / 4, N.F4 / 4, _, N.F4 / 4, N.G4 / 4, _, N.G4 / 4, _], hat: [1, _, 1, _] },
+  // winter: calm, airy, soft bells
+  talvi: { step: 0.17, mel: [N.E5, _, N.G5, _, N.A5, _, N.G5, N.E5, N.D5, _, N.E5, _, N.C5, _, N.D5, _],
+    bass: [N.A4 / 4, _, _, _, N.E4 / 2, _, _, _, N.F4 / 4, _, _, _, N.G4 / 4, _, _, _], hat: [_, _, _, 1], soft: true },
+  // Christmas morning: quick and jolly, with sleigh-bell hats
+  joulu: { step: 0.12, mel: [N.G5, N.G5, N.E5, _, N.C6, _, N.G5, _, N.A5, _, N.F5, N.A5, N.G5, _, N.E5, _],
+    bass: [N.C4 / 2, _, N.G4 / 4, _, N.C4 / 2, _, N.G4 / 4, _, N.F4 / 4, _, N.C4 / 2, _, N.G4 / 4, _, N.C4 / 2, _], hat: [1, _, 1, 1] },
 };
 export const ROOM_MUSIC = {
   olohuone: 'koti', keittio: 'koti', sauna: 'koti', lastenhuone: 'leikki', makuuhuone: 'leikki', piha: 'leikki',
   sohvanalus: 'hiivinta', eteinen: 'hiivinta', talo: 'finaali',
-  lasikuisti: 'leikki', tyohuone: 'hiivinta', kylpyhuone: 'leikki', ullakko: 'hiivinta', etupiha: 'leikki', autotalli: 'hiivinta', kellari: 'hiivinta', joulutalo: 'finaali',
+  lasikuisti: 'leikki', tyohuone: 'hiivinta', kylpyhuone: 'leikki', ullakko: 'hiivinta', etupiha: 'talvi', autotalli: 'hiivinta', kellari: 'hiivinta', joulutalo: 'joulu',
 };
 
 let track = null, trackName = null, stepI = 0, nextT = 0, timer = null;

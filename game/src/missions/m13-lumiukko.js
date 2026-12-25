@@ -60,7 +60,7 @@ export default {
         p.shiver = true;
         w.stats.shivered = (w.stats.shivered || 0) + 1;
         w.say(p.x, p.y - 22, 'brrr!', '#7fe0ff', 13, 1.2);
-        w.sfx('vinku');
+        w.sfx('vapina');
         w.hint = 'Brrr! Lämmittele ovimatolla!'; ms.hintT = 4;
       }
       if (p.shiver && p.cold < COLD.shiverEnd) { p.shiver = false; w.say(p.x, p.y - 22, 'lämmin!', '#ffb46b', 11, 1); }

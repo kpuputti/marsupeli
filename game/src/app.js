@@ -4,6 +4,8 @@ import { Renderer } from './render.js';
 import { Input } from './engine/input.js';
 import { Hud } from './ui/hud.js';
 import { ROOMS } from './world/rooms/index.js';
+import { pihaWinter } from './world/rooms/piha.js';
+import { PAPANA_CROWN } from './missions/meta.js';
 import { MISSIONS, missionById, freeRoam } from './missions/index.js';
 import * as save from './save.js';
 import { Screens } from './ui/screens.js';
@@ -87,6 +89,7 @@ export class App {
 
   onEvent(e) {
     if (e.type === 'sfx') audio.play(e.id, e.vol);
+    else if (e.type === 'papana' && this.world) this.countPapana();
     if (e.type === 'sfx' && e.id === 'sydan' && this.world && !this.manual) {
       // a heart flies from the pig into the HUD
       const R = this.renderer, cr = this.canvas.getBoundingClientRect(), p = this.world.pig;
@@ -99,6 +102,18 @@ export class App {
       setTimeout(() => this.world === w && this.finish(), this.manual ? 0 : 1300);
     }
     else if (e.type === 'lost') setTimeout(() => this.world?.status === 'lost' && this.screens.show('lost'), this.manual ? 0 : 1100);
+  }
+
+  // every papana counts toward the total (and the secret crown); in free
+  // roaming, the papanat of this visit can set the room's record
+  countPapana() {
+    const w = this.world, free = !!w.mission?.free;
+    const crown = save.addPapana(this.save, free ? w.room.id : null, free ? w.stats.papanat : 0);
+    this.persist();
+    if (crown) {
+      audio.play('hattu');
+      this.screens.toast(`${PAPANA_CROWN} papanaa! Salainen hattu: Papanakruunu!`);
+    }
   }
 
   // ---------- playing ----------
@@ -114,8 +129,9 @@ export class App {
 
   // Free roaming: all three pigs are in the room (VAIHDA switches), no goal.
   roam(roomId, pigName = this.save.lastPig) {
-    const room = ROOMS[roomId];
-    const m = freeRoam(room, { met: this.save.met });
+    // the back garden is snowy once chapter 2 is open (mission 7 stays summer)
+    const room = roomId === 'piha' && this.save.rooms.includes('lasikuisti') ? pihaWinter : ROOMS[roomId];
+    const m = freeRoam(room, { met: this.save.met, record: this.save.papanat.rooms[roomId] || 0, xmas: !!this.save.hearts.jouluaamu });
     const names = ['toto', 'chico', 'taco'];
     const pigs = names.map((n) => ({ name: n, x: room.spawn[n][0], y: room.spawn[n][1], hat: this.save.wearing[n] ?? null }));
     this.world = new World({ room, mission: m, pigs, seed: this.seed });

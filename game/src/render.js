@@ -9,7 +9,8 @@ const FONT = "'Pixelify Sans', monospace";
 
 const roomCache = new Map();
 function roomArt(room) {
-  let a = roomCache.get(room.id);
+  const key = room.artKey || room.id;
+  let a = roomCache.get(key);
   if (a) return a;
   const h = room.bottom - room.top;
   const P = new Pix(GW, h, '#1b1630', 0, room.top);
@@ -20,7 +21,7 @@ function roomArt(room) {
     return { ...p, canvas: Q.toCanvas() };
   });
   a = { bg: P.toCanvas(), props };
-  roomCache.set(room.id, a);
+  roomCache.set(key, a);
   return a;
 }
 export function preloadRoom(room) { roomArt(room); }

@@ -47,7 +47,7 @@ export default {
         spot.taken = true;
         pig.carry = 'carrot';
         ms.pullT = 0; ms.spot = null; ms.still = 0;
-        w.sfx('papana'); w.sfx('wheek'); w.sparkle(pig.x, pig.y - 12, '#f08a2c');
+        w.sfx('pops'); w.sfx('wheek'); w.sparkle(pig.x, pig.y - 12, '#f08a2c');
         w.say(pig.x, pig.y - 24, 'PLOP!', '#f08a2c', 14, 1);
         tip(1, 'Vie porkkana koriin. Älä jää seisomaan, tai Chico maistaa sitä!', 4);
       }

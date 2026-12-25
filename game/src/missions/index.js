@@ -28,7 +28,8 @@ export const MISSIONS = META.map((m) => ({
 export const missionById = (id) => MISSIONS.find((m) => m.id === id);
 
 // Free roaming in an unlocked room: no goal, the room's pets idle about.
-export function freeRoam(room, { met = [] } = {}) {
+export function freeRoam(room, { met = [], record = 0, xmas = false } = {}) {
+  const garland = xmas && room.id !== 'joulutalo';
   return {
     free: true,
     kicker: 'VAPAA KULJESKELU',
@@ -41,8 +42,28 @@ export function freeRoam(room, { met = [] } = {}) {
     },
     // VINGU noise fades as in the missions (Taika's nose comes faster when it's loud)
     update(w, dt) { w.noise = Math.max(0, w.noise - dt * 0.05); },
-    hud: () => ({ clock: '' }),
+    // the papana counter, and this room's record
+    hud: (w) => {
+      const n = w.stats.papanat, best = Math.max(record, n);
+      return { clock: '', meters: [{ label: 'PAPANAT', text: `${n}`, note: best ? `ennätys ${best}${n >= best && n > record ? ' ★' : ''}` : '' }] };
+    },
+    // after the finale the house stays decorated: a garland of lights
+    drawOver: garland ? (g, w, R) => { room.drawOver?.(g, w, R); drawGarland(g, room, R.time); } : undefined,
   };
+}
+
+const LIGHT_COLS = ['#ff5d5d', '#ffe14d', '#7fe0ff', '#ff8fb1'];
+function drawGarland(g, room, time) {
+  const y0 = room.top + 3, k = Math.floor(time * 2.5);
+  for (let x = 2; x < 118; x++) {
+    const sag = Math.round(Math.sin(((x % 30) / 30) * Math.PI) * 4);
+    g.fillStyle = '#2f6b3a'; g.fillRect(x, y0 + sag, 1, 1);
+    if (x % 6 === 3) {
+      const i = (x - 3) / 6;
+      g.fillStyle = LIGHT_COLS[(i + k) % 4];
+      g.fillRect(x, y0 + sag + 1, 1, 2);
+    }
+  }
 }
 
 // Simo and Toopertti visit any room once you've met them (Toopertti only

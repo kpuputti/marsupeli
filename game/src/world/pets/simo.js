@@ -157,7 +157,7 @@ function startSniff(p, w, t) {
   p.state = 'sniff';
   p.lastSay = null;
   p.face = t.x > p.x ? 1 : -1;
-  w.sfx('nuuh');
+  w.sfx('nuuski');
   if (t.kind === 'pig') {
     p.sniffT = SIMO.freeze;
     t.freeze = SIMO.freeze;
