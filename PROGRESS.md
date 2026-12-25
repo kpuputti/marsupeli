@@ -52,12 +52,27 @@ else from the cut list was cut.
 | M10 Polish and fun pass | done | Flying hearts, app icon, manifest, offline service worker (E2E tested), perf at 4× throttle OK. |
 | M11 Final check and hand-off | done | Full 8-mission E2E from a fresh save through the menus, README, PR description. |
 
+## Chapter 2 status
+
+| Milestone | Status | Notes |
+|---|---|---|
+| Storyboard v4 (Luku 2) | done | Approved by the user on Dec 25 with answers in `DECISIONS.md`. |
+| M12 Groundwork: save v2, 16 missions, new screens | todo | |
+| M13 Simo and Toopertti behaviours | todo | |
+| M14 Missions 9–10 | todo | |
+| M15 Missions 11–12 | todo | |
+| M16 Missions 13–14 | todo | |
+| M17 Mission 15 | todo | |
+| M18 Mission 16 finale | todo | |
+| M19 Free roam, sound, papana fun | todo | |
+| M20 Difficulty and fun pass | todo | |
+| M21 Verification and bug hunt | todo | |
+| M22 Final check and hand-off | todo | |
+
 ## Now working on
 
-Chapter 2 (Luku 2), branch `kpuputti/chapter-2`. Step 1: a storyboard v4 proposal
-(the "Luku 2" section at the top of `storyboard/index.html`): Simo and Toopertti,
-missions 9–16, eight new places, the HAHMOT character screen. Waiting for the
-user's comments before building it.
+Chapter 2 on branch `kpuputti/chapter-2`. Next: M12. The chapter 1 morning
+summary above is history; write a new one for chapter 2 at the end.
 
 ## Blocked
 

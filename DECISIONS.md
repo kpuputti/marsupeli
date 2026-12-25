@@ -89,3 +89,10 @@ last.
 - Bug hunt, saves: unknown hats, rooms and mission ids from old or hand-edited saves are dropped.
 - Not changed: button presses while being herded or knocked back are ignored. That is by design (you can't escape a herd with VINGU).
 - Rename to Puipulat: the game name changed from Marsupeli to Puipulat everywhere players and readers see it. The repo name and the `/marsupeli/` URL path stay (GitHub Pages doesn't redirect after a repo rename), and so does the `marsupeli-save` localStorage key, so existing saves still load.
+
+## Chapter 2 (decided with the user, 2026-12-25)
+
+- Seasons: chapter 1 is summer and autumn, chapter 2 is winter and ends on Christmas morning.
+- Simo's sniff freezes a guinea pig for 2 s. Mission 13 gets a KYLMÄ (cold) meter. Simo and Toopertti visit chapter 1 rooms in free roam once met.
+- All storyboarded missions 9–16 and places stay as they are. Draft PR approved; push after each milestone.
+- Playtest: the kids got all 24♥ in chapter 1, so chapter 2's 3♥ is stricter. They love filling rooms with papanat as Taco: added papana counter, records and a secret Papanakruunu hat (M19).
