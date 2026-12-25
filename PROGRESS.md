@@ -63,7 +63,7 @@ else from the cut list was cut.
 | M15 Missions 11–12 | done | Sliding floors (`room.slippery` + `grip` mats) for the bathroom; Pilli's ambush mode and darkness for the attic. Bots win with 3♥ (m11 ~23 s, m12 5–11 s with every pig, the bot knows where the ornaments are); sloppy runs get licked/sniffed or pounced and win with 2♥. Unit tests: sliding never ends inside a solid, and a corner-escape fuzz. |
 | M16 Missions 13–14 | done | Snow floors with tracks, KYLMÄ, Toopertti's outdoor mode (feeder, digging, snatching), Taika's bounding mode; the garage serpentine maze. Careful bots 3♥ (m13 8–15 s, m14 28 s, 30 seeds each); sloppy runs 1–2♥. |
 | M17 Mission 15 | done | Cellar with two sand crates, a knock window, Pulla on the warm pipe. Pull (2 s still, ring) and nibble mechanics. Bot 3♥ in 31 s; sloppy 2♥ (herded 3×). |
-| M18 Mission 16 finale | todo | |
+| M18 Mission 16 finale | done | `joulutalo` room (tree, shelf wall with a gap, 6 perches), Toopertti's indoor mode, every pet chasing him (`World.chaseStep`, bumps drop presents), 3:00 timer, Christmas reward lap (snowy window, tree, sweater). Bot 3♥ in ~33 s on 29/30 seeds; sloppy runs win with fewer hearts. E2E: lose at 0:00 → retry, then the bot wins and gets Poronsarvet. |
 | M19 Free roam, sound, papana fun | todo | |
 | M20 Difficulty and fun pass | todo | |
 | M21 Verification and bug hunt | todo | |
@@ -71,7 +71,7 @@ else from the cut list was cut.
 
 ## Now working on
 
-Chapter 2 on branch `kpuputti/chapter-2`. Next: M18 (mission 16 finale, Jouluaamu). The chapter 1 morning
+Chapter 2 on branch `kpuputti/chapter-2`. Next: M19 (free roam, sound and papana fun). The chapter 1 morning
 summary above is history; write a new one for chapter 2 at the end.
 
 ## Blocked

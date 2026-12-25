@@ -20,6 +20,7 @@ export const toopertti = {
     p.t += dt;
     p.calledT = Math.max(0, p.calledT - dt);
     if (p.mode === 'outdoor') { outdoor(p, w, dt); return; }
+    if (p.mode === 'indoor') { indoor(p, w, dt); return; }
     if (p.mode !== 'window' || !p.windows.length) return;
     if (!p.placed) {
       // start at the window nearest to where he was put
@@ -62,6 +63,7 @@ export const toopertti = {
   // VINGU! anywhere in the room: he answers and flies to the window nearest Toto
   react(p, w, kind, pig) {
     if (kind === 'vingu' && p.mode === 'outdoor') { outdoorCall(p, w, pig); return; }
+    if (kind === 'vingu' && p.mode === 'indoor') { indoorCall(p, w, pig); return; }
     if (kind !== 'vingu' || p.mode !== 'window' || !p.windows.length) return;
     p.placed = true;
     w.say(p.x, p.y - 12, 'ti-ti-tyy!', '#7fe0ff', 10, 1.1);
@@ -176,6 +178,48 @@ function outdoorCall(p, w, pig) {
   }
   p.peck = 0;
   p.state = 'home';
+}
+
+// ---------- loose indoors (the finale) ----------
+// He flies from perch to perch (p.perches: {x, y, gx, gy}: where he sits and
+// the floor point under it) and every pet chases the point under him
+// (World.chaseStep). Toto's VINGU! calls him to the perch nearest Toto.
+function indoor(p, w, dt) {
+  const per = p.perches;
+  if (!p.placed) { p.placed = true; p.pi = p.pi || 0; p.x = per[p.pi].x; p.y = per[p.pi].y; p.state = 'perch'; p.stT = p.stT || 3; }
+  p.flying = p.state === 'fly';
+  p.pecking = false;
+  const cur = per[p.state === 'fly' ? p.next : p.pi];
+  // where the pets run to: under him (on the way, under his flight path)
+  p.gx = p.state === 'fly' ? p.x : cur.gx;
+  p.gy = p.state === 'fly' ? Math.min(w.room.bounds.y + w.room.bounds.h - 4, Math.max(w.room.bounds.y + 4, cur.gy + (p.y - cur.y) * 0.3)) : cur.gy;
+  if (p.state === 'perch') {
+    p.stT -= dt;
+    if (Math.floor(p.t * 0.8) !== Math.floor((p.t - dt) * 0.8)) { w.say(p.x, p.y - 12, 'ti-ti-tyy!', '#7fe0ff', 10, 0.9); w.sfx('titityy', 0.5); }
+    if (p.stT <= 0) {
+      let n = Math.floor(w.rng() * (per.length - 1));
+      if (n >= p.pi) n++;
+      flyIndoor(p, n);
+    }
+  } else if (p.state === 'fly') {
+    const tgt = per[p.next];
+    const dx = tgt.x - p.x, dy = tgt.y - p.y, d = Math.hypot(dx, dy);
+    const st = Math.min(d, (p.speed || 50) * dt);
+    if (d > 0.5) { p.x += (dx / d) * st; p.y += (dy / d) * st - Math.sin(p.t * 10) * 0.3; if (Math.abs(dx) > 0.5) p.face = dx > 0 ? 1 : -1; }
+    if (d < 1.5) { p.pi = p.next; p.x = tgt.x; p.y = tgt.y; p.state = 'perch'; p.stT = p.perchSecs ?? 3.5; w.emit('perch', { i: p.pi }); }
+  }
+}
+function flyIndoor(p, n) { p.next = n; p.state = 'fly'; }
+function indoorCall(p, w, pig) {
+  w.say(p.x, p.y - 12, 'ti-ti-tyy!', '#7fe0ff', 10, 1.1);
+  w.sfx('titityy');
+  w.emit('tooperttiCalled');
+  if (p.calledT > 0) return;
+  p.calledT = 2;
+  let best = 0;
+  p.perches.forEach((q, i) => { if (Math.hypot(q.gx - pig.x, q.gy - pig.y) < Math.hypot(p.perches[best].gx - pig.x, p.perches[best].gy - pig.y)) best = i; });
+  if (best === p.pi && p.state === 'perch') { p.stT = Math.max(p.stT, 3); return; }
+  flyIndoor(p, best);
 }
 
 function place(p) { const win = p.windows[p.wi]; p.x = win.x; p.y = win.wy; }

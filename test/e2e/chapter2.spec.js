@@ -165,3 +165,35 @@ test('missions 9 to 15 through the menus: new friends, hats and rooms', async ({
   }
   expect(errors).toEqual([]);
 });
+
+test('the finale: Christmas morning with all three, and losing at 0:00', async ({ page }) => {
+  test.setTimeout(90000);
+  const errors = trackErrors(page);
+  const hearts = { ...CH1_DONE.hearts, koputus: 3, nuuskija: 3, liukas: 3, aarre: 3, lumiukko: 3, sokkelo: 3, porkkanat: 3 };
+  await loadRawSave(page, { ...CH1_DONE, version: 2, hearts, met: ['tikva', 'pulla', 'taika', 'pilli', 'toopertti', 'simo'] });
+  await page.getByText('Aloita seikkailu').click();
+  await expect(page.locator('.mrow.now')).toContainText('Jouluaamu');
+  await page.locator('.mrow.now').click();
+  await page.getByText('Aloita ▸').click();
+  await expect(page.locator('.hud')).toBeVisible();
+  const w0 = await page.evaluate(() => ({ room: __marsu.app.world.room.id, pigs: __marsu.app.world.pigs.map((p) => p.name) }));
+  expect(w0.room).toBe('joulutalo');
+  expect(w0.pigs.sort()).toEqual(['chico', 'taco', 'toto']);
+  // losing: the kids wake up at 0:00, and the retry screen starts it again
+  await page.evaluate(() => __marsu.wait(180 * 60 + 30));
+  expect(await page.evaluate(() => __marsu.app.world.status)).toBe('lost');
+  await page.evaluate(() => { __marsu.auto(); __marsu.app.onEvent({ type: 'lost' }); });
+  await expect(page.locator('.dialog')).toContainText('Lapset heräsivät');
+  await page.locator('[data-a=retry]').click();
+  await expect(page.locator('.dialog')).toHaveCount(0);
+  expect(await page.evaluate(() => __marsu.app.world.status)).toBe('play');
+  // winning
+  await page.evaluate(() => { __marsu.setSeed(1); __marsu.app.retry(); });
+  await page.evaluate(() => __marsu.bot('jouluaamu'));
+  await expect(page.locator('.reward-box')).toBeVisible();
+  await expect(page.locator('.reward-top')).toContainText('Hyvää joulua');
+  const st = await page.evaluate(() => __marsu.state());
+  expect(st.reward.hearts).toBe(3);
+  expect(st.save.hats).toContain('poro');
+  expect(errors).toEqual([]);
+});

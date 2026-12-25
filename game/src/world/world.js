@@ -211,6 +211,7 @@ export class World {
       if (pet.lookT > 0) pet.lookT -= dt;
       if (pet.hissT > 0) pet.hissT -= dt;
       if (pet.lure && this.lureStep(pet, dt)) continue;
+      if (pet.chaseBird && this.chaseStep(pet, dt)) continue;
       if (pet.busy > 0) { pet.busy -= dt; pet.moving = false; pet.t += dt; continue; }
       PETS[pet.kind].update(pet, this, dt);
     }
@@ -245,6 +246,56 @@ export class World {
       else { this.say(pet.x, pet.y - 28, 'HAU!', '#ffffff', 13, 0.8); this.sfx('hau'); }
     }
     pet.hop = pet.kind === 'pilli' ? Math.abs(Math.sin(pet.t * 7)) * 6 : 0;
+    return true;
+  }
+
+  // The finale: Toopertti is loose and every pet runs after him (to the floor
+  // point under him), bumping guinea pigs in the way. Pets that are reacting
+  // to a power (backing off, frozen, startled, shy) or sleeping run their own
+  // update. Returns true when it handled this step.
+  chaseStep(pet, dt) {
+    const bird = this.petsOf('toopertti')[0];
+    if (!bird || pet.busy > 0 || ['backoff', 'frozen', 'startled', 'shy', 'sleep', 'grumpy', 'walk', 'sniff'].includes(pet.state)) return false;
+    // Tikva still can't resist a papana
+    if (pet.kind === 'tikva') {
+      const pap = this.papanat.find((q) => !q.sniffed && Math.hypot(q.x - pet.x, q.y - pet.y) < (pet.smell || 58));
+      if (pap) { pet.state = 'sniff'; pet.target = pap.id; pet.sniffT = 0; pet.sniffWalk = 0; pet.alarm = 0; pet.hop = 0; this.say(pet.x, pet.y - 26, '?', '#ffffff', 14, 0.6); return false; }
+    }
+    pet.t += dt;
+    pet.moving = false;
+    pet.bumpT = Math.max(0, (pet.bumpT || 0) - dt);
+    const side = { tikva: -12, taika: 12, pilli: 0, simo: 6 }[pet.kind] || 0;
+    const tx = Math.max(this.room.bounds.x + 10, Math.min(this.room.bounds.x + this.room.bounds.w - 10, bird.gx + side));
+    const sp = { pilli: 42, tikva: 34, taika: 32, simo: 30 }[pet.kind] || 30;
+    const there = walkTo(pet, this, tx, bird.gy + (pet.kind === 'pilli' ? 0 : 4), sp, dt, 4);
+    pet.state = 'chase';
+    if (there) {
+      pet.face = bird.x > pet.x ? 1 : -1;
+      pet.hop = pet.kind === 'pilli' ? Math.abs(Math.sin(pet.t * 7)) * 5 : Math.abs(Math.sin(pet.t * 5)) * 2;
+      pet.sayT = (pet.sayT || 0) - dt;
+      if (pet.sayT <= 0) {
+        pet.sayT = 1.4 + this.fxRng();
+        const txt = { pilli: 'Lintu!', simo: 'vink vink!' }[pet.kind] || 'HAU!';
+        this.say(pet.x, pet.y - 26, txt, pet.kind === 'pilli' ? '#f29ad0' : '#ffffff', 11, 0.8);
+      }
+    } else {
+      pet.hop = 0;
+      if (pet.bumpT <= 0) {
+        for (const pig of this.pigs) {
+          if (pig.home || pig.hidden || pig.stun > 0 || pig.herd) continue;
+          if (Math.abs(pig.x - pet.x) < 11 && Math.abs(pig.y - pet.y) < 6) {
+            const dx = pig.x - pet.x || 1, d = Math.hypot(dx, pig.y - pet.y) || 1;
+            this.bump(pig, (dx / d) * 40, ((pig.y - pet.y) / d) * 26, 0.5);
+            this.say(pig.x, pig.y - 20, 'kops!', '#ffffff', 11, 0.8);
+            this.sfx('pomps', 0.6);
+            this.stats.bumped = (this.stats.bumped || 0) + 1;
+            this.emit('petBump', { pig: pig.name, pet: pet.kind });
+            pet.bumpT = 1.5;
+            break;
+          }
+        }
+      }
+    }
     return true;
   }
 

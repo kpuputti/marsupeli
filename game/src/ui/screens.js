@@ -242,7 +242,7 @@ export class Screens {
       const R = app.renderer;
       const boxTop = box.getBoundingClientRect().top - app.canvas.getBoundingClientRect().top;
       const offY = Math.round(Math.min(0, (boxTop / R.scale) / 2 + 20 - 112));
-      R.drawScene((g, vh) => drawReward(g, vh, pigs, t, offY, result.hearts), rewardTexts(t, offY));
+      R.drawScene((g, vh) => drawReward(g, vh, pigs, t, offY, result.hearts, m.id === 'jouluaamu'), rewardTexts(t, offY));
     };
     this.animate(0);
   }

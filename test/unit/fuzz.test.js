@@ -45,7 +45,9 @@ function problemsIn(w, secs, seed) {
     }
     for (const q of w.pets) {
       if (!Number.isFinite(q.x) || !Number.isFinite(q.y)) out.push(`${q.kind} NaN`);
-      const key = `${q.state}:${q.target ?? ''}:${q.yarn ?? ''}`; // a new papana or yarn ball is a new job
+      const bird = q.chaseBird && w.petsOf('toopertti')[0];
+      // a new papana, yarn ball or bird perch is a new job
+      const key = `${q.state}:${q.target ?? ''}:${q.yarn ?? ''}:${bird ? `${bird.gx | 0},${bird.gy | 0}` : ''}`;
       const prev = busy.get(q);
       const t = prev && prev.key === key ? prev.t + 10 / 60 : 0;
       busy.set(q, { key, t });
