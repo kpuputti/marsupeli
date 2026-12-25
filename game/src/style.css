@@ -162,6 +162,7 @@ html.zoomed, html.zoomed * { touch-action: manipulation !important; }
 .who-txt b { color: #ffe14d; font-weight: 400; }
 .power { text-align: center; font-size: 13px; margin-top: 4px; color: #e9e1f7; padding: 0 8px; }
 .power b { color: #7fe0ff; font-weight: 400; }
+.power3 { font-size: 11px; margin-top: 2px; text-align: left; padding: 0 14px; }
 .tabs { display: flex; gap: 6px; justify-content: center; margin-top: 6px; }
 .tab { padding: 4px 12px; background: #1d1b33; border: 3px solid #3e3158 !important; color: #c9bfff; font-size: 15px; }
 .tab.on { border-color: #ffe14d !important; color: #ffe14d; }

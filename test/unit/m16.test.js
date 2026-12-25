@@ -54,6 +54,16 @@ describe('mission 16: Jouluaamu (finale)', () => {
     expect(w.pig.carry).toBe('giftGreen');
   });
 
+  it('your own present can be picked up even when another lies on top of it', () => {
+    const { w, step } = startMission('jouluaamu');
+    calm(w);
+    gift(w, 'toto').x = 40; gift(w, 'toto').y = 200;
+    gift(w, 'chico').x = 41; gift(w, 'chico').y = 200;
+    w.pig.x = 40; w.pig.y = 200;
+    wait(w, 5, step);
+    expect(w.pig.carry).toBe('giftGreen');
+  });
+
   it('a pet bump drops the present where the pig stands', () => {
     const { w, step } = startMission('jouluaamu');
     calm(w);

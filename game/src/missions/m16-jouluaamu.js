@@ -18,12 +18,12 @@ export default {
   id: 'jouluaamu',
   rewardText: 'Lahjat ovat kuusen alla, ja lapset heräävät jouluaamuun! Hyvää joulua!',
   powerTip: {
-    toto: 'kutsuu Tooppertin luoksesi, ja koko lauma seuraa: vie heidät pois muiden tieltä.',
+    toto: 'kutsuu Toopertin luoksesi, ja koko lauma seuraa: vie heidät pois muiden tieltä.',
     chico: 'pysäyttää lemmikit hetkeksi ja siirtää Pullan.',
     taco: 'piilossa kukaan ei kaada sinua.',
   },
   bonuses: [
-    { id: 'fast', fi: 'Kaikki lahjat alle 1:00', check: (w) => w.t < M16_FAST },
+    { id: 'fast', fi: 'Lahjat perillä, kun kello näyttää vielä yli 2:00', check: (w) => w.t < M16_FAST },
     { id: 'noDrop', fi: 'Yksikään lahja ei putoa', check: (w) => !w.stats.dropped },
   ],
 
@@ -33,7 +33,7 @@ export default {
       w.addItem(GIFTS[pig.name], x, y, { gift: pig.name, goal: true });
     }
     w.addPet('toopertti', 22, 96, { mode: 'indoor', perches: w.room.perches, stT: 4, perchSecs: 3.5, speed: 48 });
-    w.addPet('pulla', GAP[0], GAP[1], { spots: [[64, 262]], solid: true, box: [20, 6] });
+    w.addPet('pulla', GAP[0], GAP[1], { spots: [[30, 262]], solid: true, box: [20, 6] });
     for (const [kind, x, y] of [['tikva', 66, 150], ['taika', 40, 204], ['pilli', 90, 186], ['simo', 30, 140]]) w.addPet(kind, x, y, { chaseBird: true, home: [x, y] });
     w.active = w.pigs.findIndex((p) => p.name === 'chico');
     w.ms = { done: [], swapT: 0, tips: 0, hintT: 6, warned: false, notMine: 0 };
@@ -60,7 +60,9 @@ export default {
       }
       // pick up your own present (only your own)
       if (!pig.carry && !pig.hidden && !(pig.stun > 0)) {
-        const it = w.items.find((i) => i.gift && !i.taken && !i.placed && Math.abs(i.x - pig.x) < 8 && Math.abs(i.y - pig.y) < 6);
+        // your own present first, even if another one lies on top of it
+        const near = (i) => i.gift && !i.taken && !i.placed && Math.abs(i.x - pig.x) < 8 && Math.abs(i.y - pig.y) < 6;
+        const it = w.items.find((i) => near(i) && i.gift === pig.name) || w.items.find(near);
         if (it && it.gift === pig.name) {
           it.taken = true; pig.carry = GIFTS[pig.name];
           w.sfx('wheek'); w.sparkle(pig.x, pig.y - 10);
@@ -107,8 +109,9 @@ export default {
   },
 
   hud(w) {
-    const left = Math.max(0, TIME - w.t);
-    const m = Math.floor(left / 60), s = Math.floor(left % 60);
+    // rounded up: 0:00 shows only when time is out
+    const left = Math.max(0, TIME - w.t), secs = Math.ceil(left);
+    const m = Math.floor(secs / 60), s = secs % 60;
     return {
       obj: w.pig.carry ? 'Vie lahja kuusen alle!' : `Hae ${NAMES[w.pig.name]}n lahja. Vaihda marsua napista.`,
       clock: `${m}:${String(s).padStart(2, '0')}`,

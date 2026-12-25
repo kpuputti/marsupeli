@@ -163,7 +163,7 @@ export class Screens {
     const pigName = choose ? pig || s.lastPig : m.pig === 'all' ? null : m.pig;
     const best = s.hearts[m.id] || 0;
     const who = m.pig === 'all'
-      ? `<div class="who3">${PIGS.map((n) => canvasSlot(() => pigHead(n, s.wearing[n]), 'head')).join('')}</div><div class="who-txt">Pelaat kaikilla kolmella. Vaihda marsua VAIHDA-napista.</div>`
+      ? `<div class="who3">${PIGS.map((n) => canvasSlot(() => pigHead(n, s.wearing[n]), 'head')).join('')}</div><div class="who-txt">Pelaat kaikilla kolmella. Vaihda marsua VAIHDA-napista.</div>${m.powerTip ? PIGS.map((n) => `<div class="power power3"><b>${CAST[n].ab}</b> ${m.powerTip[n]}</div>`).join('') : ''}`
       : `<div class="who1">${canvasSlot(() => pigPortrait(pigName, s.wearing[pigName], 30), 'big')}</div>
          <div class="who-txt">${choose ? 'Valitse marsu:' : `Pelaat: <b>${CAST[pigName].nick || CAST[pigName].name}</b>`}</div>
          ${choose ? `<div class="tabs">${PIGS.map((n) => `<button class="tab${n === pigName ? ' on' : ''}" data-pig="${n}">${CAST[n].nick || CAST[n].name}</button>`).join('')}</div>` : ''}
