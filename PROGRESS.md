@@ -2,7 +2,42 @@
 
 Read this first when starting or resuming. Keep it short and current.
 
-## Morning summary
+## Morning summary: chapter 2 (Dec 25)
+
+All chapter 2 milestones (M12–M22) are done on `kpuputti/chapter-2`, in draft
+PR #8 (description updated). Chapter 2 is complete: missions 9–16 ending in
+the Christmas finale "Jouluaamu", Simo and Toopertti, 8 new places, HAHMOT,
+19 hats plus the secret Papanakruunu (1000 papanat), a papana counter with
+room records, a snowy back garden and Christmas lights after the finale, new
+sounds and winter/Christmas music. Unit tests (255) and WebKit iPhone SE E2E
+tests (34, including all 16 missions in order from a fresh save) pass.
+
+**Bug hunt:** four fresh-eyes reviews plus `/code-review high`, fuzz,
+recovery runs, edge cases and a 10-minute papana kid in every room. The
+biggest fixes: a service worker that could leave a blank screen after a
+deploy, Tikva camping by a pig in the basket, presents that couldn't be
+picked up when two overlapped, and an overflowing reward screen. All are in
+`DECISIONS.md` under "Bug hunt 2".
+
+**Cut:** nothing from the chapter 2 cut list.
+
+**Before the kids play:** merge PR #8 to `main` (the Pages workflow deploys
+it). Old saves keep everything and open chapter 2 directly.
+
+**Please playtest on a real iPhone SE:**
+- Mission 9 (Kuka koputtaa?): is the window timing fair? It was eased once.
+- Mission 11 (Liukas lattia): does sliding feel fun or annoying?
+- Mission 12 (Ullakon aarre): is the dark attic too dark? Is 0:30 for the
+  bonus fair when you have to search?
+- Mission 13 (Lumiukon nenä): is the cold meter clear? The time bonus (0:22)
+  depends a bit on luck (which mound hides the carrot).
+- Mission 14 (Sokkelo): is the maze readable when it scrolls?
+- The finale: is switching pigs (VAIHDA) clear while pets chase the bird? Is
+  "under 1:00 played" reachable for the kids?
+- Hearts overall: the difficulty table is in `DECISIONS.md` (M20).
+- After a deploy: open the home-screen app online once, then offline.
+
+## Chapter 1 morning summary (history)
 
 All milestones (M0–M11) are done. The game is complete and playable from
 start to finish: 8 missions, hearts, 10 hats with a wardrobe, a house map
@@ -67,12 +102,11 @@ else from the cut list was cut.
 | M19 Free roam, sound, papana fun | done | Papana counter in free roam (PAPANAT n · ennätys m), per-room record on the map, total on Taco's card, Papanakruunu toast at 1000; the world keeps at most 600 papanat. Winter back garden (`pihaWinter`) once chapter 2 is open, a garland of lights in every free-roam room after the finale. Sounds: nuuski, liuku, narske, vapina, pops, kulkunen; music loops talvi and joulu. |
 | M20 Difficulty and fun pass | done | Careful-kid model (`test/unit/kid.js`) and `difficulty.test.js`; every chapter 2 mission has a time bonus + one skill bonus; table in DECISIONS.md. Mission 9 eased (5 s lure, knocks every 8 s); VINGU! mashing no longer keeps Pilli at the glass. |
 | M21 Verification and bug hunt | done | Four fresh-eyes reviews + `/code-review high`, all findings verified and fixed or explained (DECISIONS.md "Bug hunt 2"). New tests: fuzz meter/timer ranges and the winter garden, recovery runs (`recovery.test.js`), edge cases (`edge.test.js`), 10-minute papana kid in every room (`papanakid.test.js`), all 16 missions in order from a fresh save, mid-mission pause/background/reload, the landscape message. 4× CPU: p95 9.3 ms with 600 papanat; 60 min free roam: no heap growth. |
-| M22 Final check and hand-off | todo | |
+| M22 Final check and hand-off | done | README (chapter 2 and the papana secret for the parent), PR #8 description, this summary. |
 
 ## Now working on
 
-Chapter 2 on branch `kpuputti/chapter-2`. Next: M22 (final check and hand-off). The chapter 1 morning
-summary above is history; write a new one for chapter 2 at the end.
+Nothing: chapter 2 is done. Next is the kids' playtest.
 
 ## Blocked
 
