@@ -31,6 +31,19 @@ function noise({ t = 0.2, vol = 0.2, at = 0, type = 'bandpass', f = 1200, f2, q 
   s.connect(fl).connect(g).connect(out);
   s.start(t0, Math.random() * 0.5, t + 0.05);
 }
+// soft breath of noise: fades in (so it never clicks), filter sweeps f -> f2,
+// volume pulses `pulse` times a second (Tikva's sniff)
+function breath({ t = 0.9, vol = 0.4, at = 0, f = 1300, f2 = 2400, q = 1.2, attack = 0.08, pulse = 8, depth = 0.95, when = null, out = sfxBus }) {
+  const t0 = (when ?? ctx.currentTime) + at;
+  const s = ctx.createBufferSource(), fl = ctx.createBiquadFilter(), g = ctx.createGain(), m = ctx.createGain();
+  s.buffer = noiseBuf; s.loop = true; fl.type = 'bandpass'; fl.Q.value = q;
+  fl.frequency.setValueAtTime(f, t0); fl.frequency.exponentialRampToValueAtTime(f2, t0 + t);
+  g.gain.setValueAtTime(0.0001, t0); g.gain.linearRampToValueAtTime(vol, t0 + attack); g.gain.exponentialRampToValueAtTime(0.0001, t0 + t);
+  const l = ctx.createOscillator(), lg = ctx.createGain(); l.frequency.value = pulse; lg.gain.value = depth / 2; m.gain.value = 1 - depth / 2;
+  l.connect(lg).connect(m.gain); l.start(t0); l.stop(t0 + t);
+  s.connect(fl).connect(g).connect(m).connect(out);
+  s.start(t0, Math.random() * 0.5); s.stop(t0 + t + 0.05);
+}
 const notes = (seq, { type = 'square', len = 0.12, gap = 0.11, vol = 0.12, at = 0 } = {}) =>
   seq.forEach((f, i) => f && tone({ type, f: [f], t: len, vol, at: at + i * gap }));
 const N = { C4: 262, D4: 294, E4: 330, F4: 349, G4: 392, A4: 440, B4: 494, C5: 523, D5: 587, E5: 659, F5: 698, G5: 784, A5: 880, B5: 988, C6: 1047, E6: 1319, G6: 1568, Eb5: 622, Bb4: 466, Ab4: 415, Eb4: 311 };
@@ -42,7 +55,7 @@ export const SOUNDS = {
   pomota: () => { tone({ type: 'triangle', f: [147, 140], t: 0.35, vol: 0.3 }); tone({ type: 'triangle', f: [98, 92], t: 0.7, vol: 0.35, at: 0.4 }); tone({ type: 'square', f: [196, 185], t: 0.6, vol: 0.05, at: 0.4 }); },
   piiloudu: () => { noise({ t: 0.45, f: 3000, f2: 300, q: 2, vol: 0.25 }); tone({ type: 'sine', f: [800, 200], t: 0.45, vol: 0.12 }); },
   papana: () => tone({ type: 'sine', f: [700, 110], t: 0.12, vol: 0.4 }),
-  nuuh: () => [0, 0.18, 0.5, 0.68].forEach((at) => noise({ t: 0.12, f: 2200, q: 3, vol: 0.35, at })),
+  nuuh: () => breath({}),
   hau: () => [0, 0.28].forEach((at) => { tone({ type: 'sawtooth', f: [340, 190], t: 0.16, vol: 0.14, at }); noise({ t: 0.1, f: 900, q: 1, vol: 0.15, at }); }),
   miau: () => tone({ type: 'triangle', f: [520, 880, 600], t: 0.55, vib: 18, vibHz: 7, vol: 0.2 }),
   kehrays: () => noise({ type: 'lowpass', t: 1.3, f: 180, q: 1, vol: 0.5, am: 22 }),
