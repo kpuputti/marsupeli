@@ -88,3 +88,4 @@ last.
 - Bug hunt, screens: the house map is sized from the height left over, so it never gets squashed on short screens. Menu buttons allow swipe scrolling (`touch-action: manipulation`); only in-game controls block it. In landscape a "Käännä puhelin pystyyn" message covers the game and the game pauses.
 - Bug hunt, saves: unknown hats, rooms and mission ids from old or hand-edited saves are dropped.
 - Not changed: button presses while being herded or knocked back are ignored. That is by design (you can't escape a herd with VINGU).
+- Rename to Puipulat: the game name changed from Marsupeli to Puipulat everywhere players and readers see it. The repo name and the `/marsupeli/` URL path stay (GitHub Pages doesn't redirect after a repo rename), and so does the `marsupeli-save` localStorage key, so existing saves still load.

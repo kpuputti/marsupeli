@@ -6,7 +6,7 @@ test('page loads without console errors', async ({ page }) => {
   const errors = trackErrors(page);
   await page.goto('./?debug');
   await page.waitForFunction(() => window.__marsu?.ready);
-  await expect(page.locator('#ui')).toContainText('MARSUPELI');
+  await expect(page.locator('#ui')).toContainText('PUIPULAT');
   expect(errors).toEqual([]);
 });
 

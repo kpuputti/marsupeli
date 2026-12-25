@@ -4,7 +4,7 @@
 // Pages: network first (so updates arrive). Everything else: cache first
 // (file names are hashed by the build).
 const FILES = self.__PRECACHE || [];
-const CACHE = `marsupeli-${self.__VERSION || 'dev'}`;
+const CACHE = `puipulat-${self.__VERSION || 'dev'}`;
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(['./', ...FILES])).then(() => self.skipWaiting()));

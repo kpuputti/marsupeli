@@ -1,4 +1,4 @@
-# Marsupeli
+# Puipulat
 
 A Christmas present: a small mobile web game starring three guinea pigs,
 Toto, Chico and Taco, and the family pets Tikva, Taika, Pulla and Pilli.
@@ -36,7 +36,8 @@ in `game/src/app.js`).
    hand from the Actions tab). It runs the unit tests, builds and deploys.
 4. The game is then at `https://kpuputti.github.io/marsupeli/`.
 
-The build uses the base path `/marsupeli/`. For another repo name, build with
+The build uses the base path `/marsupeli/` (the repo kept the game's old name).
+For another repo name, build with
 `VITE_BASE=/other-name/ npm run build`.
 
 ## Add it to the home screen (for the kids)

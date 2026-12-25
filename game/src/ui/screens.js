@@ -95,7 +95,7 @@ export class Screens {
     const showA2hs = !standalone && !s.seen.a2hsClosed;
     this.render(`
       <div class="corner-btns"><button class="icon-btn" data-go="settings" aria-label="Asetukset">⚙</button></div>
-      <div class="sel-logo">MARSUPELI</div>
+      <div class="sel-logo">PUIPULAT</div>
       <div class="sel-title">Valitse marsu</div>
       <div class="cards">${cards}</div>
       <div class="row-btns"><button class="small-btn" data-go="wardrobe">Hattukaappi</button><button class="small-btn" data-go="map">Talo</button></div>
@@ -281,7 +281,7 @@ export class Screens {
         <div class="info">
           <p>Edistyminen tallentuu tähän puhelimeen automaattisesti.</p>
           <p>Vinkki: lisää peli Koti-valikkoon (Jaa ⎙ → Lisää Koti-valikkoon), niin se aukeaa koko näytölle ja tallennus säilyy varmasti.</p>
-          <p class="credits">Marsupeli · joululahja 2026 · Toto, Chico ja Taco</p>
+          <p class="credits">Puipulat · joululahja 2026 · Toto, Chico ja Taco</p>
         </div>
       </div>
     `, 'sel settings-screen');

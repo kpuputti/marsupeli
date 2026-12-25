@@ -1,4 +1,4 @@
-// Marsupeli storyboard: game-screen scenes (360 x 740 phone screens) and UI.
+// Puipulat storyboard: game-screen scenes (360 x 740 phone screens) and UI.
 
 const CAST = {
   toto: { name: 'Tortilla', nick: 'Toto', tag: 'Äänekäs seikkailija', ab: 'VINGU!', abTxt: 'kova vinkaisu harhauttaa koirat', warn: 'Kova ääni herättää eläimet', stats: [3, 1, 3] },
@@ -36,7 +36,7 @@ function selectScreen(style) {
     </div>`;
   }).join('');
   return `<div class="select sel-${style}">
-    <div class="sel-logo">MARSUPELI</div>
+    <div class="sel-logo">PUIPULAT</div>
     <div class="sel-title">Valitse marsu</div>
     <div class="cards">${cards}</div>
     <div class="sel-btn">Aloita seikkailu ▸</div>

@@ -1,4 +1,4 @@
-// Marsupeli storyboard v2: pixel-art scenes drawn on a real low-res pixel grid.
+// Puipulat storyboard v2: pixel-art scenes drawn on a real low-res pixel grid.
 // Scenes are 120 x 247 game pixels, shown at 3x (360 x 740 css px).
 
 const GS = 3;

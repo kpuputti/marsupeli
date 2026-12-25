@@ -8,7 +8,7 @@ import { join, relative, resolve, sep } from 'node:path';
 function precache() {
   let outDir;
   return {
-    name: 'marsupeli-precache',
+    name: 'puipulat-precache',
     apply: 'build',
     configResolved(c) { outDir = resolve(c.root, c.build.outDir); },
     closeBundle() {
