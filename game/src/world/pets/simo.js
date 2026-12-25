@@ -25,6 +25,8 @@ export const simo = {
   update(p, w, dt) {
     p.t += dt;
     p.moving = false;
+    // a guinea pig hiding near him: he loses interest in it for a while
+    for (const pig of w.pigs) if (pig.hidden && distTo(p, pig) < 50) p.memory[key(pig)] = w.t;
     switch (p.state) {
       case 'wander': {
         p.wanderT -= dt;
@@ -49,9 +51,10 @@ export const simo = {
           break;
         }
         if (p.seekT > 8) { forget(p, w, t); break; }
-        const near = t.kind === 'pig' ? 12 : 20;
+        // pets are bigger and often lie on something solid: sniff from a bit further
+        const near = t.kind === 'pig' ? 12 : 26;
         if (distTo(p, t) < near) { startSniff(p, w, t); break; }
-        walkTo(p, w, t.x - Math.sign(t.x - p.x || 1) * (near - 4), t.y + 1, p.speed, dt, 2);
+        walkTo(p, w, t.x - Math.sign(t.x - p.x || 1) * (near - 8), t.y + 1, p.speed, dt, 2);
         break;
       }
       case 'sniff': {

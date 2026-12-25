@@ -116,3 +116,35 @@ test('broken and hand-edited saves do not crash any screen', async ({ page }) =>
   }
   expect(errors).toEqual([]);
 });
+
+test('missions 9 and 10 through the menus: new friends, hats and rooms', async ({ page }) => {
+  test.setTimeout(90000);
+  const errors = trackErrors(page);
+  await loadRawSave(page, CH1_DONE);
+  await page.getByText('Aloita seikkailu').click();
+  const steps = [
+    { id: 'koputus', friend: 'Toopertti', hat: 'tintti', room: 'tyohuone' },
+    { id: 'nuuskija', friend: 'Simo', hat: 'etsiva', room: 'kylpyhuone' },
+  ];
+  for (const [i, s] of steps.entries()) {
+    if (i === 0) await page.locator('.mrow.now').click();
+    else await page.locator('[data-next]').click();
+    await page.getByText('Aloita ▸').click();
+    await expect(page.locator('.friend')).toContainText(s.friend);
+    await page.locator('.friend [data-ok]').click();
+    await expect(page.locator('.hud')).toBeVisible();
+    expect(await page.evaluate(() => __marsu.app.world.mission.id)).toBe(s.id);
+    await page.evaluate((id) => { __marsu.setSeed(1); __marsu.bot(id); }, s.id);
+    await expect(page.locator('.reward-box')).toBeVisible();
+    const st = await page.evaluate(() => __marsu.state());
+    expect(st.reward.hearts, s.id).toBe(3);
+    expect(st.save.hats).toContain(s.hat);
+    expect(st.save.rooms).toContain(s.room);
+  }
+  const save = await page.evaluate(() => __marsu.state().save);
+  expect(save.met).toContain('toopertti');
+  expect(save.met).toContain('simo');
+  await page.evaluate(() => __marsu.goto('chars'));
+  await expect(page.locator('.sel-title')).toContainText('9 / 9 tavattu');
+  expect(errors).toEqual([]);
+});

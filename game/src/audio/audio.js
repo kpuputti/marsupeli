@@ -103,6 +103,7 @@ export const TRACKS = {
 export const ROOM_MUSIC = {
   olohuone: 'koti', keittio: 'koti', sauna: 'koti', lastenhuone: 'leikki', makuuhuone: 'leikki', piha: 'leikki',
   sohvanalus: 'hiivinta', eteinen: 'hiivinta', talo: 'finaali',
+  lasikuisti: 'leikki', tyohuone: 'hiivinta',
 };
 
 let track = null, trackName = null, stepI = 0, nextT = 0, timer = null;

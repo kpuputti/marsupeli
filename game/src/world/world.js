@@ -207,7 +207,7 @@ export class World {
       pet.hop = 0;
       if (pet.kind === 'tikva') { pet.state = 'rest'; pet.restT = 0.6; pet.alarm = 0; pet.herding = false; }
       else if (pet.kind === 'taika') { pet.state = 'return'; pet.calmT = 2; }
-      else if (pet.kind === 'pilli') { pet.state = 'rest'; pet.restT = 0.8; }
+      else if (pet.kind === 'pilli') { pet.state = 'idle'; pet.excitedT = 0; }
       else pet.state = 'idle';
       return false;
     }

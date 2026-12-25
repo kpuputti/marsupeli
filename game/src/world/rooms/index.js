@@ -7,5 +7,7 @@ import makuuhuone from './makuuhuone.js';
 import piha from './piha.js';
 import talo from './talo.js';
 import sauna from './sauna.js';
+import lasikuisti from './lasikuisti.js';
+import tyohuone from './tyohuone.js';
 
-export const ROOMS = { olohuone, keittio, lastenhuone, sohvanalus, eteinen, makuuhuone, piha, talo, sauna };
+export const ROOMS = { olohuone, keittio, lastenhuone, sohvanalus, eteinen, makuuhuone, piha, talo, sauna, lasikuisti, tyohuone };
