@@ -22,12 +22,7 @@ export const toopertti = {
     if (p.mode === 'outdoor') { outdoor(p, w, dt); return; }
     if (p.mode === 'indoor') { indoor(p, w, dt); return; }
     if (p.mode !== 'window' || !p.windows.length) return;
-    if (!p.placed) {
-      // start at the window nearest to where he was put
-      p.placed = true;
-      p.windows.forEach((win, i) => { if (Math.abs(win.x - p.x) < Math.abs(p.windows[p.wi].x - p.x)) p.wi = i; });
-      place(p);
-    }
+    if (!p.placed) placeAtStart(p);
     p.stT -= dt;
     switch (p.state) {
       case 'perch':
@@ -65,7 +60,7 @@ export const toopertti = {
     if (kind === 'vingu' && p.mode === 'outdoor') { outdoorCall(p, w, pig); return; }
     if (kind === 'vingu' && p.mode === 'indoor') { indoorCall(p, w, pig); return; }
     if (kind !== 'vingu' || p.mode !== 'window' || !p.windows.length) return;
-    p.placed = true;
+    if (!p.placed) placeAtStart(p);
     w.say(p.x, p.y - 12, 'ti-ti-tyy!', '#7fe0ff', 10, 1.1);
     w.sfx('titityy');
     w.emit('tooperttiCalled');
@@ -224,6 +219,12 @@ function indoorCall(p, w, pig) {
   flyIndoor(p, best);
 }
 
+// start at the window nearest to where he was put
+function placeAtStart(p) {
+  p.placed = true;
+  p.windows.forEach((win, i) => { if (Math.abs(win.x - p.x) < Math.abs(p.windows[p.wi].x - p.x)) p.wi = i; });
+  place(p);
+}
 function place(p) { const win = p.windows[p.wi]; p.x = win.x; p.y = win.wy; }
 function flyTo(p, i) {
   p.next = i;

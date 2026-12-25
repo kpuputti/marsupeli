@@ -56,7 +56,7 @@ export const tikva = {
             p.herding = true;
             if (!p.helper) w.stats.caught++;
             w.emit('herded', { pig: pig.name });
-          } else if (p.herding || !w.visible(pig)) {
+          } else if (p.herding || !w.visible(pig) || atHome) {
             p.herding = false; p.state = 'rest'; p.restT = p.helper ? 1.2 : 3.5; p.alarm = 0;
           } else {
             walkTo(p, w, pig.x - pig.face * 6, pig.y + 1, 62, dt, 4);
@@ -88,7 +88,8 @@ export const tikva = {
 
     // noticing
     if (p.state === 'patrol' || p.state === 'alert' || (p.helper && p.state === 'rest' && false)) {
-      const sees = w.visible(pig) && !pig.herd && distTo(p, pig) < p.sight && w.status === 'play' && !p.noHerd;
+      // a pig already home (the basket, the nest) is left alone
+      const sees = w.visible(pig) && !pig.herd && !(home && w.inZone(pig, 'home')) && distTo(p, pig) < p.sight && w.status === 'play' && !p.noHerd;
       if (sees) {
         p.alarm = Math.min(1, p.alarm + dt * (p.helper ? 2 : distTo(p, pig) < 22 ? 1.5 : 0.85));
         p.face = pig.x > p.x ? 1 : -1;

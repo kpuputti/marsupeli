@@ -259,7 +259,7 @@ export class World {
   // update. Returns true when it handled this step.
   chaseStep(pet, dt) {
     const bird = this.petsOf('toopertti')[0];
-    if (!bird || pet.busy > 0 || ['backoff', 'frozen', 'startled', 'shy', 'sleep', 'grumpy', 'walk', 'sniff'].includes(pet.state)) return false;
+    if (!bird || bird.gx == null || pet.busy > 0 || ['backoff', 'frozen', 'startled', 'shy', 'sleep', 'grumpy', 'walk', 'sniff'].includes(pet.state)) return false;
     // Tikva still can't resist a papana
     if (pet.kind === 'tikva') {
       const pap = this.papanat.find((q) => !q.sniffed && Math.hypot(q.x - pet.x, q.y - pet.y) < (pet.smell || 58));

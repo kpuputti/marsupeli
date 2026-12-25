@@ -144,4 +144,15 @@ describe('edge cases', () => {
     step({ x: 0, y: 0 });
     expect(w.status).toBe('lost');
   });
+
+  it('Tikva leaves a pig in the basket alone, and does not camp by it', () => {
+    const { w, step } = startMission('porkkanat', 1);
+    only(w, 'tikva', 'pulla');
+    const tk = w.petsOf('tikva')[0];
+    w.pig.x = 24; w.pig.y = 204;
+    let camped = 0;
+    for (let i = 0; i < 60 * 15; i++) { step({ x: 0, y: 0 }); if (tk.state === 'herd' || tk.state === 'alert') camped++; }
+    expect(w.stats.caught).toBe(0);
+    expect(camped).toBe(0);
+  });
 });

@@ -145,7 +145,7 @@ last.
   | Mission | Bonuses (limit) | Bot time | Kid time | Kid 1♥/2♥/3♥ |
   |---|---|---|---|---|
   | 9 Kuka koputtaa? | not caught, under 0:55 | 30 | 42–53–80 | 4/2/6 |
-  | 10 Nuuskija | no Simo stop, under 0:40 | 27–28–29 | 36–40–48 | 2/6/4 |
+  | 10 Nuuskija | no Simo stop, under 0:40 | 27–28–29 | 36–40–49 | 2/5/5 |
   | 11 Liukas lattia | not licked, under 0:32 | 23 | 29–32–37 | 0/7/5 |
   | 12 Ullakon aarre | not pounced, under 0:30 | 5–7–8 (knows the spots); a searching kid 14–21 | 6–11–18 | 0/0/12 |
   | 13 Lumiukon nenä | nose not taken, under 0:22 | 8–13–19 | 9–21–39 | 0/2/10 |
@@ -158,3 +158,30 @@ last.
 - M20 mission 9: Pilli now stays at the glass 5 s (was 4) and the knocks come every 8 s: with 4 s the kid model got caught 25–35 times at the seed under the windows and never finished 4 runs out of 6.
 - M20 Toopertti's VINGU! call at the windows now waits until the lure is over (lure + 1 s, was 2.5 s): mashing VINGU! kept Pilli at the glass for good (found by the random-play fuzz).
 - M20 missions 12 and 13 stay easy for the kid model (it walks the bot's route, which knows where things are). Real kids must search in the dark/under the mounds, so the limits come from searching times instead.
+
+## Bug hunt 2 (M21)
+
+Found by the fuzz, the four fresh-eyes reviews (simulation and pets; missions 9–16; screens and saves; audio, offline and Safari) and on-purpose checks. Each was verified before fixing.
+
+- Fixed: a pig's stun timer went negative (harmless today, but `stun > 0` checks are everywhere); now clamped at 0. (fuzz)
+- Fixed: the service worker's install and page loads could use the browser's HTTP-cached `index.html` (GitHub Pages max-age 600) after a deploy had removed its JS, leaving a blank screen. Install uses `cache: 'reload'`, page loads `cache: 'no-cache'`, and on a weak connection the cached page answers after 4 s. (audio/offline review)
+- Fixed: muting the game now hands the phone's audio session back (`audioSession.type = 'auto'`), and a refused suspend/resume no longer logs an unhandled rejection. (audio/offline review)
+- Fixed: the reward unlock row overflowed sideways with 3–4 unlocks (mission 8 now gives a hat and two rooms); it wraps into two columns now. Checked at 375×667 and 375×550. (saves review, confirmed in Chrome)
+- Fixed: the mission list kept the last tab forever, so after winning mission 8 it could open on a finished chapter 1, and after "Aloita alusta" on a locked chapter 2. The tab is remembered only while the next mission stays the same. (saves review)
+- Fixed: a worn golden hat was taken off on load if the hat list had lost it; the gold hats are now given back before the worn hats are checked. (saves review, hand-edited saves only)
+- Fixed: tapping locked rooms quickly stacked toasts on top of each other; a new toast replaces the old. (saves review)
+- Fixed: in the finale a pig couldn't pick up its own present when another pig's present lay on top of it; your own is looked for first. (missions review)
+- Fixed: Pulla's "moved by POMOTA" spot in the finale covered Taco's present; she now naps at (30, 262). (missions review)
+- Fixed: the finale's power tips were never shown (the intro only showed one pig's tip) and had a typo; the intro now lists all three. (missions review)
+- Fixed: the time bonuses of the two countdown finales said "alle 1:00"/"alle 1:15" while the clock counts down; they now say "kun kello näyttää vielä yli 2:00 / 0:45". The clocks round up, so 0:00 shows only when time is out. (missions review)
+- Fixed: Tikva camped next to a pig sitting in the basket/nest (in 'herd' without herding) and herded it the moment it stepped out; she now leaves a pig in the home zone alone. (simulation review; regression test in `edge.test.js`)
+- Fixed: Simo going shy in the middle of playing with Pilli left Pilli busy for up to 3 s. (simulation review)
+- Fixed: Simo could stand frozen for seconds when his random wander point was inside furniture; he now picks a free spot and gives up on one after 4 s. (simulation review)
+- Fixed (hardening): Taika's bounding has a fallback when no free spot is found; pets don't chase the bird before he has a floor point; a VINGU! on the very first frame of mission 9 no longer leaves Toopertti's window index wrong. (simulation review, unconfirmed but cheap)
+- Fixed in M20: mashing VINGU! kept Pilli at the windows for good. (fuzz)
+- Open, by design: in mission 15 pushing the stick into a wall counts as standing still, so Chico nibbles. He isn't going anywhere, so it matches the rule.
+- Open, by design: pets busy with Simo react to POMOTA/VINGU! only when the 3 s "both stop" ends.
+- Open, minor: a character-card swipe that starts with a little vertical movement becomes a scroll and is ignored; the ◀ ▶ buttons always work.
+- Open, cosmetic: in the glass veranda Pilli's lure point for the left window is inside the plant, so she stops short and barks after 3 s.
+- Checked, fine: v1 saves (the real chapter-1-complete save) keep all hearts, hats, worn hats and rooms; broken and hand-edited saves don't crash any screen; no save data reaches innerHTML unescaped; every new sound and track is safe (no ramps to 0, every node stopped); all build files are precached and the cache name changes with every deploy; no APIs newer than iOS 15–16 Safari.
+- Checked, fine: recovery runs (20 seeds × 8 missions of random play, then the bot wins), a 10-minute papana kid in every room (2000+ drops, at most 600 on the floor, save 540 bytes), frame time with 600 papanat at 4× CPU throttling (median 8.3 ms, p95 9.3 ms), and 60 minutes of simulated free roam (heap stays 10–15 MB).

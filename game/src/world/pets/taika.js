@@ -72,6 +72,7 @@ function bound(p, w, dt) {
       const x = b.x + 12 + w.rng() * (b.w - 24), y = b.y + 10 + w.rng() * (b.h - 20);
       if (w.free(x, y, TAIKA_BOX) && Math.hypot(x - p.x, y - p.y) > 30) { p.to = [x, y]; break; }
     }
+    if (!p.to) p.to = [p.x, p.y];
     p.legT = 0;
   }
   p.legT = (p.legT || 0) + dt;

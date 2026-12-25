@@ -36,8 +36,16 @@ export const simo = {
           if (t) { p.state = 'seek'; p.target = t; p.seekT = 0; break; }
           if (!p.wanderTo || Math.hypot(p.wanderTo[0] - p.x, p.wanderTo[1] - p.y) < 3) {
             const b = w.room.bounds;
-            p.wanderTo = [b.x + 10 + w.rng() * (b.w - 20), b.y + 10 + w.rng() * (b.h - 20)];
+            // a free spot (one inside furniture can never be reached)
+            p.wanderTo = null; p.wanderAge = 0;
+            for (let i = 0; i < 8 && !p.wanderTo; i++) {
+              const x = b.x + 10 + w.rng() * (b.w - 20), y = b.y + 10 + w.rng() * (b.h - 20);
+              if (w.free(x, y, [14, 4])) p.wanderTo = [x, y];
+            }
           }
+          // and never stand pushing at one spot for long
+          p.wanderAge = (p.wanderAge || 0) + 0.5;
+          if (p.wanderAge > 4) p.wanderTo = null;
         }
         if (p.wanderTo && walkTo(p, w, p.wanderTo[0], p.wanderTo[1], p.speed * 0.5, dt, 3)) p.wanderTo = null;
         break;
@@ -107,7 +115,7 @@ export const simo = {
 export function goShy(p, w, text = 'vink!') {
   // a pig he was freezing can go at once
   if (p.state === 'sniff' && p.target?.kind === 'pig') p.target.freeze = 0;
-  if (p.state === 'sniff' && p.target?.kind !== 'pig' && p.target) p.target.busy = 0;
+  if ((p.state === 'sniff' || p.state === 'play') && p.target?.kind !== 'pig' && p.target) p.target.busy = 0;
   const wasHiding = p.state === 'shy' && p.hiding;
   p.state = 'shy';
   p.shyT = SIMO.shy;
