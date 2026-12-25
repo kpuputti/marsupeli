@@ -1,8 +1,8 @@
 {
-  "name": "marsupeli",
+  "name": "puipulat",
   "version": "1.0.0",
   "private": true,
-  "description": "Marsupeli: a guinea pig adventure for the phone",
+  "description": "Puipulat: a guinea pig adventure for the phone",
   "type": "module",
   "scripts": {
     "dev": "vite",

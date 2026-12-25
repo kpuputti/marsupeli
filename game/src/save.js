@@ -1,4 +1,5 @@
 // Progress saved in localStorage under "marsupeli-save" (shape from the storyboard).
+// The key keeps the game's old name so existing saves still load.
 import { META, ROOM_NAMES } from './missions/meta.js';
 export const KEY = 'marsupeli-save';
 export const VERSION = 1;

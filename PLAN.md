@@ -1,4 +1,4 @@
-# Marsupeli build plan
+# Puipulat build plan
 
 The storyboard (`storyboard/index.html`) is the spec. This file says in what
 order to build it, when each part is done, and how to test it.

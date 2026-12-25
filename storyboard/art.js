@@ -1,4 +1,4 @@
-// Marsupeli storyboard: shared art engine.
+// Puipulat storyboard: shared art engine.
 // Every character is described once as simple primitives (ellipses + polygons):
 //   sil     = body silhouette (union)
 //   base    = base coat colour key

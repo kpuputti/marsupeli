@@ -1,4 +1,4 @@
-// Marsupeli sounds: tiny retro synth effects made live with WebAudio (no audio files).
+// Puipulat sounds: tiny retro synth effects made live with WebAudio (no audio files).
 
 let AC;
 const ac = () => (AC ||= new (window.AudioContext || window.webkitAudioContext)());

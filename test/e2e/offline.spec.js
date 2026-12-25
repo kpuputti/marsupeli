@@ -9,7 +9,7 @@ test('the app has a manifest and icons, and works offline right after the first 
     const icon = await fetch(new URL(m.icons[0].src, href));
     return { name: m.name, display: m.display, icon: icon.status };
   });
-  expect(manifest).toEqual({ name: 'Marsupeli', display: 'standalone', icon: 200 });
+  expect(manifest).toEqual({ name: 'Puipulat', display: 'standalone', icon: 200 });
   const hasSw = await page.evaluate(() => 'serviceWorker' in navigator);
   test.skip(!hasSw, 'no service workers in this browser build');
   // the install step caches the whole game, so no second online visit is needed

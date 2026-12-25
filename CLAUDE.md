@@ -1,4 +1,4 @@
-# Marsupeli
+# Puipulat
 
 A Christmas present: a mobile web game for three kids (ages 12–14) starring
 their guinea pigs Toto, Chico and Taco. It must be done by Christmas Eve

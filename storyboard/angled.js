@@ -1,4 +1,4 @@
-// Marsupeli storyboard v3: the chosen camera (angled top-down pixel art),
+// Puipulat storyboard v3: the chosen camera (angled top-down pixel art),
 // mission list, reward screen and more gameplay scenes.
 
 const MISSIONS = [
