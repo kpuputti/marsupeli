@@ -115,7 +115,7 @@ export class App {
   // Free roaming: all three pigs are in the room (VAIHDA switches), no goal.
   roam(roomId, pigName = this.save.lastPig) {
     const room = ROOMS[roomId];
-    const m = freeRoam(room);
+    const m = freeRoam(room, { met: this.save.met });
     const names = ['toto', 'chico', 'taco'];
     const pigs = names.map((n) => ({ name: n, x: room.spawn[n][0], y: room.spawn[n][1], hat: this.save.wearing[n] ?? null }));
     this.world = new World({ room, mission: m, pigs, seed: this.seed });

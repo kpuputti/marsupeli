@@ -58,7 +58,7 @@ else from the cut list was cut.
 |---|---|---|
 | Storyboard v4 (Luku 2) | done | Approved by the user on Dec 25 with answers in `DECISIONS.md`. |
 | M12 Groundwork: save v2, 16 missions, new screens | done | Save v2 (met, papanat), meta for 16 missions, Simo/Toopertti art + 9 new hats, chapter tabs, map v2, HAHMOT, new friend card, 19-hat wardrobe. Missions 9–16 show "tekeillä" until built. |
-| M13 Simo and Toopertti behaviours | todo | |
+| M13 Simo and Toopertti behaviours | done | `pets/simo.js` (seek, sniff/freeze, trail, play, shy) and `pets/toopertti.js` (perch, fly, chirp, knock, VINGU call); knocks lure pets via `World.lureStep`, Simo's pet sniffs use `pet.busy`. Both visit free roam once met. |
 | M14 Missions 9–10 | todo | |
 | M15 Missions 11–12 | todo | |
 | M16 Missions 13–14 | todo | |
@@ -71,7 +71,7 @@ else from the cut list was cut.
 
 ## Now working on
 
-Chapter 2 on branch `kpuputti/chapter-2`. Next: M13 (Simo and Toopertti behaviours). The chapter 1 morning
+Chapter 2 on branch `kpuputti/chapter-2`. Next: M14 (missions 9–10, lasikuisti and työhuone). The chapter 1 morning
 summary above is history; write a new one for chapter 2 at the end.
 
 ## Blocked

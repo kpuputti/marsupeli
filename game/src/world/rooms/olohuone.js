@@ -12,6 +12,8 @@ export default {
   top: 60,
   bottom: BOTTOM,
   bounds: { x: 6, y: 104, w: 108, h: BOTTOM - 4 - 104 },
+  // Toopertti's window: x, his sill height on the wall, and where pets gather below
+  windows: [{ x: 21, wy: 90, fy: 128 }],
   music: 'olohuone',
   solids: [
     { x: 8, y: 112, w: 22, h: 9 }, // hay bale

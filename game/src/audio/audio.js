@@ -74,6 +74,12 @@ export const SOUNDS = {
   poof: () => noise({ t: 0.3, f: 1500, f2: 400, q: 1, vol: 0.25 }),
   tick: () => tone({ type: 'square', f: [2200], t: 0.03, vol: 0.08 }),
   ovikello: () => { tone({ type: 'sine', f: [N.E5], t: 0.7, vol: 0.25 }); tone({ type: 'sine', f: [N.C5], t: 1.0, vol: 0.25, at: 0.45 }); tone({ type: 'triangle', f: [N.E6], t: 0.3, vol: 0.04 }); },
+  // chapter 2: Toopertti's knock and calls, Simo's shy whine, Pulla's hiss
+  kop: () => { tone({ type: 'square', f: [1400, 700], t: 0.05, vol: 0.12 }); noise({ t: 0.04, type: 'bandpass', f: 2200, q: 3, vol: 0.25 }); },
+  titityy: () => [0, 0.12, 0.24].forEach((at, i) => tone({ type: 'sine', f: i < 2 ? [4200, 3800] : [3600, 2600], t: i < 2 ? 0.07 : 0.22, at, vol: 0.09 })),
+  piip: () => tone({ type: 'sine', f: [3800, 4400], t: 0.08, vol: 0.06 }),
+  vinku: () => tone({ type: 'triangle', f: [900, 1300, 700], t: 0.45, vib: 30, vibHz: 12, vol: 0.12 }),
+  sahina: () => noise({ t: 0.6, type: 'highpass', f: 3000, vol: 0.3 }),
   ovi: () => { tone({ type: 'sawtooth', f: [180, 240, 160], t: 0.5, vib: 20, vibHz: 14, vol: 0.06 }); noise({ t: 0.15, type: 'lowpass', f: 300, vol: 0.3, at: 0.45 }); },
 };
 

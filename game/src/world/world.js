@@ -2,6 +2,7 @@
 import { makeRng } from '../engine/rng.js';
 import { moveAndSlide, inside, dist, findPath, isFree } from '../engine/collide.js';
 import { PETS } from './pets/index.js';
+import { walkTo } from './pets/common.js';
 import { usePower } from './powers.js';
 
 export const DT = 1 / 60;
@@ -17,7 +18,7 @@ export function makePig(name, x, y, hat = null) {
     kind: 'pig', name, x, y, hat, face: name === 'taco' ? -1 : 1, dir: [0, -1],
     moving: false, walkT: 0, speed: PIG_INFO[name].speed,
     hidden: null, hideT: 0, hideFrom: null,
-    wet: 0, stomach: 0, ache: 0, carry: null, stun: 0, kx: 0, ky: 0,
+    wet: 0, stomach: 0, ache: 0, carry: null, stun: 0, kx: 0, ky: 0, freeze: 0,
     herd: null, powerCd: 0, papanat: name === 'taco' ? Infinity : name === 'toto' ? 3 : 4,
     trail: 0, trailEvery: 0, achePapana: 0, home: false, bob: 0,
   };
@@ -184,8 +185,45 @@ export class World {
     if (input.swap && this.pigs.length > 1) this.swap();
     for (let i = 0; i < this.pigs.length; i++) this.updatePig(this.pigs[i], i === this.active ? input : {}, dt);
     for (const p of this.papanat) p.t += dt;
-    for (const pet of this.pets) PETS[pet.kind].update(pet, this, dt);
+    for (const pet of this.pets) {
+      if (pet.lookT > 0) pet.lookT -= dt;
+      if (pet.hissT > 0) pet.hissT -= dt;
+      if (pet.lure && this.lureStep(pet, dt)) continue;
+      if (pet.busy > 0) { pet.busy -= dt; pet.moving = false; pet.t += dt; continue; }
+      PETS[pet.kind].update(pet, this, dt);
+    }
     this.mission?.update?.(this, dt);
+  }
+
+  // A Toopertti knock: the pet runs to the window, barks or jumps at the glass,
+  // then goes back to what it does. Returns true while lured.
+  lureStep(pet, dt) {
+    const L = pet.lure;
+    L.t -= dt;
+    pet.t += dt;
+    pet.moving = false;
+    if (L.t <= 0) {
+      pet.lure = null;
+      pet.hop = 0;
+      if (pet.kind === 'tikva') { pet.state = 'rest'; pet.restT = 0.6; pet.alarm = 0; pet.herding = false; }
+      else if (pet.kind === 'taika') { pet.state = 'return'; pet.calmT = 2; }
+      else if (pet.kind === 'pilli') { pet.state = 'rest'; pet.restT = 0.8; }
+      else pet.state = 'idle';
+      return false;
+    }
+    if (!L.at) {
+      L.walkT = (L.walkT || 0) + dt;
+      if (walkTo(pet, this, L.x, L.y, pet.kind === 'pilli' ? 60 : 50, dt, 3) || L.walkT > 3) L.at = true;
+      return true;
+    }
+    L.sayT -= dt;
+    if (L.sayT <= 0) {
+      L.sayT = 1.1;
+      if (pet.kind === 'pilli') { this.say(pet.x, pet.y - 26, 'Lintu!', '#f29ad0', 11, 0.9); this.sfx('miau'); }
+      else { this.say(pet.x, pet.y - 28, 'HAU!', '#ffffff', 13, 0.8); this.sfx('hau'); }
+    }
+    pet.hop = pet.kind === 'pilli' ? Math.abs(Math.sin(pet.t * 7)) * 6 : 0;
+    return true;
   }
 
   swap() {
@@ -215,6 +253,7 @@ export class World {
       pig.stomach = Math.max(0, pig.stomach - dt * 0.02);
     }
 
+    if (pig.freeze > 0) pig.freeze = Math.max(0, pig.freeze - dt);
     if (pig.herd) {
       const h = pig.herd;
       h.t -= dt;
@@ -235,6 +274,11 @@ export class World {
       return;
     }
 
+    // frozen by Simo's sniff: can't move, but VINGU!/POMOTA still work (they make him shy)
+    if (pig.freeze > 0) {
+      if (input.power && pig.powerCd <= 0 && !pig.home && pig.name !== 'taco') usePower(this, pig);
+      return;
+    }
     if (input.power && pig.powerCd <= 0 && !pig.home) usePower(this, pig);
     if (input.papana && !pig.home) this.dropPapana(pig);
 
@@ -283,7 +327,7 @@ export class World {
 
   // Plain data snapshot for tests and the debug hook.
   snapshot() {
-    const pig = (p) => ({ name: p.name, x: +p.x.toFixed(1), y: +p.y.toFixed(1), hidden: p.hidden, wet: +p.wet.toFixed(2), stomach: +p.stomach.toFixed(2), ache: p.ache, carry: p.carry, home: p.home, herded: !!p.herd, hat: p.hat, papanat: p.papanat === Infinity ? 'inf' : p.papanat });
+    const pig = (p) => ({ name: p.name, x: +p.x.toFixed(1), y: +p.y.toFixed(1), hidden: p.hidden, freeze: +p.freeze.toFixed(2), wet: +p.wet.toFixed(2), stomach: +p.stomach.toFixed(2), ache: p.ache, carry: p.carry, home: p.home, herded: !!p.herd, hat: p.hat, papanat: p.papanat === Infinity ? 'inf' : p.papanat });
     return {
       t: +this.t.toFixed(2), status: this.status, result: this.result || null, active: this.active,
       pigs: this.pigs.map(pig),

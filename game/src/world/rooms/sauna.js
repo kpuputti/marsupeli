@@ -11,6 +11,8 @@ export default {
   top: 60,
   bottom: BOTTOM,
   bounds: { x: 6, y: 104, w: 108, h: BOTTOM - 4 - 104 },
+  // Toopertti's window: x, his sill height on the wall, and where pets gather below
+  windows: [{ x: 86, wy: 79, fy: 110 }],
   music: 'sauna',
   solids: [
     { x: 4, y: 104, w: 26, h: 18 }, // stove

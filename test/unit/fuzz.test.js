@@ -28,6 +28,7 @@ function problemsIn(w, secs, seed) {
   const out = [];
   const b = w.room.bounds, k = kid(seed);
   const busy = new Map(); // pet -> seconds in the same busy state
+  const frozen = new Map(); // pig -> seconds frozen in a row
   for (let i = 0; i < secs * 60 && w.status === 'play'; i++) {
     w.update(k());
     if (i % 10) continue;
@@ -37,6 +38,10 @@ function problemsIn(w, secs, seed) {
       const fb = feetBox(p.x, p.y, PIG_BOX[0], PIG_BOX[1]);
       if (fb.x < b.x - 0.5 || fb.y < b.y - 0.5 || fb.x + fb.w > b.x + b.w + 0.5 || fb.y + fb.h > b.y + b.h + 0.5) out.push(`${p.name} out of the room`);
       if (w.room.solids.some((s) => overlaps(fb, s))) out.push(`${p.name} inside furniture`);
+      const f = p.freeze > 0 ? (frozen.get(p) || 0) + 10 / 60 : 0;
+      frozen.set(p, f);
+      if (f > 3) out.push(`${p.name} frozen too long`);
+      if (p.freeze < 0 || p.freeze > 2.01) out.push(`${p.name} freeze out of range`);
     }
     for (const q of w.pets) {
       if (!Number.isFinite(q.x) || !Number.isFinite(q.y)) out.push(`${q.kind} NaN`);
@@ -44,7 +49,9 @@ function problemsIn(w, secs, seed) {
       const prev = busy.get(q);
       const t = prev && prev.key === key ? prev.t + 10 / 60 : 0;
       busy.set(q, { key, t });
-      if (['sniff', 'herd', 'chase', 'bedtime', 'walk'].includes(q.state) && t > 30) out.push(`${q.kind} stuck in ${q.state}`);
+      if (['sniff', 'herd', 'chase', 'bedtime', 'walk', 'seek', 'trail', 'lured', 'play', 'knock', 'chirp', 'fly'].includes(q.state) && t > 30) out.push(`${q.kind} stuck in ${q.state}`);
+      // (Simo's 'shy' is left out: a kid mashing VINGU! keeps him hiding, by design)
+      if (q.lure && q.lure.t > 4.01) out.push(`${q.kind} lure out of range`);
     }
   }
   return [...new Set(out)];
@@ -62,6 +69,9 @@ describe('random play', () => {
   for (const [id, room] of Object.entries(ROOMS)) {
     it(`free roaming in ${id}`, () => {
       for (let seed = 1; seed <= 2; seed++) expect(problemsIn(make(freeRoam(room), room, ['toto', 'chico', 'taco'], seed), 120, seed), `seed ${seed}`).toEqual([]);
+    });
+    it(`free roaming in ${id} with Simo and Toopertti visiting`, () => {
+      for (let seed = 1; seed <= 2; seed++) expect(problemsIn(make(freeRoam(room, { met: ['simo', 'toopertti'] }), room, ['toto', 'chico', 'taco'], seed), 120, seed), `seed ${seed}`).toEqual([]);
     });
   }
 });

@@ -20,16 +20,34 @@ export const MISSIONS = META.map((m) => ({
 export const missionById = (id) => MISSIONS.find((m) => m.id === id);
 
 // Free roaming in an unlocked room: no goal, the room's pets idle about.
-export function freeRoam(room) {
+export function freeRoam(room, { met = [] } = {}) {
   return {
     free: true,
     kicker: 'VAPAA KULJESKELU',
     title: room.name,
     objective: 'Tutki rauhassa. Ei kiirettä!',
     bonuses: [],
-    setup(w) { room.freeSetup?.(w); },
+    setup(w) {
+      room.freeSetup?.(w);
+      addVisitors(w, room, met);
+    },
     // VINGU noise fades as in the missions (Taika's nose comes faster when it's loud)
     update(w, dt) { w.noise = Math.max(0, w.noise - dt * 0.05); },
     hud: () => ({ clock: '' }),
   };
+}
+
+// Simo and Toopertti visit any room once you've met them (Toopertti only
+// where there is a window).
+export function addVisitors(w, room, met) {
+  if (met.includes('simo') && !w.petsOf('simo').length) {
+    const b = room.bounds;
+    const spots = [[b.x + b.w - 20, b.y + b.h - 14], [b.x + 20, b.y + b.h - 14], [b.x + b.w / 2, b.y + b.h / 2], [b.x + 20, b.y + 20]];
+    const at = spots.find(([x, y]) => w.free(x, y, [14, 4]) && w.pets.every((q) => Math.hypot(q.x - x, q.y - y) > 24)) || spots[2];
+    w.addPet('simo', at[0], at[1], { home: at });
+  }
+  if (met.includes('toopertti') && room.windows?.length && !w.petsOf('toopertti').length) {
+    const win = room.windows[0];
+    w.addPet('toopertti', win.x, win.wy, { windows: room.windows, firstIn: 5, every: 9 });
+  }
 }
