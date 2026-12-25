@@ -54,7 +54,10 @@ else from the cut list was cut.
 
 ## Now working on
 
-Nothing: all milestones done. Waiting for playtesting feedback.
+Chapter 2 (Luku 2), branch `kpuputti/chapter-2`. Step 1: a storyboard v4 proposal
+(the "Luku 2" section at the top of `storyboard/index.html`): Simo and Toopertti,
+missions 9–16, eight new places, the HAHMOT character screen. Waiting for the
+user's comments before building it.
 
 ## Blocked
 
