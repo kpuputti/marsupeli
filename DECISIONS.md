@@ -178,6 +178,8 @@ Found by the fuzz, the four fresh-eyes reviews (simulation and pets; missions 9â
 - Fixed: Simo going shy in the middle of playing with Pilli left Pilli busy for up to 3 s. (simulation review)
 - Fixed: Simo could stand frozen for seconds when his random wander point was inside furniture; he now picks a free spot and gives up on one after 4 s. (simulation review)
 - Fixed (hardening): Taika's bounding has a fallback when no free spot is found; pets don't chase the bird before he has a floor point; a VINGU! on the very first frame of mission 9 no longer leaves Toopertti's window index wrong. (simulation review, unconfirmed but cheap)
+- Fixed: two follow-ups to the service worker fix, from `/code-review high`: when the 4 s fallback answered first, the late network page couldn't update the cache (its `waitUntil` came too late); and the new page fetch followed redirects itself, which WebKit refuses for page loads. The cache update is now registered right away, and redirects stay 'manual'.
+- Already fixed when `/code-review high` reported it: Taika's first bounding leg could crash if no free spot was found.
 - Fixed in M20: mashing VINGU! kept Pilli at the windows for good. (fuzz)
 - Open, by design: in mission 15 pushing the stick into a wall counts as standing still, so Chico nibbles. He isn't going anywhere, so it matches the rule.
 - Open, by design: pets busy with Simo react to POMOTA/VINGU! only when the 3 s "both stop" ends.

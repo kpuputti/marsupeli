@@ -66,12 +66,12 @@ else from the cut list was cut.
 | M18 Mission 16 finale | done | `joulutalo` room (tree, shelf wall with a gap, 6 perches), Toopertti's indoor mode, every pet chasing him (`World.chaseStep`, bumps drop presents), 3:00 timer, Christmas reward lap (snowy window, tree, sweater). Bot 3♥ in ~33 s on 29/30 seeds; sloppy runs win with fewer hearts. E2E: lose at 0:00 → retry, then the bot wins and gets Poronsarvet. |
 | M19 Free roam, sound, papana fun | done | Papana counter in free roam (PAPANAT n · ennätys m), per-room record on the map, total on Taco's card, Papanakruunu toast at 1000; the world keeps at most 600 papanat. Winter back garden (`pihaWinter`) once chapter 2 is open, a garland of lights in every free-roam room after the finale. Sounds: nuuski, liuku, narske, vapina, pops, kulkunen; music loops talvi and joulu. |
 | M20 Difficulty and fun pass | done | Careful-kid model (`test/unit/kid.js`) and `difficulty.test.js`; every chapter 2 mission has a time bonus + one skill bonus; table in DECISIONS.md. Mission 9 eased (5 s lure, knocks every 8 s); VINGU! mashing no longer keeps Pilli at the glass. |
-| M21 Verification and bug hunt | todo | |
+| M21 Verification and bug hunt | done | Four fresh-eyes reviews + `/code-review high`, all findings verified and fixed or explained (DECISIONS.md "Bug hunt 2"). New tests: fuzz meter/timer ranges and the winter garden, recovery runs (`recovery.test.js`), edge cases (`edge.test.js`), 10-minute papana kid in every room (`papanakid.test.js`), all 16 missions in order from a fresh save, mid-mission pause/background/reload, the landscape message. 4× CPU: p95 9.3 ms with 600 papanat; 60 min free roam: no heap growth. |
 | M22 Final check and hand-off | todo | |
 
 ## Now working on
 
-Chapter 2 on branch `kpuputti/chapter-2`. Next: M21 (verification and bug hunt). The chapter 1 morning
+Chapter 2 on branch `kpuputti/chapter-2`. Next: M22 (final check and hand-off). The chapter 1 morning
 summary above is history; write a new one for chapter 2 at the end.
 
 ## Blocked

@@ -21,14 +21,16 @@ self.addEventListener('fetch', (e) => {
     // past the browser's HTTP cache (GitHub Pages: max-age=600), so a stale
     // start page never points at files a new deploy removed; on a weak
     // connection the cached page answers after 4 s
-    const net = fetch(req.url, { cache: 'no-cache', credentials: 'same-origin' }).then((res) => {
-      // only a good start page replaces the cached one (not a 404 page)
-      if (res.ok && !res.redirected && new URL(req.url).pathname === new URL('./', location).pathname) {
+    // (redirects stay 'manual', as for any page load, so the browser follows them)
+    const net = fetch(req.url, { cache: 'no-cache', credentials: 'same-origin', redirect: 'manual' });
+    // a good start page replaces the cached one (not a 404 page), even when
+    // it arrives after the cached page was already shown
+    e.waitUntil(net.then((res) => {
+      if (res.ok && new URL(req.url).pathname === new URL('./', location).pathname) {
         const copy = res.clone();
-        e.waitUntil(caches.open(CACHE).then((c) => c.put('./', copy)));
+        return caches.open(CACHE).then((c) => c.put('./', copy));
       }
-      return res;
-    });
+    }).catch(() => {}));
     const slow = new Promise((ok) => setTimeout(ok, 4000)).then(() => caches.match('./')).then((hit) => hit || net);
     e.respondWith(Promise.race([net.catch(() => caches.match('./')), slow]));
     return;
