@@ -53,7 +53,7 @@ function problemsIn(w, secs, seed) {
       busy.set(q, { key, t });
       if (['sniff', 'herd', 'chase', 'bedtime', 'walk', 'seek', 'trail', 'lured', 'play', 'knock', 'chirp', 'fly'].includes(q.state) && t > 30) out.push(`${q.kind} stuck in ${q.state}`);
       // (Simo's 'shy' is left out: a kid mashing VINGU! keeps him hiding, by design)
-      if (q.lure && q.lure.t > 4.01) out.push(`${q.kind} lure out of range`);
+      if (q.lure && q.lure.t > 6.01) out.push(`${q.kind} lure out of range`);
     }
   }
   return [...new Set(out)];

@@ -11,13 +11,14 @@ import { FEEDER } from '../world/rooms/etupiha.js';
 export const COLD = { deep: 0.075, path: 0.03, warm: 0.3, shiverEnd: 0.4 };
 export const MOUNDS = [[20, 156], [96, 146], [106, 196], [24, 236], [110, 236], [84, 192]];
 export const DIG = 0.8;
+export const M13_TIME = 22;
 
 export default {
   id: 'lumiukko',
   powerTip: { toto: 'Toopertti vastaa ”ti-ti-tyy!” ja palaa ruokintalaudalle. Taikakin perääntyy.' },
   bonuses: [
     { id: 'notSnatched', fi: 'Toopertti ei vie porkkanaa', check: (w) => !w.stats.snatched },
-    { id: 'warm', fi: 'Et palele (KYLMÄ ei täyty)', check: (w) => !w.stats.shivered },
+    { id: 'fast', fi: `Valmis alle ${Math.floor(M13_TIME / 60)}:${String(M13_TIME % 60).padStart(2, '0')}`, check: (w) => w.t < M13_TIME },
   ],
 
   setup(w) {

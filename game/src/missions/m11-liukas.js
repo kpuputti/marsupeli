@@ -5,12 +5,14 @@
 // and licks you if you come near; Simo comes sniffing.
 import { BOWL, looseSlices } from '../world/rooms/kylpyhuone.js';
 
+export const M11_TIME = 32;
+
 export default {
   id: 'liukas',
   powerTip: { chico: 'tuijota Taikaa tai Simoa, niin he perääntyvät.' },
   bonuses: [
-    { id: 'noAche', fi: 'Ei mahakipua (älä liu’u viipaleiden yli)', check: (w) => w.stats.ache === 0 },
     { id: 'dry', fi: 'Taika ei nuolaise sinua', check: (w) => w.stats.licked === 0 },
+    { id: 'fast', fi: `Valmis alle ${Math.floor(M11_TIME / 60)}:${String(M11_TIME % 60).padStart(2, '0')}`, check: (w) => w.t < M11_TIME },
   ],
 
   setup(w) {

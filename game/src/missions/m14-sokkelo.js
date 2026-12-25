@@ -6,14 +6,14 @@
 // about. When Simo sniffs a dog, both stop for a while: a gap to slip through.
 import { SACK } from '../world/rooms/autotalli.js';
 
-export const M14_TIME = 100;
+export const M14_TIME = 45;
 
 export default {
   id: 'sokkelo',
   powerTip: { taco: 'piiloudu, kun Taika herää tai Tikva katsoo. Papanat houkuttelevat Tikvan nuuskimaan.' },
   bonuses: [
     { id: 'notHerded', fi: 'Tikva ei paimenna sinua', check: (w) => w.stats.caught === 0 },
-    { id: 'dry', fi: 'Taika ei nuolaise sinua', check: (w) => w.stats.licked === 0 },
+    { id: 'fast', fi: `Valmis alle ${Math.floor(M14_TIME / 60)}:${String(M14_TIME % 60).padStart(2, '0')}`, check: (w) => w.t < M14_TIME },
   ],
 
   setup(w) {

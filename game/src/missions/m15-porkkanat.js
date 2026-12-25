@@ -8,12 +8,13 @@
 import { PULL_SPOTS, PULLA_SPOT, PULLA_ASIDE } from '../world/rooms/kellari.js';
 
 export const PULL = 2, NIBBLE_AFTER = 1.2, EAT_ALL = 2.5, NEED = 5;
+export const M15_TIME = 38;
 
 export default {
   id: 'porkkanat',
   powerTip: { chico: 'tuijota Tikvaa, niin hän perääntyy hetkeksi. Pullakin siirtyy.' },
   bonuses: [
-    { id: 'notHerded', fi: 'Tikva ei paimenna sinua', check: (w) => w.stats.caught === 0 },
+    { id: 'fast', fi: `Valmis alle ${Math.floor(M15_TIME / 60)}:${String(M15_TIME % 60).padStart(2, '0')}`, check: (w) => w.t < M15_TIME },
     { id: 'noNibble', fi: 'Et syö yhtään porkkanaa', check: (w) => !w.stats.carrotsEaten },
   ],
 

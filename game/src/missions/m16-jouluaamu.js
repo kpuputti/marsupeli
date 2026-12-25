@@ -8,6 +8,7 @@
 import { GAP } from '../world/rooms/joulutalo.js';
 
 export const TIME = 180;
+export const M16_FAST = 60;
 const GIFTS = { toto: 'giftRed', chico: 'giftGreen', taco: 'giftBlue' };
 const GIFT_AT = { toto: [104, 296], chico: [14, 156], taco: [60, 262] };
 const UNDER_TREE = [[86, 136], [97, 138], [108, 136]];
@@ -22,7 +23,7 @@ export default {
     taco: 'piilossa kukaan ei kaada sinua.',
   },
   bonuses: [
-    { id: 'fast', fi: 'Kaikki lahjat alle 2:00', check: (w) => w.t < 120 },
+    { id: 'fast', fi: 'Kaikki lahjat alle 1:00', check: (w) => w.t < M16_FAST },
     { id: 'noDrop', fi: 'Yksikään lahja ei putoa', check: (w) => !w.stats.dropped },
   ],
 

@@ -140,3 +140,21 @@ last.
 - M19 "the house stays decorated" after the finale = a twinkling garland along the top of every free-roam room (the Christmas room has its own lights).
 - M19 the papana record on the house map sits in the room's top-right corner (top-left hid under the "Sohvan alus" label).
 - M19 Etupiha now plays the winter loop, the Christmas room (and the finale) the Christmas loop; both melodies are original.
+- M20 difficulty: "careful kid" = a mission bot's plan run through `test/unit/kid.js` (stick pushed 85 % with ±0.4 rad wobble, a 20–70-frame stop about every 4 s, buttons 6–18 frames late). Bot and kid over seeds 1–12; time in seconds (min–mean–max); kid hearts as count of 1♥/2♥/3♥:
+
+  | Mission | Bonuses (limit) | Bot time | Kid time | Kid 1♥/2♥/3♥ |
+  |---|---|---|---|---|
+  | 9 Kuka koputtaa? | not caught, under 0:55 | 30 | 42–53–80 | 4/2/6 |
+  | 10 Nuuskija | no Simo stop, under 0:40 | 27–28–29 | 36–40–48 | 2/6/4 |
+  | 11 Liukas lattia | not licked, under 0:32 | 23 | 29–32–37 | 0/7/5 |
+  | 12 Ullakon aarre | not pounced, under 0:30 | 5–7–8 (knows the spots); a searching kid 14–21 | 6–11–18 | 0/0/12 |
+  | 13 Lumiukon nenä | nose not taken, under 0:22 | 8–13–19 | 9–21–39 | 0/2/10 |
+  | 14 Sokkelo | not herded, under 0:45 | 28 | 40–44–53 | 2/3/7 |
+  | 15 Kellarin porkkanat | no carrot eaten, under 0:38 | 29 | 37–40–47 | 0/8/4 |
+  | 16 Jouluaamu | under 1:00, no present dropped | 25–35–42 | 46–54–79 | 2/3/7 |
+
+- M20 every chapter 2 mission now has a time bonus plus one skill bonus (as in chapter 1). Dropped as bonuses (the mechanics stay and cost time): mission 11 "no tummy ache", mission 13 "never shivering", mission 14 "not licked", mission 15 "not herded". Mission 11 keeps "not licked" over "no tummy ache" because a straight sloppy run never crossed a loose slice and got 3♥.
+- M20 time limits are ~1.4× the bot except: mission 9 (55 s, ~1.8×: it opens chapter 2 and the bot's timing at the windows is perfect), mission 12 (30 s from a searching kid, not the all-knowing bot), mission 13 (22 s, just above the bot's unluckiest seed: the time depends on which mound hides the carrot) and the finale (1:00, the old 2:00 was never missed).
+- M20 mission 9: Pilli now stays at the glass 5 s (was 4) and the knocks come every 8 s: with 4 s the kid model got caught 25–35 times at the seed under the windows and never finished 4 runs out of 6.
+- M20 Toopertti's VINGU! call at the windows now waits until the lure is over (lure + 1 s, was 2.5 s): mashing VINGU! kept Pilli at the glass for good (found by the random-play fuzz).
+- M20 missions 12 and 13 stay easy for the kid model (it walks the bot's route, which knows where things are). Real kids must search in the dark/under the mounds, so the limits come from searching times instead.

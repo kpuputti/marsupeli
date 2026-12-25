@@ -4,7 +4,7 @@
 // hides), or hide in the box or under the desk so he loses interest.
 import { cubeSpots } from '../world/rooms/tyohuone.js';
 
-export const M10_TIME = 45;
+export const M10_TIME = 40;
 
 export default {
   id: 'nuuskija',

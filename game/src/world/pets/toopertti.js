@@ -70,7 +70,9 @@ export const toopertti = {
     w.sfx('titityy');
     w.emit('tooperttiCalled');
     if (p.state === 'knock' || p.calledT > 0) return;
-    p.calledT = 2.5;
+    // he won't come again until the pets have had their look: mashing VINGU!
+    // can't keep them at the glass for good
+    p.calledT = Math.max(2.5, p.lureSecs + 1);
     let best = 0;
     p.windows.forEach((win, i) => { if (Math.abs(win.x - pig.x) + Math.abs(win.fy - pig.y) * 0.5 < Math.abs(p.windows[best].x - pig.x) + Math.abs(p.windows[best].fy - pig.y) * 0.5) best = i; });
     if (best === p.wi && p.state !== 'fly') { p.next = best; p.state = 'chirp'; p.stT = TOOP.lead; return; }

@@ -6,7 +6,7 @@
 // Simo follows your trail, sniffing.
 import { lurkSpots, ornamentSpots } from '../world/rooms/ullakko.js';
 
-export const M12_TIME = 80;
+export const M12_TIME = 30;
 const KINDS = ['ornRed', 'ornGold', 'ornBlue'];
 const NAMES = { ornRed: 'Punainen pallo!', ornGold: 'Kultapallo!', ornBlue: 'Sininen pallo!' };
 const ICON = { ornRed: '🔴', ornGold: '🟡', ornBlue: '🔵' };

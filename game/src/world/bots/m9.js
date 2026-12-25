@@ -8,7 +8,7 @@ export function m9Bot(w, step) {
   const near = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
   const avoid = (ww) => ww.pets.filter((q) => q.kind === 'pilli' && !q.lure).map((q) => ({ x: q.x - 22, y: q.y - 14, w: 44, h: 28 }));
   const busy = () => !!pilli.lure;
-  for (let guard = 0; guard < 60 && w.status === 'play'; guard++) {
+  for (let guard = 0; guard < 200 && w.status === 'play'; guard++) {
     if (w.pig.carry) { walkTo(w, 20, 234, step, 1200, 3, avoid); continue; }
     if (busy()) {
       const left = w.items.filter((i) => i.kind === 'seed' && !i.taken && !i.stashed).sort((a, b) => near(a, w.pig) - near(b, w.pig));

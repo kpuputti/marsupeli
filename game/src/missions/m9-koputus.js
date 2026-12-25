@@ -5,7 +5,7 @@
 // Getting caught by Pilli makes you drop the seed you carry.
 import { seedSpots } from '../world/rooms/lasikuisti.js';
 
-export const M9_TIME = 50;
+export const M9_TIME = 55;
 
 export default {
   id: 'koputus',
@@ -18,7 +18,7 @@ export default {
   setup(w) {
     for (const [x, y] of seedSpots) w.addItem('seed', x, y, { goal: true });
     w.addPet('pilli', 60, 186, { home: [60, 186], range: 46, speed: 30 });
-    w.addPet('toopertti', w.room.windows[2].x, 99, { windows: w.room.windows, firstIn: 4, every: 7 });
+    w.addPet('toopertti', w.room.windows[2].x, 99, { windows: w.room.windows, firstIn: 4, every: 8, lureSecs: 5 });
     w.ms = { got: 0, tips: 0, hintT: 6, calls: 0 };
     w.hint = 'Kerää siemenet. Kun Toopertti koputtaa, Pilli ryntää ikkunaan!';
   },
