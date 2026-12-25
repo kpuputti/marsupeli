@@ -103,7 +103,7 @@ export class Renderer {
     }
 
     this.drawFx(g, world);
-    world.mission?.drawOver?.(g, world, this);
+    (world.mission?.drawOver ? world.mission : world.room).drawOver?.(g, world, this);
 
     // scale up
     const ctx = this.ctx, S = this.scale * this.dpr;
@@ -288,6 +288,15 @@ const PET_DRAW = {
     if (Math.floor(this.time * 8) % 2) { g.fillStyle = '#ffffff'; g.fillRect(x - 7, tip - 4, 1, 1); g.fillRect(x + 6, tip - 5, 1, 1); }
   },
   pilli(g, p) {
+    if (p.lurking) {
+      // in a box: only the ear tips wiggle when the box rustles
+      if (p.state === 'rustle') {
+        const k = Math.floor(this.time * 14) % 2, x = Math.round(p.x) + k, y = Math.round(p.y) - 16;
+        g.fillStyle = '#2c2a31'; g.fillRect(x - 4, y, 2, 2); g.fillRect(x + 2, y, 2, 2);
+        g.fillStyle = '#e2bd8e'; g.fillRect(x - 6 - k, y + 6, 1, 1); g.fillRect(x + 6 + k, y + 5, 1, 1);
+      }
+      return;
+    }
     const s = petSprite('pilli', p.face < 0);
     const bob = p.moving ? Math.floor(this.time * 12) % 2 : 0;
     const hop = p.state === 'pounce' ? Math.round(Math.abs(Math.sin(this.time * 14)) * 3) : p.state === 'startled' ? 3 : p.busyKind === 'play' && p.busy > 0 ? Math.round(Math.abs(Math.sin(this.time * 9)) * 3) : Math.round(p.hop || 0);

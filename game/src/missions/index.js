@@ -11,8 +11,10 @@ import m7 from './m7-voikukkajahti.js';
 import m8 from './m8-kotiin.js';
 import m9 from './m9-koputus.js';
 import m10 from './m10-nuuskija.js';
+import m11 from './m11-liukas.js';
+import m12 from './m12-aarre.js';
 
-const LOGIC = Object.fromEntries([m1, m2, m3, m4, m5, m6, m7, m8, m9, m10].map((m) => [m.id, m]));
+const LOGIC = Object.fromEntries([m1, m2, m3, m4, m5, m6, m7, m8, m9, m10, m11, m12].map((m) => [m.id, m]));
 export const MISSIONS = META.map((m) => ({
   ...m,
   kicker: m.pig === 'all' ? `TEHTÄVÄ ${m.n} · FINAALI` : m.n === 9 ? 'TEHTÄVÄ 9 · LUKU 2' : `TEHTÄVÄ ${m.n}`,

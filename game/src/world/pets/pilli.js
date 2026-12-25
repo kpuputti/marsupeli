@@ -9,6 +9,7 @@ export const PILLI_BOX = [12, 4];
 export const pilli = {
   init: (o) => ({
     state: o.state || 'idle', home: o.home || [o.x ?? 60, o.y ?? 160], range: o.range ?? 40, speed: o.speed ?? 30,
+    lurkBoxes: o.lurkBoxes ?? null, box: o.lurkBoxes ? 0 : -1, lurkT: 0, lurkIdle: 0, rustleR: o.rustleR ?? 36, leapR: o.leapR ?? 30,
     swatEvery: o.swatEvery ?? 0, swatT: 2, excitedT: 0, restT: 0, yarn: o.yarn ?? null, lovesYarn: !!o.lovesYarn, yarnReach: o.yarnReach ?? 18, playT: 0,
   }),
 
@@ -23,6 +24,7 @@ export const pilli = {
     const speed = p.excitedT > 0 ? p.speed * 1.45 : p.speed;
     const d = distTo(p, pig);
     const canSee = w.visible(pig) && !pig.herd && w.status === 'play';
+    if (p.lurkBoxes && ambush(p, w, dt, pig, d, canSee)) return;
 
     switch (p.state) {
       case 'idle': {
@@ -60,7 +62,7 @@ export const pilli = {
       }
       case 'rest': {
         p.restT -= dt;
-        walkTo(p, w, p.home[0], p.home[1], p.speed * 0.5, dt);
+        if (!p.lurkBoxes) walkTo(p, w, p.home[0], p.home[1], p.speed * 0.5, dt);
         if (p.restT <= 0) p.state = 'idle';
         break;
       }
@@ -106,6 +108,9 @@ export const pilli = {
       if (p.state === 'play') return;
       p.state = 'frozen'; p.stT = 2.0;
       w.say(p.x, p.y - 24, '...', '#ffffff', 13, 1.2);
+    } else if (kind === 'piiloudu' && p.state === 'rustle') {
+      p.state = 'peek'; p.peekT = 0.8; p.lurking = false;
+      w.say(p.x, p.y - 22, '?', '#ffffff', 13, 0.6);
     } else if (kind === 'piiloudu' && p.state === 'chase') {
       p.state = 'idle';
       w.say(p.x, p.y - 22, '?', '#ffffff', 13, 0.6);
@@ -113,6 +118,87 @@ export const pilli = {
     void pig;
   },
 };
+
+// Ambush mode (the attic): Pilli lurks in a box. Come close and the box
+// rustles; still close when it stops, and she leaps out at you. Back off in
+// time and she peeks out, then sneaks off to another box. Returns true when
+// it handled this step.
+function ambush(p, w, dt, pig, d, canSee) {
+  const boxes = p.lurkBoxes;
+  if (p.state === 'lurk' || p.state === 'rustle') p.lurking = true;
+  switch (p.state) {
+    case 'idle':
+      p.state = 'toBox';
+      p.box = nextBox(p, w, pig);
+      return true;
+    case 'toBox': {
+      const [bx, by] = boxes[p.box];
+      if (walkTo(p, w, bx, by, p.speed * 1.2, dt, 2)) { p.state = 'lurk'; p.lurkT = 1.2; p.lurkIdle = 0; p.lurking = true; p.face = -p.face; }
+      return true;
+    }
+    case 'lurk':
+      p.lurkT -= dt;
+      p.lurkIdle += dt;
+      // bored of waiting: sneak to a box closer to the guinea pig
+      if (p.lurkIdle > 7 && d > 56) { p.state = 'idle'; p.lurking = false; return true; }
+      if (p.lurkT <= 0 && canSee && d < p.rustleR) {
+        p.state = 'rustle'; p.rT = 0.65;
+        w.say(p.x, p.y - 16, 'rapina...', '#b3adc7', 10, 0.9);
+        w.sfx('rapina');
+        w.emit('rustle');
+      }
+      return true;
+    case 'rustle':
+      p.rT -= dt;
+      if (p.rT > 0) return true;
+      p.lurking = false;
+      if (canSee && d < p.leapR) {
+        p.state = 'leap'; p.leapT = 0.45;
+        p.tx = pig.x + (pig.moving ? pig.dir[0] * pig.speed * 0.25 : 0); p.ty = pig.y + (pig.moving ? pig.dir[1] * pig.speed * 0.25 : 0);
+        p.face = pig.x > p.x ? 1 : -1;
+        w.say(p.x, p.y - 26, 'MIAU!', '#f29ad0', 14, 0.9);
+        w.sfx('miau');
+        w.emit('leap');
+      } else {
+        p.state = 'peek'; p.peekT = 0.9;
+        w.say(p.x, p.y - 22, '?', '#ffffff', 13, 0.6);
+      }
+      return true;
+    case 'leap': {
+      p.leapT -= dt;
+      const dx = p.tx - p.x, dy = p.ty - p.y, dd = Math.hypot(dx, dy);
+      if (dd > 1) { w.move(p, (dx / dd) * Math.min(dd, 130 * dt), (dy / dd) * Math.min(dd, 130 * dt), PILLI_BOX); p.moving = true; }
+      else { p.tx = pig.x; p.ty = pig.y; }
+      if (Math.hypot(pig.x - p.x, pig.y - p.y) < 11 && pig.stun <= 0 && w.visible(pig)) {
+        p.state = 'pounce'; p.pounceT = 1.0;
+        w.stats.caught++;
+        w.bump(pig, Math.sign(pig.x - p.x || 1) * 34, 0, 0.9);
+        w.say(p.x, p.y - 24, 'tassu tassu!', '#f29ad0', 11, 1.1);
+        w.emit('pounce', { pig: pig.name });
+      } else if (p.leapT <= 0) { p.state = 'rest'; p.restT = 1.0; w.say(p.x, p.y - 22, 'hups', '#f29ad0', 10, 0.7); }
+      return true;
+    }
+    case 'peek':
+      p.peekT -= dt;
+      if (p.peekT <= 0) p.state = 'idle';
+      return true;
+  }
+  p.lurking = false;
+  return false;
+}
+
+// the next box: one near the guinea pig, but not right next to it (and not
+// the one she was just in)
+function nextBox(p, w, pig) {
+  let best = p.box, bd = Infinity;
+  p.lurkBoxes.forEach(([x, y], i) => {
+    if (i === p.box && p.lurkBoxes.length > 1) return;
+    const dd = Math.hypot(x - pig.x, y - pig.y);
+    const score = (dd < 44 ? 200 - dd : dd) + w.rng() * 24;
+    if (score < bd) { bd = score; best = i; }
+  });
+  return best;
+}
 
 export function startPlay(p, w, yarn, secs = 4) {
   p.state = 'play'; p.playT = secs;

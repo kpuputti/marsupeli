@@ -60,7 +60,7 @@ else from the cut list was cut.
 | M12 Groundwork: save v2, 16 missions, new screens | done | Save v2 (met, papanat), meta for 16 missions, Simo/Toopertti art + 9 new hats, chapter tabs, map v2, HAHMOT, new friend card, 19-hat wardrobe. Missions 9–16 show "tekeillä" until built. |
 | M13 Simo and Toopertti behaviours | done | `pets/simo.js` (seek, sniff/freeze, trail, play, shy) and `pets/toopertti.js` (perch, fly, chirp, knock, VINGU call); knocks lure pets via `World.lureStep`, Simo's pet sniffs use `pet.busy`. Both visit free roam once met. |
 | M14 Missions 9–10 | done | Rooms `lasikuisti` (3 windows, seeds) and `tyohuone` (desk, box, Pulla's cushion). Bots win both with 3♥ (~34 s and ~28 s); sloppy bots still win with fewer hearts. Fun checklist: Pilli barks "Lintu!" at the knocks, Pulla hisses SSSH! at Simo, Simo peeks from his hiding spot. E2E plays both through the menus with the new friend cards. |
-| M15 Missions 11–12 | todo | |
+| M15 Missions 11–12 | done | Sliding floors (`room.slippery` + `grip` mats) for the bathroom; Pilli's ambush mode and darkness for the attic. Bots win with 3♥ (m11 ~23 s, m12 5–11 s with every pig, the bot knows where the ornaments are); sloppy runs get licked/sniffed or pounced and win with 2♥. Unit tests: sliding never ends inside a solid, and a corner-escape fuzz. |
 | M16 Missions 13–14 | todo | |
 | M17 Mission 15 | todo | |
 | M18 Mission 16 finale | todo | |
@@ -71,7 +71,7 @@ else from the cut list was cut.
 
 ## Now working on
 
-Chapter 2 on branch `kpuputti/chapter-2`. Next: M15 (missions 11–12, kylpyhuone sliding and ullakko darkness). The chapter 1 morning
+Chapter 2 on branch `kpuputti/chapter-2`. Next: M16 (missions 13–14, etupiha snow and autotalli maze). The chapter 1 morning
 summary above is history; write a new one for chapter 2 at the end.
 
 ## Blocked

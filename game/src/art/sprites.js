@@ -99,6 +99,9 @@ const ITEMS = {
   dust: [14, 10, (P) => { P.ellipse(7, 5.5, 7, 4.5, '#6d6684'); P.ellipse(7, 4.5, 6, 3.6, '#8d86a3'); [[3, 3], [8, 2], [11, 5], [2, 6], [6, 6]].forEach(([x, y]) => P.set(x, y, '#b3adc7')); }],
   seed: [4, 3, (P) => { P.rect(0, 0, 4, 3, '#2c2a31'); P.rect(1, 0, 2, 1, '#e9e1f7'); P.set(3, 2, '#1b1a1f'); }],
   hayCube: [8, 7, (P) => { P.rect(0, 1, 8, 6, '#c7cf5a'); P.rect(0, 1, 8, 1, '#e6ec8f'); P.rect(3, 2, 1, 5, '#9aa83c'); P.rect(6, 2, 1, 5, '#9aa83c'); P.set(1, 0, '#e6ec8f'); P.set(5, 0, '#e6ec8f'); }],
+  ornRed: [7, 9, (P) => { P.rect(2, 0, 3, 2, '#c9bfe9'); P.ellipse(3.5, 5.5, 3.5, 3.5, '#d9584a'); P.rect(1, 4, 2, 2, '#ff9a8a'); P.rect(0, 6, 7, 1, '#ffd23f'); }],
+  ornGold: [7, 9, (P) => { P.rect(2, 0, 3, 2, '#c9bfe9'); P.ellipse(3.5, 5.5, 3.5, 3.5, '#e0a920'); P.rect(1, 4, 2, 2, '#fff5b0'); P.rect(0, 6, 7, 1, '#d9584a'); }],
+  ornBlue: [7, 9, (P) => { P.rect(2, 0, 3, 2, '#c9bfe9'); P.ellipse(3.5, 5.5, 3.5, 3.5, '#4f78b8'); P.rect(1, 4, 2, 2, '#bfe3ff'); P.rect(0, 6, 7, 1, '#f1ece2'); }],
   papana: [3, 2, (P) => { P.rect(0, 0, 3, 2, '#4a2e1c'); P.set(0, 0, '#7a5236'); P.set(2, 1, '#2a180c'); }],
   bag: [16, 14, (P) => { P.rect(1, 4, 14, 10, '#7a4a2a'); P.rect(1, 4, 14, 2, '#a8693d'); P.rect(5, 0, 6, 1, '#5b3519'); P.rect(4, 1, 1, 4, '#5b3519'); P.rect(11, 1, 1, 4, '#5b3519'); P.rect(6, 8, 4, 2, '#e9c46a'); }],
 };

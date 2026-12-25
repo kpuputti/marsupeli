@@ -117,7 +117,7 @@ test('broken and hand-edited saves do not crash any screen', async ({ page }) =>
   expect(errors).toEqual([]);
 });
 
-test('missions 9 and 10 through the menus: new friends, hats and rooms', async ({ page }) => {
+test('missions 9 to 12 through the menus: new friends, hats and rooms', async ({ page }) => {
   test.setTimeout(90000);
   const errors = trackErrors(page);
   await loadRawSave(page, CH1_DONE);
@@ -125,15 +125,21 @@ test('missions 9 and 10 through the menus: new friends, hats and rooms', async (
   const steps = [
     { id: 'koputus', friend: 'Toopertti', hat: 'tintti', room: 'tyohuone' },
     { id: 'nuuskija', friend: 'Simo', hat: 'etsiva', room: 'kylpyhuone' },
+    { id: 'liukas', hat: 'suihku', room: 'ullakko' },
+    { id: 'aarre', pig: 'Chico', hat: 'otsalamppu', room: 'etupiha' },
   ];
   for (const [i, s] of steps.entries()) {
     if (i === 0) await page.locator('.mrow.now').click();
     else await page.locator('[data-next]').click();
+    if (s.pig) await page.locator('.intro [data-pig]', { hasText: s.pig }).click();
     await page.getByText('Aloita ▸').click();
-    await expect(page.locator('.friend')).toContainText(s.friend);
-    await page.locator('.friend [data-ok]').click();
+    if (s.friend) {
+      await expect(page.locator('.friend')).toContainText(s.friend);
+      await page.locator('.friend [data-ok]').click();
+    }
     await expect(page.locator('.hud')).toBeVisible();
     expect(await page.evaluate(() => __marsu.app.world.mission.id)).toBe(s.id);
+    if (s.pig) expect(await page.evaluate(() => __marsu.app.world.pig.name)).toBe(s.pig.toLowerCase());
     await page.evaluate((id) => { __marsu.setSeed(1); __marsu.bot(id); }, s.id);
     await expect(page.locator('.reward-box')).toBeVisible();
     const st = await page.evaluate(() => __marsu.state());
@@ -146,5 +152,13 @@ test('missions 9 and 10 through the menus: new friends, hats and rooms', async (
   expect(save.met).toContain('simo');
   await page.evaluate(() => __marsu.goto('chars'));
   await expect(page.locator('.sel-title')).toContainText('9 / 9 tavattu');
+  // the new rooms can be roamed from the map
+  for (const room of ['kylpyhuone', 'ullakko']) {
+    await page.evaluate(() => __marsu.goto('map'));
+    await page.locator(`.map-room[data-room=${room}]`).click();
+    await expect(page.locator('.hud')).toBeVisible();
+    expect(await page.evaluate(() => __marsu.app.world.room.id)).toBe(room);
+    await page.evaluate(() => __marsu.step(300));
+  }
   expect(errors).toEqual([]);
 });

@@ -79,6 +79,7 @@ export const SOUNDS = {
   titityy: () => [0, 0.12, 0.24].forEach((at, i) => tone({ type: 'sine', f: i < 2 ? [4200, 3800] : [3600, 2600], t: i < 2 ? 0.07 : 0.22, at, vol: 0.09 })),
   piip: () => tone({ type: 'sine', f: [3800, 4400], t: 0.08, vol: 0.06 }),
   vinku: () => tone({ type: 'triangle', f: [900, 1300, 700], t: 0.45, vib: 30, vibHz: 12, vol: 0.12 }),
+  rapina: () => [0, 0.09, 0.2, 0.27, 0.4].forEach((at) => noise({ t: 0.06, type: 'bandpass', f: 2600, q: 1.5, vol: 0.2, at })),
   sahina: () => noise({ t: 0.6, type: 'highpass', f: 3000, vol: 0.3 }),
   ovi: () => { tone({ type: 'sawtooth', f: [180, 240, 160], t: 0.5, vib: 20, vibHz: 14, vol: 0.06 }); noise({ t: 0.15, type: 'lowpass', f: 300, vol: 0.3, at: 0.45 }); },
 };
@@ -103,7 +104,7 @@ export const TRACKS = {
 export const ROOM_MUSIC = {
   olohuone: 'koti', keittio: 'koti', sauna: 'koti', lastenhuone: 'leikki', makuuhuone: 'leikki', piha: 'leikki',
   sohvanalus: 'hiivinta', eteinen: 'hiivinta', talo: 'finaali',
-  lasikuisti: 'leikki', tyohuone: 'hiivinta',
+  lasikuisti: 'leikki', tyohuone: 'hiivinta', kylpyhuone: 'leikki', ullakko: 'hiivinta',
 };
 
 let track = null, trackName = null, stepI = 0, nextT = 0, timer = null;

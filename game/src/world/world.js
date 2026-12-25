@@ -19,7 +19,7 @@ export function makePig(name, x, y, hat = null) {
     moving: false, walkT: 0, speed: PIG_INFO[name].speed,
     hidden: null, hideT: 0, hideFrom: null,
     wet: 0, stomach: 0, ache: 0, carry: null, stun: 0, kx: 0, ky: 0, freeze: 0,
-    herd: null, powerCd: 0, papanat: name === 'taco' ? Infinity : name === 'toto' ? 3 : 4,
+    herd: null, powerCd: 0, vx: 0, vy: 0, sliding: false, papanat: name === 'taco' ? Infinity : name === 'toto' ? 3 : 4,
     trail: 0, trailEvery: 0, achePapana: 0, home: false, bob: 0,
   };
 }
@@ -76,6 +76,8 @@ export class World {
   inZone(e, name) { const z = typeof name === 'string' ? this.room.zones[name] : name; return !!z && inside(e.x, e.y - 1, z); }
   hideAt(e) { return this.room.hides.find((h) => inside(e.x, e.y - 1, h)) || null; }
   visible(pig) { return !pig.hidden && !pig.home; }
+  // wet tiles (room.slippery) slide, except on the grip rects (bath mats)
+  slippery(e) { return !!this.room.slippery && !(this.room.grip || []).some((r) => inside(e.x, e.y - 1, r)); }
   path(from, to, box = PIG_BOX, extra = null) { return findPath(from.x, from.y, to[0], to[1], box[0], box[1], extra ? this.solids().concat(extra) : this.solids(), this.room.bounds); }
   free(x, y, box = PIG_BOX) { return isFree(x, y, box[0], box[1], this.solids(), this.room.bounds); }
 
@@ -254,6 +256,8 @@ export class World {
     }
 
     if (pig.freeze > 0) pig.freeze = Math.max(0, pig.freeze - dt);
+    pig.sliding = false;
+    if (pig.herd || pig.stun > 0 || pig.freeze > 0 || pig.hidden || pig.home) { pig.vx = 0; pig.vy = 0; }
     if (pig.herd) {
       const h = pig.herd;
       h.t -= dt;
@@ -289,26 +293,48 @@ export class World {
       else return;
     }
 
-    if (mag > 0.15) {
-      let speed = pig.speed * (pig.wet > 0 ? 0.5 : 1) * (pig.ache ? 0.55 : 1) * (pig.carry ? 0.9 : 1);
-      speed *= this.mission?.speedScale?.(this, pig) ?? 1;
-      const vx = (ix / Math.max(mag, 1e-6)) * mag * speed, vy = (iy / Math.max(mag, 1e-6)) * mag * speed;
-      const ox = pig.x, oy = pig.y;
-      this.move(pig, vx * dt, vy * dt);
-      const moved = Math.hypot(pig.x - ox, pig.y - oy);
+    const want = mag > 0.15;
+    let speed = pig.speed * (pig.wet > 0 ? 0.5 : 1) * (pig.ache ? 0.55 : 1) * (pig.carry ? 0.9 : 1);
+    speed *= this.mission?.speedScale?.(this, pig) ?? 1;
+    const s = want ? speed / Math.max(Math.hypot(ix, iy), 1) : 0;
+    const tvx = ix * s, tvy = iy * s;
+    const slip = this.slippery(pig);
+    if (slip) {
+      // momentum: you speed up and turn slowly, and keep sliding after letting go
+      const k = Math.min(1, (want ? 3 : 1.1) * dt);
+      pig.vx += (tvx - pig.vx) * k; pig.vy += (tvy - pig.vy) * k;
+      if (!want && Math.hypot(pig.vx, pig.vy) < 2) { pig.vx = 0; pig.vy = 0; }
+    } else { pig.vx = tvx; pig.vy = tvy; }
+    if (!pig.vx && !pig.vy) return;
+    const ox = pig.x, oy = pig.y;
+    const r = this.move(pig, pig.vx * dt, pig.vy * dt);
+    if (slip) {
+      // bounce a little off walls; a hard hit says so
+      const hard = (r.hitX && Math.abs(pig.vx) > 24) || (r.hitY && Math.abs(pig.vy) > 24);
+      if (r.hitX) pig.vx *= -0.25;
+      if (r.hitY) pig.vy *= -0.25;
+      if (hard && pig === this.pig) { this.sfx('pomps', 0.5); this.say(pig.x, pig.y - 20, 'bonk!', '#9fd8ff', 10, 0.7); this.emit('bonk'); }
+    }
+    const moved = Math.hypot(pig.x - ox, pig.y - oy);
+    if (want) {
       if (Math.abs(ix) > 0.15) pig.face = ix > 0 ? 1 : -1;
       pig.dir = [ix / mag, iy / mag];
-      if (moved > 0.05) {
-        pig.moving = true;
-        const step0 = Math.floor(pig.walkT * 4);
-        pig.walkT += dt * (speed / 40);
-        // tiny footsteps for the pig you control (quieter when sneaking)
-        if (pig === this.pig && Math.floor(pig.walkT * 4) !== step0) this.sfx('askel', mag < 0.7 ? 0.4 : 1);
-        if (pig.trailEvery && !(pig.sneakSafe && mag < 0.7)) {
-          pig.trail += moved;
-          if (pig.trail >= pig.trailEvery) { pig.trail = 0; this.dropPapana(pig, true); }
-        }
-      }
+    }
+    if (moved <= 0.05) return;
+    if (slip && !want) {
+      // sliding with the legs still: a little spray of water
+      pig.sliding = true;
+      if (this.fxRng() < 0.12) this.fx.parts.push({ x: pig.x - pig.face * 5, y: pig.y - 1, vx: -pig.vx * 0.3, vy: -12, c: '#9fd8ff', t: 0, life: 0.35, g: 50 });
+      return;
+    }
+    pig.moving = true;
+    const step0 = Math.floor(pig.walkT * 4);
+    pig.walkT += dt * (speed / 40);
+    // tiny footsteps for the pig you control (quieter when sneaking)
+    if (pig === this.pig && Math.floor(pig.walkT * 4) !== step0) this.sfx('askel', mag < 0.7 ? 0.4 : 1);
+    if (pig.trailEvery && !(pig.sneakSafe && mag < 0.7)) {
+      pig.trail += moved;
+      if (pig.trail >= pig.trailEvery) { pig.trail = 0; this.dropPapana(pig, true); }
     }
   }
 

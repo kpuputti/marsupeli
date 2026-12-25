@@ -4,5 +4,7 @@ import { m7Bot } from './m7.js';
 import { m8Bot } from './m8.js';
 import { m9Bot } from './m9.js';
 import { m10Bot } from './m10.js';
+import { m11Bot } from './m11.js';
+import { m12Bot } from './m12.js';
 
-export const BOTS = { leikkitunti: m6Bot, voikukkajahti: m7Bot, kotiin: m8Bot, koputus: m9Bot, nuuskija: m10Bot };
+export const BOTS = { leikkitunti: m6Bot, voikukkajahti: m7Bot, kotiin: m8Bot, koputus: m9Bot, nuuskija: m10Bot, liukas: m11Bot, aarre: m12Bot };
