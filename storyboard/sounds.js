@@ -30,6 +30,21 @@ function noise({ t = 0.2, vol = 0.2, at = 0, type = 'bandpass', f = 1200, f2, q 
   s.connect(fl).connect(g).connect(c.destination);
   s.start(t0);
 }
+// soft breath of noise: fades in (so it never clicks), filter sweeps f -> f2,
+// volume pulses `pulse` times a second
+function breath({ t = 0.9, vol = 0.4, at = 0, f = 1300, f2 = 2400, q = 1.2, attack = 0.08, pulse = 8, depth = 0.95 }) {
+  const c = ac(), t0 = c.currentTime + at;
+  const buf = c.createBuffer(1, Math.ceil(c.sampleRate * t), c.sampleRate), d = buf.getChannelData(0);
+  for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+  const s = c.createBufferSource(), fl = c.createBiquadFilter(), g = c.createGain(), m = c.createGain();
+  s.buffer = buf; fl.type = 'bandpass'; fl.Q.value = q;
+  fl.frequency.setValueAtTime(f, t0); fl.frequency.exponentialRampToValueAtTime(f2, t0 + t);
+  g.gain.setValueAtTime(0.0001, t0); g.gain.linearRampToValueAtTime(vol, t0 + attack); g.gain.exponentialRampToValueAtTime(0.0001, t0 + t);
+  const l = c.createOscillator(), lg = c.createGain(); l.frequency.value = pulse; lg.gain.value = depth / 2; m.gain.value = 1 - depth / 2;
+  l.connect(lg).connect(m.gain); l.start(t0); l.stop(t0 + t);
+  s.connect(fl).connect(g).connect(m).connect(c.destination);
+  s.start(t0);
+}
 const notes = (seq, { type = 'square', len = 0.12, gap = 0.11, vol = 0.12, at = 0 } = {}) =>
   seq.forEach((f, i) => f && tone({ type, f: [f], t: len, vol, at: at + i * gap }));
 const N = { C5: 523, D5: 587, E5: 659, F5: 698, G5: 784, A5: 880, B5: 988, C6: 1047, E6: 1319, G6: 1568, C4: 262, E4: 330, G4: 392, A4: 440, F4: 349, D4: 294, B4: 494 };
@@ -40,7 +55,7 @@ const SOUNDS = [
   { id: 'pomota', fi: 'POMOTA', en: 'Chico’s silent stare', note: 'A low “dun… DUN”. Silent boss, loud music.', play: () => { tone({ type: 'triangle', f: [147, 140], t: 0.35, vol: 0.3 }); tone({ type: 'triangle', f: [98, 92], t: 0.7, vol: 0.35, at: 0.4 }); tone({ type: 'square', f: [196, 185], t: 0.6, vol: 0.05, at: 0.4 }); } },
   { id: 'piiloudu', fi: 'PIILOUDU', en: 'Taco vanishes', note: 'A falling whoosh into the shadows.', play: () => { noise({ t: 0.45, f: 3000, f2: 300, q: 2, vol: 0.25 }); tone({ type: 'sine', f: [800, 200], t: 0.45, vol: 0.12 }); } },
   { id: 'papana', fi: 'PAPANA', en: 'Plop', note: 'A tiny pitch drop. Short, so it never gets annoying.', play: () => { tone({ type: 'sine', f: [700, 110], t: 0.12, vol: 0.4 }); } },
-  { id: 'nuuh', fi: 'Nuuh nuuh', en: 'Tikva sniffs', note: 'Two quick puffs of filtered noise.', play: () => { [0, 0.18, 0.5, 0.68].forEach((at) => noise({ t: 0.12, f: 2200, q: 3, vol: 0.35, at })); } },
+  { id: 'nuuh', fi: 'Nuuh nuuh', en: 'Tikva sniffs', note: 'One breathy “ffff” pulsing eight times a second. Fades in, so it never clicks.', play: () => { breath({}); } },
   { id: 'hau', fi: 'Hau!', en: 'Taika barks', note: 'Saw wave dropping, plus noise. Friendly, not scary.', play: () => { [0, 0.28].forEach((at) => { tone({ type: 'sawtooth', f: [340, 190], t: 0.16, vol: 0.14, at }); noise({ t: 0.1, f: 900, q: 1, vol: 0.15, at }); }); } },
   { id: 'miau', fi: 'Miau?', en: 'Pilli wants to play', note: 'Up-and-down slide with vibrato.', play: () => { tone({ type: 'triangle', f: [520, 880, 600], t: 0.55, vib: 18, vibHz: 7, vol: 0.2 }); } },
   { id: 'kehrays', fi: 'Hrrr…', en: 'Pulla purrs (and won’t move)', note: 'Low noise pulsing 22 times a second.', play: () => { noise({ type: 'lowpass', t: 1.3, f: 180, q: 1, vol: 0.5, am: 22 }); } },
@@ -56,3 +71,4 @@ const SOUNDS = [
     for (let r = 0; r < 2; r++) { notes(mel, { gap: 0.15, len: 0.12, vol: 0.07, at: r * 2.4 }); notes(bass, { type: 'triangle', gap: 0.3, len: 0.22, vol: 0.2, at: r * 2.4 }); for (let i = 0; i < 8; i++) noise({ t: 0.04, type: 'highpass', f: 6000, vol: 0.06, at: r * 2.4 + i * 0.3 + 0.15 }); }
   } },
 ];
+
