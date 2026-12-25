@@ -11,16 +11,20 @@ html, body {
   font: 400 15px/1.3 'Pixelify Sans', monospace;
   overflow: hidden; overscroll-behavior: none;
   -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
-  -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  /* never pinch-zoom (Mobile Safari ignores user-scalable=no); pan-y keeps menu screens scrollable */
+  touch-action: pan-y;
   -webkit-text-size-adjust: 100%;
 }
 #app { position: fixed; inset: 0; height: 100dvh; overflow: hidden; }
 #screen { touch-action: none; position: absolute; left: 50%; top: 0; transform: translateX(-50%); image-rendering: pixelated; }
 #app { max-width: 480px; margin: 0 auto; left: 0; right: 0; }
-button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; touch-action: manipulation; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; touch-action: pan-y; }
 /* in-game controls must never scroll or zoom; menu buttons let a swipe scroll the screen */
 #hud button { touch-action: none; }
 [hidden] { display: none !important; }
+/* zoomed in anyway (see engine/nozoom.js): let a pinch zoom back out */
+html.zoomed, html.zoomed * { touch-action: manipulation !important; }
 .oct { clip-path: polygon(30% 0,70% 0,100% 30%,100% 70%,70% 100%,30% 100%,0 70%,0 30%); }
 
 /* ---------- HUD ---------- */
