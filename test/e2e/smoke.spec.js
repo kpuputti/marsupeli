@@ -28,3 +28,16 @@ test('touching the joystick moves the guinea pig', async ({ page }) => {
   expect(after.y).toBeLessThan(before.y - 5);
   expect(errors).toEqual([]);
 });
+
+test('turned sideways: the "turn the phone" message covers the game and play pauses', async ({ page }) => {
+  await page.goto('./?debug');
+  await page.waitForFunction(() => window.__marsu?.ready);
+  await page.evaluate(() => { __marsu.start('jouluaamu'); __marsu.auto(); });
+  await expect(page.locator('#rotate')).toBeHidden();
+  await page.setViewportSize({ width: 667, height: 375 });
+  await expect(page.locator('#rotate')).toBeVisible();
+  await expect(page.locator('#rotate')).toContainText('Käännä puhelin pystyyn');
+  await expect(page.locator('.dialog')).toContainText('TAUKO');
+  await page.setViewportSize({ width: 375, height: 667 });
+  await expect(page.locator('#rotate')).toBeHidden();
+});
