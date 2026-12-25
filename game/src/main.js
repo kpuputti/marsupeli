@@ -1,5 +1,8 @@
 import './style.css';
 import { App, installDebug } from './app.js';
+import { blockZoom } from './engine/nozoom.js';
+
+blockZoom();
 
 const app = new App();
 if (new URLSearchParams(location.search).has('debug')) installDebug(app);
