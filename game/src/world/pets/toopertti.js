@@ -19,6 +19,7 @@ export const toopertti = {
   update(p, w, dt) {
     p.t += dt;
     p.calledT = Math.max(0, p.calledT - dt);
+    if (p.mode === 'outdoor') { outdoor(p, w, dt); return; }
     if (p.mode !== 'window' || !p.windows.length) return;
     if (!p.placed) {
       // start at the window nearest to where he was put
@@ -60,6 +61,7 @@ export const toopertti = {
 
   // VINGU! anywhere in the room: he answers and flies to the window nearest Toto
   react(p, w, kind, pig) {
+    if (kind === 'vingu' && p.mode === 'outdoor') { outdoorCall(p, w, pig); return; }
     if (kind !== 'vingu' || p.mode !== 'window' || !p.windows.length) return;
     p.placed = true;
     w.say(p.x, p.y - 12, 'ti-ti-tyy!', '#7fe0ff', 10, 1.1);
@@ -73,6 +75,108 @@ export const toopertti = {
     flyTo(p, best);
   },
 };
+
+// ---------- outdoors (mission 13) ----------
+// He eats at the bird feeder, then dives for the item he wants (p.steal: an
+// item id): pecks it loose on the ground (p.peck 0..1) or snatches it from a
+// guinea pig carrying it, and flies it back under the feeder. Toto's VINGU!
+// makes him answer "ti-ti-tyy!" and flutter back to the feeder to sing
+// (dropping what he carries).
+export const OUT = { speed: 44, peck: 4, feed: [6, 8] };
+
+function outdoor(p, w, dt) {
+  const f = p.feeder;
+  p.flying = p.state === 'dive' || p.state === 'home';
+  p.pecking = p.state === 'feed' || p.state === 'peck';
+  const it = w.items.find((i) => i.id === p.steal);
+  switch (p.state) {
+    case 'perch': case 'feed':
+      p.state = 'feed';
+      p.stT -= dt;
+      if (p.stT <= 0 && it && w.status === 'play') { p.state = 'dive'; w.say(p.x, p.y - 12, 'ti-ti!', '#7fe0ff', 10, 0.8); w.sfx('piip'); w.emit('dive'); }
+      break;
+    case 'dive': {
+      if (!it) { p.state = 'home'; break; }
+      const holder = w.pigs.find((q) => q.carry === it.kind && q.carryId === it.id);
+      const [tx, ty] = holder ? [holder.x, holder.y - 8] : [it.x, it.y];
+      if (flyToward(p, tx, ty, dt)) {
+        if (holder) {
+          holder.carry = null; holder.carryId = null;
+          p.carry = it.id; it.taken = true;
+          w.stats.snatched = (w.stats.snatched || 0) + 1;
+          w.say(p.x, p.y - 14, 'NAPS!', '#7fe0ff', 12, 1);
+          w.sfx('swish');
+          w.emit('snatch');
+          p.state = 'home';
+        } else if (!it.taken) { p.state = 'peck'; }
+      }
+      break;
+    }
+    case 'peck':
+      if (!it || it.taken) { p.state = 'home'; break; }
+      p.peck = Math.min(1, (p.peck || 0) + dt / (it.peckSecs || OUT.peck));
+      if (Math.floor(p.t * 3) !== Math.floor((p.t - dt) * 3)) w.say(p.x + 4, p.y - 12, 'nok', '#7fe0ff', 9, 0.5);
+      if (p.peck >= 1 && it.dig) {
+        // a snow mound: he digs it open, and the mission says what was under it
+        it.taken = true; p.peck = 0;
+        w.puff(it.x, it.y - 3, '#ffffff', 8, 16);
+        w.emit('birdDug', { id: it.id });
+        p.state = 'home';
+      } else if (p.peck >= 1) {
+        p.carry = it.id; it.taken = true; p.peck = 0;
+        w.stats.snatched = (w.stats.snatched || 0) + 1;
+        w.say(p.x, p.y - 14, 'ti-ti-tyy!', '#7fe0ff', 10, 1);
+        w.sfx('titityy');
+        w.emit('snatch');
+        p.state = 'home';
+      }
+      break;
+    case 'home':
+      if (p.carry && it) { it.x = p.x; it.y = p.y + 8; }
+      if (flyToward(p, f.x, f.y, dt)) {
+        if (p.carry && it) { it.x = f.gx; it.y = f.gy; it.taken = false; w.emit('dropped'); }
+        p.carry = null;
+        p.state = 'feed';
+        p.stT = OUT.feed[0] + w.rng() * (OUT.feed[1] - OUT.feed[0]);
+      }
+      break;
+  }
+}
+
+function flyToward(p, x, y, dt) {
+  const dx = x - p.x, dy = y - p.y, d = Math.hypot(dx, dy);
+  if (d < 2) { p.x = x; p.y = y; return true; }
+  const st = Math.min(d, OUT.speed * dt);
+  p.x += (dx / d) * st; p.y += (dy / d) * st;
+  if (Math.abs(dx) > 0.5) p.face = dx > 0 ? 1 : -1;
+  return d < 7;
+}
+
+function outdoorCall(p, w, pig) {
+  w.say(p.x, p.y - 12, 'ti-ti-tyy!', '#7fe0ff', 10, 1.1);
+  w.sfx('titityy');
+  w.emit('tooperttiCalled');
+  if (p.state !== 'dive' && p.state !== 'peck' && !(p.state === 'home' && p.carry)) return;
+  if (Math.hypot(p.x - pig.x, p.y - pig.y) > 80) return;
+  // he drops what he carries (it falls to the snow under him)
+  if (p.carry) {
+    const it = w.items.find((i) => i.id === p.carry);
+    if (it) {
+      const b = w.room.bounds;
+      let x = Math.max(b.x + 6, Math.min(b.x + b.w - 6, p.x)), y = Math.max(b.y + 4, Math.min(b.y + b.h - 2, p.y + 8));
+      // not inside the snowman or a bush
+      for (let r = 0; r < 40 && !w.free(x, y); r += 4) {
+        const a = [[r, 0], [-r, 0], [0, r], [0, -r]].find(([ax, ay]) => w.free(x + ax, y + ay));
+        if (a) { x += a[0]; y += a[1]; }
+      }
+      it.x = x; it.y = y; it.taken = false;
+      w.say(x, y - 8, 'plums!', '#c9bfff', 10, 0.8);
+    }
+    p.carry = null;
+  }
+  p.peck = 0;
+  p.state = 'home';
+}
 
 function place(p) { const win = p.windows[p.wi]; p.x = win.x; p.y = win.wy; }
 function flyTo(p, i) {

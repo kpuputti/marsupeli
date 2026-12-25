@@ -5,7 +5,7 @@ import { walkTo, distTo } from './common.js';
 const TAIKA_BOX = [20, 5];
 
 export const taika = {
-  init: (o) => ({ state: o.state || 'sleep', home: o.home || [o.x, o.y], wakeR: o.wakeR ?? 30, speed: o.speed ?? 24, calmT: 0, chaseT: 0 }),
+  init: (o) => ({ bounder: !!o.bounder, bumpT: 0, state: o.state || (o.bounder ? 'bound' : 'sleep'), home: o.home || [o.x, o.y], wakeR: o.wakeR ?? 30, speed: o.speed ?? 24, calmT: 0, chaseT: 0 }),
 
   update(p, w, dt) {
     p.t += dt;
@@ -13,6 +13,7 @@ export const taika = {
     p.calmT = Math.max(0, p.calmT - dt);
     const pig = w.pig, d = distTo(p, pig);
     const sees = w.visible(pig) && !pig.herd && w.status === 'play' && pig.wet <= 0;
+    if (p.bounder && bound(p, w, dt)) return;
     switch (p.state) {
       case 'sleep':
         if (sees && d < p.wakeR && p.calmT <= 0) { p.state = 'wake'; p.wT = 0.7; w.say(p.x, p.y - 22, '!', '#ffe14d', 16, 0.7); w.sfx('hau'); }
@@ -57,6 +58,41 @@ export const taika = {
     w.emit('taikaBack');
   },
 };
+
+// Outdoors in the snow (mission 13) Taika bounds from spot to spot and
+// bumps into guinea pigs in her way ("HYPPY!"): they tumble back a bit.
+// VINGU! or POMOTA still make her back off.
+function bound(p, w, dt) {
+  p.bumpT = Math.max(0, p.bumpT - dt);
+  if (p.state === 'return' || p.state === 'sleep' || p.state === 'approach' || p.state === 'wake' || p.state === 'lick') p.state = 'bound';
+  if (p.state !== 'bound') return false;
+  const b = w.room.bounds;
+  if (!p.to || Math.hypot(p.to[0] - p.x, p.to[1] - p.y) < 3 || p.legT > 4) {
+    for (let i = 0; i < 12; i++) {
+      const x = b.x + 12 + w.rng() * (b.w - 24), y = b.y + 10 + w.rng() * (b.h - 20);
+      if (w.free(x, y, TAIKA_BOX) && Math.hypot(x - p.x, y - p.y) > 30) { p.to = [x, y]; break; }
+    }
+    p.legT = 0;
+  }
+  p.legT = (p.legT || 0) + dt;
+  walkTo(p, w, p.to[0], p.to[1], p.calmT > 0 ? p.speed * 0.6 : p.speed, dt, 2);
+  p.hop = Math.abs(Math.sin(p.t * 8)) * 4;
+  if (p.calmT > 0 || p.bumpT > 0) return true;
+  for (const pig of w.pigs) {
+    if (!w.visible(pig) || pig.stun > 0 || pig.herd) continue;
+    if (Math.abs(pig.x - p.x) < 13 && Math.abs(pig.y - p.y) < 6) {
+      const dx = pig.x - p.x || 1, dy = pig.y - p.y, d = Math.hypot(dx, dy) || 1;
+      w.bump(pig, (dx / d) * 44, (dy / d) * 30 + 14, 0.6);
+      w.say(p.x, p.y - 26, 'HYPPY!', '#ff8fb1', 12, 0.9);
+      w.sfx('pomps');
+      w.stats.bumped = (w.stats.bumped || 0) + 1;
+      w.emit('taikaBump', { pig: pig.name });
+      p.bumpT = 2.5;
+      break;
+    }
+  }
+  return true;
+}
 
 // Taika's nose poking in under the sofa (mission 4). Comes up from the bottom
 // edge toward the guinea pig; touching it means a lick.

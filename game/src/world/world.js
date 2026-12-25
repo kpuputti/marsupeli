@@ -77,6 +77,26 @@ export class World {
   hideAt(e) { return this.room.hides.find((h) => inside(e.x, e.y - 1, h)) || null; }
   visible(pig) { return !pig.hidden && !pig.home; }
   // wet tiles (room.slippery) slide, except on the grip rects (bath mats)
+  // snow (room.snow): deep snow is slow; the trodden path and your own tracks
+  // (walked twice) are fast. Tracks live on a 4 px grid in this.tracks.
+  floorSpeed(e) {
+    const sn = this.room.snow;
+    if (!sn || sn.path?.(e.x, e.y) || (this.tracks?.get(cellKey(e.x, e.y)) || 0) >= 2) return 1;
+    return sn.deep ?? 0.55;
+  }
+  onSnow(e) { return !!this.room.snow && this.floorSpeed(e) < 1; }
+  stepTracks(pig) {
+    const k = cellKey(pig.x, pig.y);
+    if (k === pig.cell) return;
+    pig.cell = k;
+    this.tracks ||= new Map();
+    // the centre cell and its neighbours across the way you walk
+    const side = Math.abs(pig.dir[0]) > Math.abs(pig.dir[1]) ? [0, 4] : [4, 0];
+    for (const o of [-1, 0, 1]) {
+      const kk = cellKey(pig.x + side[0] * o, pig.y + side[1] * o);
+      this.tracks.set(kk, Math.min(3, (this.tracks.get(kk) || 0) + 1));
+    }
+  }
   slippery(e) { return !!this.room.slippery && !(this.room.grip || []).some((r) => inside(e.x, e.y - 1, r)); }
   path(from, to, box = PIG_BOX, extra = null) { return findPath(from.x, from.y, to[0], to[1], box[0], box[1], extra ? this.solids().concat(extra) : this.solids(), this.room.bounds); }
   free(x, y, box = PIG_BOX) { return isFree(x, y, box[0], box[1], this.solids(), this.room.bounds); }
@@ -296,6 +316,7 @@ export class World {
     const want = mag > 0.15;
     let speed = pig.speed * (pig.wet > 0 ? 0.5 : 1) * (pig.ache ? 0.55 : 1) * (pig.carry ? 0.9 : 1);
     speed *= this.mission?.speedScale?.(this, pig) ?? 1;
+    if (this.room.snow) speed *= this.floorSpeed(pig);
     const s = want ? speed / Math.max(Math.hypot(ix, iy), 1) : 0;
     const tvx = ix * s, tvy = iy * s;
     const slip = this.slippery(pig);
@@ -321,6 +342,7 @@ export class World {
       pig.dir = [ix / mag, iy / mag];
     }
     if (moved <= 0.05) return;
+    if (this.room.snow) this.stepTracks(pig);
     if (slip && !want) {
       // sliding with the legs still: a little spray of water
       pig.sliding = true;
@@ -366,3 +388,5 @@ export class World {
 }
 
 export { dist, inside };
+
+function cellKey(x, y) { return (Math.floor(x / 4) << 8) | Math.floor(y / 4); }

@@ -13,8 +13,10 @@ import m9 from './m9-koputus.js';
 import m10 from './m10-nuuskija.js';
 import m11 from './m11-liukas.js';
 import m12 from './m12-aarre.js';
+import m13 from './m13-lumiukko.js';
+import m14 from './m14-sokkelo.js';
 
-const LOGIC = Object.fromEntries([m1, m2, m3, m4, m5, m6, m7, m8, m9, m10, m11, m12].map((m) => [m.id, m]));
+const LOGIC = Object.fromEntries([m1, m2, m3, m4, m5, m6, m7, m8, m9, m10, m11, m12, m13, m14].map((m) => [m.id, m]));
 export const MISSIONS = META.map((m) => ({
   ...m,
   kicker: m.pig === 'all' ? `TEHTÄVÄ ${m.n} · FINAALI` : m.n === 9 ? 'TEHTÄVÄ 9 · LUKU 2' : `TEHTÄVÄ ${m.n}`,
@@ -49,6 +51,9 @@ export function addVisitors(w, room, met) {
     const spots = [[b.x + b.w - 20, b.y + b.h - 14], [b.x + 20, b.y + b.h - 14], [b.x + b.w / 2, b.y + b.h / 2], [b.x + 20, b.y + 20]];
     const at = spots.find(([x, y]) => w.free(x, y, [14, 4]) && w.pets.every((q) => Math.hypot(q.x - x, q.y - y) > 24)) || spots[2];
     w.addPet('simo', at[0], at[1], { home: at });
+  }
+  if (met.includes('toopertti') && room.feeder && !w.petsOf('toopertti').length) {
+    w.addPet('toopertti', room.feeder.x, room.feeder.y, { mode: 'outdoor', feeder: room.feeder, state: 'feed' });
   }
   if (met.includes('toopertti') && room.windows?.length && !w.petsOf('toopertti').length) {
     const win = room.windows[0];

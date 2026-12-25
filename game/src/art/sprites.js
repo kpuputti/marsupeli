@@ -99,6 +99,7 @@ const ITEMS = {
   dust: [14, 10, (P) => { P.ellipse(7, 5.5, 7, 4.5, '#6d6684'); P.ellipse(7, 4.5, 6, 3.6, '#8d86a3'); [[3, 3], [8, 2], [11, 5], [2, 6], [6, 6]].forEach(([x, y]) => P.set(x, y, '#b3adc7')); }],
   seed: [4, 3, (P) => { P.rect(0, 0, 4, 3, '#2c2a31'); P.rect(1, 0, 2, 1, '#e9e1f7'); P.set(3, 2, '#1b1a1f'); }],
   hayCube: [8, 7, (P) => { P.rect(0, 1, 8, 6, '#c7cf5a'); P.rect(0, 1, 8, 1, '#e6ec8f'); P.rect(3, 2, 1, 5, '#9aa83c'); P.rect(6, 2, 1, 5, '#9aa83c'); P.set(1, 0, '#e6ec8f'); P.set(5, 0, '#e6ec8f'); }],
+  mound: [14, 7, (P) => { P.ellipse(7, 4.5, 7, 2.5, '#c8d6e6'); P.ellipse(7, 3.5, 6, 3, '#ffffff'); P.rect(4, 2, 3, 1, '#f4f8fc'); P.set(10, 5, '#b9c8da'); }],
   ornRed: [7, 9, (P) => { P.rect(2, 0, 3, 2, '#c9bfe9'); P.ellipse(3.5, 5.5, 3.5, 3.5, '#d9584a'); P.rect(1, 4, 2, 2, '#ff9a8a'); P.rect(0, 6, 7, 1, '#ffd23f'); }],
   ornGold: [7, 9, (P) => { P.rect(2, 0, 3, 2, '#c9bfe9'); P.ellipse(3.5, 5.5, 3.5, 3.5, '#e0a920'); P.rect(1, 4, 2, 2, '#fff5b0'); P.rect(0, 6, 7, 1, '#d9584a'); }],
   ornBlue: [7, 9, (P) => { P.rect(2, 0, 3, 2, '#c9bfe9'); P.ellipse(3.5, 5.5, 3.5, 3.5, '#4f78b8'); P.rect(1, 4, 2, 2, '#bfe3ff'); P.rect(0, 6, 7, 1, '#f1ece2'); }],

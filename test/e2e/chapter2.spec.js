@@ -117,8 +117,8 @@ test('broken and hand-edited saves do not crash any screen', async ({ page }) =>
   expect(errors).toEqual([]);
 });
 
-test('missions 9 to 12 through the menus: new friends, hats and rooms', async ({ page }) => {
-  test.setTimeout(90000);
+test('missions 9 to 14 through the menus: new friends, hats and rooms', async ({ page }) => {
+  test.setTimeout(120000);
   const errors = trackErrors(page);
   await loadRawSave(page, CH1_DONE);
   await page.getByText('Aloita seikkailu').click();
@@ -127,6 +127,8 @@ test('missions 9 to 12 through the menus: new friends, hats and rooms', async ({
     { id: 'nuuskija', friend: 'Simo', hat: 'etsiva', room: 'kylpyhuone' },
     { id: 'liukas', hat: 'suihku', room: 'ullakko' },
     { id: 'aarre', pig: 'Chico', hat: 'otsalamppu', room: 'etupiha' },
+    { id: 'lumiukko', hat: 'karvalakki', room: 'autotalli' },
+    { id: 'sokkelo', hat: 'kypara', room: 'kellari' },
   ];
   for (const [i, s] of steps.entries()) {
     if (i === 0) await page.locator('.mrow.now').click();
@@ -153,7 +155,7 @@ test('missions 9 to 12 through the menus: new friends, hats and rooms', async ({
   await page.evaluate(() => __marsu.goto('chars'));
   await expect(page.locator('.sel-title')).toContainText('9 / 9 tavattu');
   // the new rooms can be roamed from the map
-  for (const room of ['kylpyhuone', 'ullakko']) {
+  for (const room of ['kylpyhuone', 'ullakko', 'etupiha', 'autotalli']) {
     await page.evaluate(() => __marsu.goto('map'));
     await page.locator(`.map-room[data-room=${room}]`).click();
     await expect(page.locator('.hud')).toBeVisible();

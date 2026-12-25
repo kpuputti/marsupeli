@@ -72,7 +72,7 @@ export class Renderer {
     g.setTransform(1, 0, 0, 1, -cx, -cy);
     g.drawImage(art.bg, 0, room.top);
 
-    world.mission?.drawFloor?.(g, world, this);
+    (world.mission?.drawFloor ? world.mission : world.room).drawFloor?.(g, world, this);
 
     // papanat lie flat on the floor
     const pap = itemSprite('papana');

@@ -260,7 +260,7 @@ export function installDebug(app) {
       const { BOTS } = await import('./world/bots/index.js');
       app.manual = true;
       const w = app.world;
-      BOTS[id || w.mission.id](w, (inp) => { app.input.sim = { x: inp.x, y: inp.y }; if (inp.power) app.input.press('power'); app.step(); });
+      BOTS[id || w.mission.id](w, (inp) => { api.input(inp); app.step(); });
       app.input.sim = { x: 0, y: 0 };
       return api.state();
     },

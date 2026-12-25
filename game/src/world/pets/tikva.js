@@ -47,7 +47,9 @@ export const tikva = {
       }
       case 'herd': {
         if (!pig.herd) {
-          if (distTo(p, pig) < 14 && !pig.home && w.visible(pig)) {
+          // already back home (e.g. the start in mission 14): job done
+          const atHome = home && w.inZone(pig, 'home');
+          if (distTo(p, pig) < 14 && !pig.home && !atHome && w.visible(pig)) {
             w.herdPig(pig, homePt, 3.2);
             w.sfx('hau');
             w.say(p.x, p.y - 28, 'HAU!', '#ffffff', 14, 0.8);
