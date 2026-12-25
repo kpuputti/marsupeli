@@ -53,9 +53,6 @@ export function migrate(raw) {
   s.rooms = Array.isArray(s.rooms) ? s.rooms.filter((r) => ROOM_IDS.has(r)) : [];
   s.hats = [...new Set(['fedora', ...s.hats, ...played.map((m) => m.hat)])];
   s.rooms = [...new Set(['olohuone', ...s.rooms, ...played.flatMap(opensOf)])];
-  const wearing = obj(s.wearing) || {};
-  s.wearing = Object.fromEntries(PIGS.map((n) => [n, n in wearing ? wearing[n] : d.wearing[n]]));
-  for (const k of PIGS) if (s.wearing[k] && !s.hats.includes(s.wearing[k])) s.wearing[k] = null;
   // v1 saves have no `met`: everyone from the played missions is met (no pop-ups for old friends)
   const met = Array.isArray(s.met) ? s.met : [];
   s.met = PET_IDS.filter((id) => met.includes(id) || metFromHearts(s.hearts).includes(id));
@@ -66,6 +63,10 @@ export function migrate(raw) {
   s.sound = s.sound !== false;
   s.seen = obj(s.seen) || {};
   goldHats(s);
+  // after the gold hats: a worn golden hat stays on even if the list lost it
+  const wearing = obj(s.wearing) || {};
+  s.wearing = Object.fromEntries(PIGS.map((n) => [n, n in wearing ? wearing[n] : d.wearing[n]]));
+  for (const k of PIGS) if (s.wearing[k] && !s.hats.includes(s.wearing[k])) s.wearing[k] = null;
   return s;
 }
 

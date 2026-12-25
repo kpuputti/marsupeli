@@ -228,3 +228,35 @@ test('papana fun: the counter, the room record on the map and the secret crown',
   expect(await page.evaluate(() => __marsu.app.world.room.winter)).toBe(true);
   expect(errors).toEqual([]);
 });
+
+test('mid-mission in chapter 2: pause, background, resume and reload keep everything', async ({ page }) => {
+  const errors = trackErrors(page);
+  await loadRawSave(page, CH1_DONE);
+  await page.evaluate(() => { __marsu.setSeed(2); __marsu.start('lumiukko'); __marsu.auto(); });
+  await expect(page.locator('.hud')).toBeVisible();
+  await page.waitForTimeout(600);
+  const t0 = await page.evaluate(() => __marsu.app.world.t);
+  expect(t0).toBeGreaterThan(0.2);
+  // backgrounding pauses, and time stands still while paused
+  await page.evaluate(() => {
+    Object.defineProperty(document, 'hidden', { configurable: true, get: () => true });
+    document.dispatchEvent(new Event('visibilitychange'));
+    Object.defineProperty(document, 'hidden', { configurable: true, get: () => false });
+    document.dispatchEvent(new Event('visibilitychange'));
+  });
+  await expect(page.locator('.dialog')).toContainText('TAUKO');
+  const t1 = await page.evaluate(() => __marsu.app.world.t);
+  await page.waitForTimeout(500);
+  expect(await page.evaluate(() => __marsu.app.world.t)).toBe(t1);
+  await page.getByText('Jatka').click();
+  await expect(page.locator('.dialog')).toHaveCount(0);
+  await page.waitForTimeout(400);
+  expect(await page.evaluate(() => __marsu.app.world.t)).toBeGreaterThan(t1);
+  // a reload mid-mission goes back to the menus with the save intact
+  const before = await page.evaluate(() => __marsu.state().save);
+  await page.reload();
+  await page.waitForFunction(() => window.__marsu?.ready);
+  expect(await page.evaluate(() => __marsu.state().save)).toEqual(before);
+  await expect(page.locator('#ui .screen')).toBeVisible();
+  expect(errors).toEqual([]);
+});

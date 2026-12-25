@@ -172,4 +172,10 @@ describe('save v2', () => {
     expect(migrate(odd[9]).hearts).toEqual({ kotiin: 2, koputus: 3, jouluaamu: 0 });
     expect(migrate(odd[9]).rooms).toContain('lasikuisti');
   });
+
+  it('a worn golden hat stays on even if the hat list lost it', () => {
+    const hearts = Object.fromEntries(MISSIONS.map((m) => [m.id, 3]));
+    const s = migrate({ version: 2, hearts, hats: [], wearing: { toto: 'tahti', chico: 'kulta', taco: null } });
+    expect(s.wearing).toEqual({ toto: 'tahti', chico: 'kulta', taco: null });
+  });
 });

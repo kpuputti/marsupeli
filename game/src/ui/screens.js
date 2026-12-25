@@ -56,6 +56,8 @@ export class Screens {
 
   // a short message at the bottom of the screen
   toast(text) {
+    // one at a time: a new one replaces the old (they'd overlap)
+    for (const old of this.root.querySelectorAll('.toast')) old.remove();
     const t = document.createElement('div');
     t.className = 'toast';
     t.textContent = text;
@@ -119,8 +121,11 @@ export class Screens {
     const app = this.app, s = app.save;
     const nextI = MISSIONS.findIndex((m, i) => isUnlocked(s, MISSIONS, i) && !s.hearts[m.id]);
     const ch2open = isUnlocked(s, MISSIONS, CHAPTERS[1].first - 1);
-    if (!ch) ch = this.missionTab || (nextI >= 0 ? MISSIONS[nextI].ch : ch2open ? 2 : 1);
-    this.missionTab = ch;
+    // the tab picked last is remembered until the next mission to play
+    // changes (a win, starting over): then the list opens where that is
+    const remembered = this.missionTab?.next === nextI ? this.missionTab.ch : null;
+    if (!ch) ch = remembered || (nextI >= 0 ? MISSIONS[nextI].ch : ch2open ? 2 : 1);
+    this.missionTab = { ch, next: nextI };
     const pips = (d) => `<small class="dif">${'●'.repeat(d)}${'○'.repeat(5 - d)}</small>`;
     const rows = MISSIONS.map((m, i) => {
       if (m.ch !== ch) return '';

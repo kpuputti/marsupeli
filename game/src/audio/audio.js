@@ -151,7 +151,11 @@ export const audio = {
     const was = this.enabled;
     this.enabled = v;
     if (master) master.gain.setTargetAtTime(v ? 0.8 : 0, ctx.currentTime, 0.02);
-    if (!v) Promise.resolve(ctx?.suspend?.()).catch(() => {});
+    if (!v) {
+      Promise.resolve(ctx?.suspend?.()).catch(() => {});
+      // give the phone's own audio (the kid's music) back
+      try { if (navigator.audioSession) navigator.audioSession.type = 'auto'; } catch { /* not supported */ }
+    }
     else if (!was) this.unlock();
   },
 
@@ -176,8 +180,8 @@ export const audio = {
       const s = ctx.createBufferSource(); s.buffer = ctx.createBuffer(1, 1, 22050); s.connect(ctx.destination); s.start(0);
       timer = setInterval(scheduleMusic, 60);
       document.addEventListener('visibilitychange', () => {
-        if (document.hidden) ctx.suspend?.();
-        else if (audio.enabled) ctx.resume?.();
+        if (document.hidden) Promise.resolve(ctx.suspend?.()).catch(() => {});
+        else if (audio.enabled) Promise.resolve(ctx.resume?.()).catch(() => {});
       });
     }
     if (ctx.state !== 'running') ctx.resume?.().catch(() => {});

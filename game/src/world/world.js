@@ -348,7 +348,7 @@ export class World {
       return;
     }
     if (pig.stun > 0) {
-      pig.stun -= dt;
+      pig.stun = Math.max(0, pig.stun - dt);
       this.move(pig, pig.kx * dt, pig.ky * dt);
       pig.kx *= 0.9; pig.ky *= 0.9;
       return;

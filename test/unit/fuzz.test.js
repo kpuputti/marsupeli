@@ -4,6 +4,7 @@
 import { describe, it, expect } from 'vitest';
 import { World, PIG_BOX } from '../../game/src/world/world.js';
 import { ROOMS } from '../../game/src/world/rooms/index.js';
+import { pihaWinter } from '../../game/src/world/rooms/piha.js';
 import { MISSIONS, missionById, freeRoam } from '../../game/src/missions/index.js';
 import { makeRng } from '../../game/src/engine/rng.js';
 import { overlaps, feetBox } from '../../game/src/engine/collide.js';
@@ -11,7 +12,7 @@ import { overlaps, feetBox } from '../../game/src/engine/collide.js';
 const make = (mission, room, names, seed) => new World({ room, mission, pigs: names.map((n) => ({ name: n, x: room.spawn[n][0], y: room.spawn[n][1] })), seed });
 
 // hold a direction for a while, mash buttons sometimes
-function kid(seed) {
+export function kid(seed) {
   const r = makeRng(seed * 7919 + 3);
   let hold = 0, inp = { x: 0, y: 0 };
   return () => {
@@ -42,6 +43,10 @@ function problemsIn(w, secs, seed) {
       frozen.set(p, f);
       if (f > 3) out.push(`${p.name} frozen too long`);
       if (p.freeze < 0 || p.freeze > 2.01) out.push(`${p.name} freeze out of range`);
+      // meters and timers stay in range
+      for (const k of ['cold', 'stomach']) if (p[k] != null && !(p[k] >= 0 && p[k] <= 1.001)) out.push(`${p.name} ${k} out of range (${p[k]})`);
+      for (const k of ['stun', 'powerCd', 'hideT']) if (p[k] != null && !(p[k] >= 0)) out.push(`${p.name} ${k} negative`);
+      if (!Number.isFinite(p.vx) || !Number.isFinite(p.vy) || Math.hypot(p.vx, p.vy) > 200) out.push(`${p.name} velocity out of range`);
     }
     for (const q of w.pets) {
       if (!Number.isFinite(q.x) || !Number.isFinite(q.y)) out.push(`${q.kind} NaN`);
@@ -54,7 +59,10 @@ function problemsIn(w, secs, seed) {
       if (['sniff', 'herd', 'chase', 'bedtime', 'walk', 'seek', 'trail', 'lured', 'play', 'knock', 'chirp', 'fly'].includes(q.state) && t > 30) out.push(`${q.kind} stuck in ${q.state}`);
       // (Simo's 'shy' is left out: a kid mashing VINGU! keeps him hiding, by design)
       if (q.lure && q.lure.t > 6.01) out.push(`${q.kind} lure out of range`);
+      if (q.stT != null && !Number.isFinite(q.stT)) out.push(`${q.kind} stT not finite`);
     }
+    if (w.mission && !w.mission.free && w.t > 0 && !(w.ms && typeof w.ms === 'object')) out.push('mission state lost');
+    if (w.papanat.length > 600) out.push('too many papanat');
   }
   return [...new Set(out)];
 }
@@ -68,7 +76,7 @@ describe('random play', () => {
       });
     }
   }
-  for (const [id, room] of Object.entries(ROOMS)) {
+  for (const [id, room] of [...Object.entries(ROOMS), ['piha (winter)', pihaWinter]]) {
     it(`free roaming in ${id}`, () => {
       for (let seed = 1; seed <= 2; seed++) expect(problemsIn(make(freeRoam(room), room, ['toto', 'chico', 'taco'], seed), 120, seed), `seed ${seed}`).toEqual([]);
     });

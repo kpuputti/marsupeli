@@ -108,7 +108,7 @@ function drawMap(s, nextRoom) {
   for (let y = 36; y < 64; y += 4) P.rect(60 - (y - 30) * 1.55, y, (y - 30) * 3.1, 1, roofOpen ? '#9e4433' : '#352a4e');
   if (winter) for (let x = 6; x < 114; x++) { const y = Math.round(27 + Math.abs(60 - x) * 0.69); P.set(x, y, '#eef4fb'); P.set(x, y + 1, '#eef4fb'); }
   if (!roofOpen) lock(60, 40);
-  // the Christmas tree next to the house: the decorated house after the finale
+  // the Christmas room is the tree next to the house: lit once it's open
   if (winter) {
     const lit = has('joulutalo');
     [[13, 26, 6, 34], [13, 32, 9, 44], [13, 38, 11, 54]].forEach(([cx, top, hw, bot]) => P.poly([[cx - hw, bot], [cx, top], [cx + hw, bot]], lit ? '#2f6b3a' : '#2a3a3a'));
